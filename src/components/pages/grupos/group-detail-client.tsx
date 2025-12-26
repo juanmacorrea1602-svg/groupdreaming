@@ -294,3 +294,5 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
     </div>
   );
 }
+
+    
