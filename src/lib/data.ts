@@ -97,7 +97,7 @@ const createGroup = (id: string, capital: number, term: number, status: Group['s
 
 const existingGroups: Group[] = [
   createGroup('2025052200001', 50000, 60, 'Activo', 120, '20/05/2024'),
-  createGroup('2025052200002', 25000, 48, 'Pendiente', 90, '15/06/2024'),
+  createGroup('2025052200002', 25000, 48, 'Abierto', 90, '15/06/2024'),
   createGroup('2025052200003', 100000, 120, 'Activo', 240, '01/07/2024'),
   createGroup('2025052200005', 75000, 84, 'Activo', 168, '01/01/2023'),
   createGroup('2025052200006', 15000, 36, 'Cerrado', 72, '01/01/2020'),
