@@ -38,11 +38,11 @@ export function GroupCard({ group, context }: GroupCardProps) {
 
   let termProgress = 0;
   let monthsElapsed = 0;
-  if (status === 'Activo') {
+  if (status === 'Activo' && statusDate) {
     const startDate = parseDate(statusDate);
     const now = new Date();
     monthsElapsed = differenceInMonths(now, startDate);
-    if (monthsElapsed < 0) monthsElapsed = 0; // Ensure no negative progress
+    if (monthsElapsed < 0) monthsElapsed = 0;
     if (monthsElapsed > term) monthsElapsed = term;
     termProgress = (monthsElapsed / term) * 100;
   }
