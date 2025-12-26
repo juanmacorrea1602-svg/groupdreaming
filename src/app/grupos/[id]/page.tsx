@@ -29,6 +29,8 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useState } from 'react';
 import { Slider } from '@/components/ui/slider';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Separator } from '@/components/ui/separator';
 
 const formatCurrency = (value: number) => {
     return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -42,6 +44,7 @@ export default function GroupDetailPage() {
   const id = params.id as string;
   const [paymentMethod, setPaymentMethod] = useState("wallet");
   const [bidInstallments, setBidInstallments] = useState([1]);
+  const [selectedFees, setSelectedFees] = useState<number[]>([]);
 
   const group = getGroupById(id);
   const plan = getPlanDetails(id); // This will be undefined if user is not a member
@@ -59,10 +62,16 @@ export default function GroupDetailPage() {
   const StatusIcon = currentStatus.icon;
 
   const paidFees = plan?.payments.filter(p => p.status === 'Pagado') || [];
+  const pendingFees = plan?.payments.filter(p => p.status === 'Pendiente') || [];
   const capitalPaid = paidFees?.reduce((sum, p) => sum + p.alicuota, 0);
   const remainingInstallments = group.term - paidFees.length;
   const pureInstallment = group.capital / group.term;
   const bidAmount = bidInstallments[0] * pureInstallment;
+  
+  const advancedFeesToPay = pendingFees.filter(fee => selectedFees.includes(fee.feeNumber));
+  const advancedTotalOriginal = advancedFeesToPay.reduce((sum, fee) => sum + fee.total, 0);
+  const advancedTotalDiscount = advancedFeesToPay.reduce((sum, fee) => sum + fee.gastosAdmin + fee.seguroVida, 0);
+  const advancedFinalAmount = advancedTotalOriginal - advancedTotalDiscount;
 
   const handleDownloadReceipt = (fee: FeePayment) => {
     alert(`Descargando recibo para la cuota #${fee.feeNumber}... (funcionalidad simulada)`);
@@ -126,6 +135,31 @@ export default function GroupDetailPage() {
         title: "Oferta de licitación enviada",
         description: `Has ofertado ${bidInstallments[0]} cuotas por un total de USD ${formatCurrency(bidAmount)}. ¡Mucha suerte!`,
     });
+  }
+  
+  const handleFeeSelection = (feeNumber: number, checked: boolean | 'indeterminate') => {
+      if (checked) {
+          setSelectedFees(prev => [...prev, feeNumber]);
+      } else {
+          setSelectedFees(prev => prev.filter(id => id !== feeNumber));
+      }
+  }
+
+  const handleConfirmAdvancePayment = () => {
+      if (selectedFees.length === 0) {
+          toast({
+              variant: 'destructive',
+              title: "Ninguna cuota seleccionada",
+              description: "Por favor, selecciona al menos una cuota para adelantar.",
+          });
+          return;
+      }
+
+      toast({
+          title: "Pago adelantado procesado",
+          description: `Se ha procesado el pago de ${selectedFees.length} cuota(s) por un total de USD ${formatCurrency(advancedFinalAmount)}.`,
+      });
+      setSelectedFees([]);
   }
 
   return (
@@ -211,7 +245,74 @@ export default function GroupDetailPage() {
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
                             </AlertDialog>
-                            <Button disabled={group.status !== 'Activo'} variant="outline"><DollarSign className="mr-2 h-4 w-4" /> Adelantar Cuotas</Button>
+                            <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                    <Button disabled={group.status !== 'Activo' || pendingFees.length === 0} variant="outline"><DollarSign className="mr-2 h-4 w-4" /> Adelantar Cuotas</Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent className="max-w-2xl">
+                                    <AlertDialogHeader>
+                                        <AlertDialogTitle>Adelantar Cuotas</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                            Selecciona las cuotas pendientes que deseas pagar. Al adelantar, se bonifican los gastos administrativos y el seguro de vida.
+                                        </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <div className="grid grid-cols-2 gap-6 max-h-[400px]">
+                                        <ScrollArea className="h-full col-span-1 pr-4">
+                                            <div className="space-y-2">
+                                                {pendingFees.map(fee => (
+                                                    <div key={fee.feeNumber} className="flex items-center space-x-3 rounded-md border p-3">
+                                                        <Checkbox 
+                                                            id={`fee-${fee.feeNumber}`} 
+                                                            checked={selectedFees.includes(fee.feeNumber)}
+                                                            onCheckedChange={(checked) => handleFeeSelection(fee.feeNumber, checked)}
+                                                        />
+                                                        <div className="flex justify-between w-full">
+                                                            <Label htmlFor={`fee-${fee.feeNumber}`} className="font-medium">
+                                                                Cuota #{fee.feeNumber}
+                                                                <span className="block text-xs text-muted-foreground">Vence: {fee.date}</span>
+                                                            </Label>
+                                                            <div className="text-right">
+                                                                <span className="font-semibold">USD {formatCurrency(fee.total)}</span>
+                                                                <span className="block text-xs text-muted-foreground">Alicuota: {formatCurrency(fee.alicuota)}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </ScrollArea>
+                                        <div className="col-span-1 bg-muted/50 rounded-lg p-4 flex flex-col justify-between">
+                                            <div>
+                                                <h4 className="font-semibold mb-4 text-lg">Resumen de Pago</h4>
+                                                <div className="space-y-2 text-sm">
+                                                    <div className="flex justify-between">
+                                                        <span>Cuotas seleccionadas:</span>
+                                                        <span className="font-medium">{selectedFees.length}</span>
+                                                    </div>
+                                                    <div className="flex justify-between">
+                                                        <span>Monto original:</span>
+                                                        <span className="font-medium">USD {formatCurrency(advancedTotalOriginal)}</span>
+                                                    </div>
+                                                    <div className="flex justify-between text-green-600">
+                                                        <span>Descuento (G. Admin + Seguro):</span>
+                                                        <span className="font-medium">- USD {formatCurrency(advancedTotalDiscount)}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <Separator className="my-4" />
+                                                <div className="flex justify-between text-xl font-bold">
+                                                    <span>Total a Pagar:</span>
+                                                    <span>USD {formatCurrency(advancedFinalAmount)}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <AlertDialogFooter>
+                                        <AlertDialogCancel onClick={() => setSelectedFees([])}>Cancelar</AlertDialogCancel>
+                                        <AlertDialogAction onClick={handleConfirmAdvancePayment}>Confirmar Pago</AlertDialogAction>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
                             <Button disabled={group.status === 'Pendiente'} variant="outline"><Landmark className="mr-2 h-4 w-4" /> Subastar Plan</Button>
                             <Button variant="destructive" className="ml-auto"><MinusCircle className="mr-2 h-4 w-4" /> Dar de Baja</Button>
                         </div>
