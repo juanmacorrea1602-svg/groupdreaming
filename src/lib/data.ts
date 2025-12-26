@@ -168,28 +168,39 @@ export const userPlans: UserPlan[] = existingGroups.map(group => ({
 }));
 
 
+// Function to calculate min price based on new business rules
+const calculateMinPrice = (plan: UserPlan): number => {
+    const totalMora = plan.payments.reduce((acc, p) => acc + (p.mora || 0), 0);
+    const paidAlicuotasTotal = plan.payments
+        .filter(p => p.status === 'Pagado')
+        .reduce((acc, p) => acc + p.alicuota, 0);
+    
+    return totalMora + (paidAlicuotasTotal * 0.5);
+};
+
+
 export const auctionPlans: AuctionPlan[] = [
     {
         id: 'auc-1',
         plan: { orderId: getUniqueRandomOrderId(groups[0]), groupId: '2025052200001', userId: 'user-2', payments: generatePayments(groups[0]) },
         group: groups.find(g => g.id === '2025052200001')!,
         sellerId: 'user-2',
-        minPrice: 42000,
-        maxPrice: 48000,
-        currentBid: 43500,
-        bidders: 3,
-        endDate: new Date(new Date().getTime() + 3 * 24 * 60 * 60 * 1000), // 3 days from now
+        get minPrice() { return calculateMinPrice(this.plan); },
+        maxPrice: 0, // No max price
+        currentBid: calculateMinPrice({ orderId: getUniqueRandomOrderId(groups[0]), groupId: '2025052200001', userId: 'user-2', payments: generatePayments(groups[0]) }), // Initial bid is min price
+        bidders: 0,
+        endDate: new Date(new Date().getTime() + 10 * 24 * 60 * 60 * 1000), // 10 days from now
     },
     {
         id: 'auc-2',
         plan: { orderId: getUniqueRandomOrderId(groups[2]), groupId: '2025052200003', userId: 'user-3', payments: generatePayments(groups[2]) },
         group: groups.find(g => g.id === '2025052200003')!,
         sellerId: 'user-3',
-        minPrice: 15000,
-        maxPrice: 18000,
-        currentBid: 15000,
+        get minPrice() { return calculateMinPrice(this.plan); },
+        maxPrice: 0, // No max price
+        currentBid: calculateMinPrice({ orderId: getUniqueRandomOrderId(groups[2]), groupId: '2025052200003', userId: 'user-3', payments: generatePayments(groups[2]) }), // Initial bid is min price
         bidders: 0,
-        endDate: new Date(new Date().getTime() + 5 * 24 * 60 * 60 * 1000), // 5 days from now
+        endDate: new Date(new Date().getTime() + 10 * 24 * 60 * 60 * 1000), // 10 days from now
     }
 ];
 

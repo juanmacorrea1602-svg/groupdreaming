@@ -62,7 +62,6 @@ export default function SubastasPage() {
                     <div className="flex items-center gap-2"><FileText className="h-4 w-4 text-muted-foreground" /> <span>{issuedFees} cuotas emitidas</span></div>
                     <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${Math.round(alicuota).toLocaleString('en-US')}</span></div>
                     <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${plan.minPrice.toLocaleString('en-US')}</span></div>
-                    <div className="flex items-center gap-2"><BarChart className="h-4 w-4 text-muted-foreground" /> <span>Max: ${plan.maxPrice.toLocaleString('en-US')}</span></div>
                     <div className="flex items-center gap-2"><UsersIcon className="h-4 w-4 text-muted-foreground" /> <span>{plan.bidders} Ofertantes</span></div>
                     <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" /> <span>Cierra en: {Math.ceil((plan.endDate.getTime() - new Date().getTime()) / (1000 * 3600 * 24))} días</span></div>
                 </CardContent>
@@ -82,11 +81,12 @@ export default function SubastasPage() {
                 <CardTitle className="font-headline">¿Cómo funciona?</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-sm text-muted-foreground">
-                <p>1. Los vendedores publican sus planes indicando un rango de precio.</p>
+                <p>1. Los vendedores publican sus planes indicando un precio mínimo de subasta.</p>
                 <p>2. Los compradores ofertan por los planes. Puedes ver el ranking de reputación del vendedor.</p>
                 <p>3. Al ganar una subasta, el plan se transfiere a tu cuenta y continúas con los pagos.</p>
                 <p>4. Todos los planes se entregan libres de deuda. El monto mínimo de la subasta ya incluye cualquier concepto adeudado por el vendedor, el cual será retenido de la venta.</p>
-                <p>5. Todas las operaciones son seguras y requieren validación de identidad.</p>
+                <p>5. Si no hay oferentes en el plazo de 10 días, la plataforma absorberá el plan abonando el mínimo a subastar.</p>
+                <p>6. Todas las operaciones son seguras y requieren validación de identidad.</p>
             </CardContent>
           </Card>
         </div>
