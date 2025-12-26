@@ -53,7 +53,7 @@ export default function SubastasPage() {
                     </div>
                     <div className="text-right">
                        <div className="text-sm text-muted-foreground">Oferta actual</div>
-                       <div className="text-2xl font-bold text-primary">USD {plan.currentBid.toLocaleString('en-US')}</div>
+                       <div className="text-2xl font-bold text-primary">USD {Math.round(plan.currentBid).toLocaleString('en-US')}</div>
                     </div>
                   </div>
                 </CardHeader>
@@ -61,7 +61,7 @@ export default function SubastasPage() {
                     <div className="flex items-center gap-2"><Hourglass className="h-4 w-4 text-muted-foreground" /> <span>Progreso: {monthsElapsed} / {plan.group.term} meses</span></div>
                     <div className="flex items-center gap-2"><FileText className="h-4 w-4 text-muted-foreground" /> <span>{issuedFees} cuotas emitidas</span></div>
                     <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${Math.round(alicuota).toLocaleString('en-US')}</span></div>
-                    <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${plan.minPrice.toLocaleString('en-US')}</span></div>
+                    <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${Math.round(plan.minPrice).toLocaleString('en-US')}</span></div>
                     <div className="flex items-center gap-2"><UsersIcon className="h-4 w-4 text-muted-foreground" /> <span>{plan.bidders} Ofertantes</span></div>
                     <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" /> <span>Cierra en: {Math.ceil((plan.endDate.getTime() - new Date().getTime()) / (1000 * 3600 * 24))} días</span></div>
                 </CardContent>
