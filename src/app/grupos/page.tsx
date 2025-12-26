@@ -10,6 +10,10 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
+import { LayoutGrid, List } from 'lucide-react';
+import { GroupTable } from '@/components/pages/grupos/group-table';
+import type { Group } from '@/lib/definitions';
+import { cn } from '@/lib/utils';
 
 const capitalOptions = Array.from(new Set(groups.map(g => g.capital))).sort((a, b) => a - b);
 const termOptions = Array.from(new Set(groups.map(g => g.term))).sort((a, b) => a - b);
@@ -21,20 +25,21 @@ const feeRanges = Array.from({ length: Math.ceil(maxAverageFee / feeRangeStep) }
   const max = (i + 1) * feeRangeStep - 1;
   return { 
     id: `fee-range-${min}-${max}`,
-    label: `$${min} - $${max}`, 
+    label: `$${min.toLocaleString('en-US')} - $${max.toLocaleString('en-US')}`, 
     min, 
     max 
   };
 });
 
-
 type SortOption = 'progress' | 'fee_asc' | 'fee_desc' | 'default';
+type ViewMode = 'card' | 'list';
 
 export default function GruposPage() {
   const [capitalFilters, setCapitalFilters] = useState<number[]>([]);
   const [termFilters, setTermFilters] = useState<number[]>([]);
   const [feeRangeFilters, setFeeRangeFilters] = useState<{min: number, max: number}[]>([]);
   const [sortBy, setSortBy] = useState<SortOption>('default');
+  const [viewMode, setViewMode] = useState<ViewMode>('card');
 
   const handleCapitalChange = (capital: number) => {
     setCapitalFilters(prev => 
@@ -62,6 +67,36 @@ export default function GruposPage() {
     setFeeRangeFilters([]);
     setSortBy('default');
   };
+
+  let filteredGroups: Group[] = groups.filter(g => g.status === 'Abierto');
+
+  if (capitalFilters.length > 0) {
+    filteredGroups = filteredGroups.filter(g => capitalFilters.includes(g.capital));
+  }
+  if (termFilters.length > 0) {
+    filteredGroups = filteredGroups.filter(g => termFilters.includes(g.term));
+  }
+  if (feeRangeFilters.length > 0) {
+    filteredGroups = filteredGroups.filter(g => 
+        feeRangeFilters.some(range => g.averageFee >= range.min && g.averageFee <= range.max)
+    );
+  }
+
+  switch (sortBy) {
+    case 'progress':
+      filteredGroups.sort((a, b) => (b.members / b.totalMembers) - (a.members / a.totalMembers));
+      break;
+    case 'fee_asc':
+      filteredGroups.sort((a, b) => a.averageFee - b.averageFee);
+      break;
+    case 'fee_desc':
+      filteredGroups.sort((a, b) => b.averageFee - a.averageFee);
+      break;
+    case 'default':
+    default:
+      filteredGroups.sort((a, b) => a.id.localeCompare(b.id));
+      break;
+  }
 
   return (
     <div className="container mx-auto px-0">
@@ -164,13 +199,42 @@ export default function GruposPage() {
           </div>
         </CardContent>
       </Card>
+
+      <div className="flex justify-end mb-4">
+          <div className="flex items-center gap-1 rounded-md bg-muted p-1">
+              <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => setViewMode('card')}
+                  className={cn('h-8 w-8 p-1.5', viewMode === 'card' && 'bg-background shadow-sm')}
+              >
+                  <LayoutGrid className="h-5 w-5" />
+                  <span className="sr-only">Vista de Tarjeta</span>
+              </Button>
+              <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setViewMode('list')}
+                  className={cn('h-8 w-8 p-1.5', viewMode === 'list' && 'bg-background shadow-sm')}
+              >
+                  <List className="h-5 w-5" />
+                  <span className="sr-only">Vista de Lista</span>
+              </Button>
+          </div>
+      </div>
       
-      <GroupList 
-        capitalFilters={capitalFilters} 
-        termFilters={termFilters} 
-        feeRangeFilters={feeRangeFilters}
-        sortBy={sortBy} 
-      />
+      {filteredGroups.length > 0 ? (
+        viewMode === 'card' ? (
+          <GroupList groups={filteredGroups} />
+        ) : (
+          <GroupTable groups={filteredGroups} />
+        )
+      ) : (
+        <div className="text-center py-20 bg-card rounded-lg border">
+          <h2 className="text-2xl font-headline">No hay grupos que coincidan con tu búsqueda.</h2>
+          <p className="text-muted-foreground mt-2">Intenta cambiar los filtros.</p>
+        </div>
+      )}
     </div>
   );
 }
