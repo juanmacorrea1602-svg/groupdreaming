@@ -116,16 +116,16 @@ export function GroupCard({ group, context }: GroupCardProps) {
         {status === 'Activo' ? (
           <div className="space-y-2">
             <div className="flex justify-between items-baseline">
-                <span className="text-sm text-muted-foreground flex items-center"><Hourglass className="mr-2 h-4 w-4" />Progreso del Plazo</span>
-                <span className="text-sm font-medium">{monthsElapsed} / {term} Cuotas</span>
+                <span className="text-sm text-muted-foreground">Cuotas Emitidas/Totales</span>
+                <span className="text-sm font-medium">{monthsElapsed} / {term}</span>
             </div>
-            <Progress value={termProgress} aria-label={`${termProgress.toFixed(0)}% del plazo completado`} />
+            <Progress value={termProgress} aria-label={`${termProgress.toFixed(0)}% del plazo completado`} className="[&>div]:bg-green-500" />
           </div>
         ) : (
           <div className="space-y-2">
               <div className="flex justify-between items-baseline">
-                  <span className="text-sm text-muted-foreground flex items-center"><Users className="mr-2 h-4 w-4" />Progreso</span>
-                  <span className="text-sm font-medium">{members}/{totalMembers} Miembros</span>
+                  <span className="text-sm text-muted-foreground">Miembros Suscriptos/Necesarios</span>
+                  <span className="text-sm font-medium">{members}/{totalMembers}</span>
               </div>
               <Progress value={progress} aria-label={`${progress}% completado`} />
           </div>
