@@ -38,9 +38,10 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
     const groupData = getGroupById(groupId);
     if (groupData) {
       setGroup(groupData);
-      const planData = getPlanDetails(groupId);
-      setPlan(planData);
-      setIsMember(!!planData);
+      
+      const userPlan = getPlanDetails(groupId);
+      setPlan(userPlan);
+      setIsMember(!!userPlan);
     }
     setLoading(false);
   }, [groupId]);
@@ -59,6 +60,15 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
             title: "¡Suscripción en proceso!",
             description: "Has sido añadido al grupo. Revisa tu panel para confirmarlo.",
         });
+        // This is a mock to simulate joining
+        setIsMember(true);
+        const newPlan = getPlanDetails(groupId) || {
+            orderId: Math.floor(Math.random() * (group?.totalMembers || 0)) + 1,
+            groupId: groupId,
+            userId: 'user-1',
+            payments: []
+        };
+        setPlan(newPlan);
     }
   };
 
@@ -285,5 +295,3 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
     </div>
   );
 }
-
-    
