@@ -79,8 +79,8 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
                 </CardHeader>
                 <CardContent>
                     <div className="space-y-4">
-                        <div className="flex justify-between items-center"><p>Mes 1: <Badge variant="outline">ORDEN ID: ORD-003-C (Licitación)</Badge></p><span className="text-sm text-muted-foreground">15/06/2024</span></div>
-                        <div className="flex justify-between items-center"><p>Mes 2: <Badge variant="outline">ORDEN ID: ORD-009-G (Sorteo)</Badge></p><span className="text-sm text-muted-foreground">15/07/2024</span></div>
+                        <div className="flex justify-between items-center"><div>Mes 1: <Badge variant="outline">ORDEN ID: ORD-003-C (Licitación)</Badge></div><span className="text-sm text-muted-foreground">15/06/2024</span></div>
+                        <div className="flex justify-between items-center"><div>Mes 2: <Badge variant="outline">ORDEN ID: ORD-009-G (Sorteo)</Badge></div><span className="text-sm text-muted-foreground">15/07/2024</span></div>
                     </div>
                 </CardContent>
             </Card>
