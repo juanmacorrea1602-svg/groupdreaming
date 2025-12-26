@@ -27,7 +27,6 @@ export function CreateGroupDialog() {
     const capitalNum = parseInt(capital);
     const termNum = parseInt(term);
 
-    // Basic validation
     if (isNaN(capitalNum) || isNaN(termNum) || capitalNum <= 0 || termNum <= 0) {
       toast({
         variant: "destructive",
@@ -37,7 +36,6 @@ export function CreateGroupDialog() {
       return;
     }
 
-    // Check if a group with the same characteristics exists and is "Abierto"
     const existingGroup = groups.find(
       g => g.capital === capitalNum && g.term === termNum && g.status === 'Abierto'
     );
@@ -47,14 +45,11 @@ export function CreateGroupDialog() {
         title: "Grupo existente",
         description: "Ya existe un grupo con estas características. ¡Únete para completarlo más rápido!",
       });
-      // Here you would redirect the user, e.g., router.push(`/grupos/${existingGroup.id}`)
     } else {
-      // Logic to create a new group would go here
       toast({
         title: "¡Éxito!",
         description: "Nuevo grupo creado. Serás redirigido en breve.",
       });
-      // Simulate creation and close
     }
     setOpen(false);
   };

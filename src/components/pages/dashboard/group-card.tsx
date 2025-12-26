@@ -11,7 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { differenceInMonths } from 'date-fns';
+import { differenceInMonths, parse } from 'date-fns';
 
 type GroupCardProps = {
   group: Group;
@@ -25,11 +25,6 @@ const statusConfig = {
   'Cerrado': { color: 'bg-gray-100 text-gray-800 border-gray-200', icon: CircleSlash },
 };
 
-function parseDate(dateString: string): Date {
-  const [day, month, year] = dateString.split('/');
-  return new Date(Number(year), Number(month) - 1, Number(day));
-}
-
 export function GroupCard({ group, context }: GroupCardProps) {
   const { capital, id, status, averageFee, term, members, totalMembers, statusDate } = group;
   const progress = (members / totalMembers) * 100;
@@ -39,7 +34,7 @@ export function GroupCard({ group, context }: GroupCardProps) {
   let termProgress = 0;
   let monthsElapsed = 0;
   if (status === 'Activo' && statusDate) {
-    const startDate = parseDate(statusDate);
+    const startDate = parse(statusDate, 'dd/MM/yyyy', new Date());
     const now = new Date();
     monthsElapsed = differenceInMonths(now, startDate);
     if (monthsElapsed < 0) monthsElapsed = 0;
