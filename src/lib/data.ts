@@ -112,7 +112,7 @@ let groupCounter = 100;
 capitals.forEach(capital => {
     let availableTerms = allTerms;
 
-    // Rule: if capital >= 50000, minimum term is 60
+    // Rule: if capital >= 50000, only allow terms >= 60
     if (capital >= 50000) {
         availableTerms = allTerms.filter(t => t >= 60);
     } 
@@ -130,13 +130,15 @@ capitals.forEach(capital => {
         const id = `G-${capital}-${term}`;
         const existing = existingGroups.find(g => g.capital === capital && g.term === term);
         if (!existing) {
+            // Deterministic member count based on capital and term to avoid hydration errors
+            const deterministicValue = (capital / 1000 + term) % (term * 2);
             generatedGroups.push(
                 createGroup(
                     `gen-${groupCounter++}`,
                     capital,
                     term,
                     'Abierto',
-                    Math.floor(Math.random() * (term * 2)), // Random members for variety
+                    Math.floor(deterministicValue), // Use a deterministic value
                     '20/07/2024'
                 )
             );
