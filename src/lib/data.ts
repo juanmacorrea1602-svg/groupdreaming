@@ -85,77 +85,40 @@ const generatePayments = (group: Group): FeePayment[] => {
     return payments;
 }
 
+const createGroup = (id: string, capital: number, term: number, status: Group['status'], members: number, statusDate: string): Group => ({
+  id,
+  capital,
+  term,
+  status,
+  statusDate,
+  members,
+  totalMembers: term * 2,
+  get averageFee() { return this.capital / this.term; }
+});
 
 export const groups: Group[] = [
-  {
-    id: '2025052200001',
-    capital: 50000,
-    term: 60,
-    status: 'Activo',
-    statusDate: '20/05/2024',
-    members: 60, 
-    totalMembers: 120, 
-    averageFee: 985,
-  },
-  {
-    id: '2025052200002',
-    capital: 25000,
-    term: 48,
-    status: 'Pendiente',
-    statusDate: '15/06/2024',
-    members: 48,
-    totalMembers: 96,
-    averageFee: 620,
-  },
-  {
-    id: '2025052200003',
-    capital: 100000,
-    term: 120,
-    status: 'Activo',
-    statusDate: '01/07/2024',
-    members: 1,
-    totalMembers: 240, 
-    averageFee: 998,
-  },
-  {
-    id: '2025052200004',
-    capital: 10000,
-    term: 24,
-    status: 'Abierto',
-    statusDate: '10/07/2024',
-    members: 20,
-    totalMembers: 48,
-    averageFee: 490,
-  },
-  {
-    id: '2025052200005',
-    capital: 75000,
-    term: 84,
-    status: 'Activo',
-    statusDate: '01/01/2023',
-    members: 84, // One year of payments
-    totalMembers: 168,
-    averageFee: 1050,
-  },
-  {
-    id: '2025052200006',
-    capital: 15000,
-    term: 36,
-    status: 'Cerrado',
-    statusDate: '01/01/2020',
-    members: 72,
-    totalMembers: 72,
-    averageFee: 500,
-  }
+  createGroup('2025052200001', 50000, 60, 'Activo', 5, '20/05/2024'),
+  createGroup('2025052200002', 25000, 48, 'Pendiente', 48, '15/06/2024'),
+  createGroup('2025052200003', 100000, 120, 'Activo', 1, '01/07/2024'),
+  createGroup('2025052200004', 10000, 24, 'Abierto', 20, '10/07/2024'),
+  createGroup('2025052200005', 75000, 84, 'Activo', 12, '01/01/2023'),
+  createGroup('2025052200006', 15000, 36, 'Cerrado', 72, '01/01/2020'),
+  createGroup('2025052200007', 50000, 60, 'Abierto', 110, '10/07/2024'),
+  createGroup('2025052200008', 50000, 84, 'Abierto', 80, '11/07/2024'),
+  createGroup('2025052200009', 25000, 48, 'Abierto', 5, '12/07/2024'),
+  createGroup('2025052200010', 10000, 36, 'Abierto', 30, '13/07/2024'),
+  createGroup('2025052200011', 10000, 24, 'Abierto', 40, '14/07/2024'),
+  createGroup('2025052200012', 75000, 84, 'Abierto', 150, '15/07/2024'),
+  createGroup('2025052200013', 15000, 36, 'Activo', 72, '01/02/2022'),
 ];
 
-export const userPlans: UserPlan[] = groups.map((group, index) => ({
-    orderId: index + 1,
-    groupId: group.id,
-    userId: 'user-1',
-    payments: generatePayments(group)
-}));
-
+export const userPlans: UserPlan[] = [
+    { orderId: 1, groupId: '2025052200001', userId: 'user-1', payments: generatePayments(groups[0]) },
+    { orderId: 2, groupId: '2025052200002', userId: 'user-1', payments: generatePayments(groups[1]) },
+    { orderId: 3, groupId: '2025052200003', userId: 'user-1', payments: generatePayments(groups[2]) },
+    { orderId: 4, groupId: '2025052200005', userId: 'user-1', payments: generatePayments(groups[4]) },
+    { orderId: 5, groupId: '2025052200006', userId: 'user-1', payments: generatePayments(groups[5]) },
+];
 
 export const auctionPlans: AuctionPlan[] = [
     {
