@@ -11,7 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { differenceInMonths, parse } from 'date-fns';
+import { differenceInMonths, parse, isValid } from 'date-fns';
 
 type GroupCardProps = {
   group: Group;
@@ -35,11 +35,13 @@ export function GroupCard({ group, context }: GroupCardProps) {
   let monthsElapsed = 0;
   if (status === 'Activo' && statusDate) {
     const startDate = parse(statusDate, 'dd/MM/yyyy', new Date());
-    const now = new Date();
-    monthsElapsed = differenceInMonths(now, startDate);
-    if (monthsElapsed < 0) monthsElapsed = 0;
-    if (monthsElapsed > term) monthsElapsed = term;
-    termProgress = (monthsElapsed / term) * 100;
+    if(isValid(startDate)) {
+      const now = new Date();
+      monthsElapsed = differenceInMonths(now, startDate);
+      if (monthsElapsed < 0) monthsElapsed = 0;
+      if (monthsElapsed > term) monthsElapsed = term;
+      termProgress = (monthsElapsed / term) * 100;
+    }
   }
 
   const renderActionButtons = () => {
@@ -110,7 +112,7 @@ export function GroupCard({ group, context }: GroupCardProps) {
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 text-muted-foreground" />
-            <span>Cuota: <strong>USD {averageFee.toLocaleString('en-US')}</strong></span>
+            <span>Cuota promedio: <strong>USD {averageFee.toLocaleString('en-US')}</strong></span>
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-muted-foreground" />
