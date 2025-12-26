@@ -30,6 +30,9 @@ export type UserPlan = {
   groupId: string;
   userId: string;
   payments: FeePayment[];
+  adjudicationStatus?: 'Pendiente de Garantía' | 'Adjudicado';
+  adjudicationMethod?: 'Sorteo' | 'Licitación';
+  adjudicationDate?: string; // "dd/MM/yyyy"
 };
 
 export type AuctionPlan = {

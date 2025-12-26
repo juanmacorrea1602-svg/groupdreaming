@@ -5,10 +5,11 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { auctionPlans, users } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BarChart, Calendar, Tag, Users as UsersIcon, Hourglass, FileText, DollarSign } from "lucide-react";
+import { ArrowRight, BarChart, Calendar, Tag, Users as UsersIcon, Hourglass, FileText, DollarSign, Trophy, ShieldCheck, CalendarClock } from "lucide-react";
 import Link from "next/link";
 import { UserReliabilityScore } from "@/components/features/user-reliability-score";
-import { differenceInMonths, parse, isValid } from 'date-fns';
+import { differenceInMonths, parse, isValid, differenceInDays } from 'date-fns';
+import { cn } from "@/lib/utils";
 
 
 export default function SubastasPage() {
@@ -47,6 +48,17 @@ export default function SubastasPage() {
                     if (monthsElapsed > plan.group.term) monthsElapsed = plan.group.term;
                 }
             }
+            
+            let guaranteeDaysRemaining: number | null = null;
+            if (plan.plan.adjudicationStatus && plan.plan.adjudicationDate) {
+                const adjudicationDate = parse(plan.plan.adjudicationDate, 'dd/MM/yyyy', new Date());
+                if (isValid(adjudicationDate)) {
+                    const deadline = new Date(adjudicationDate);
+                    deadline.setDate(deadline.getDate() + 5); // 2 para aceptar + 3 para presentar
+                    const remaining = differenceInDays(deadline, new Date());
+                    guaranteeDaysRemaining = remaining > 0 ? remaining : 0;
+                }
+            }
 
             const issuedFees = plan.plan.payments.filter(p => p.status === 'Pagado').length;
             const alicuota = plan.group.capital / plan.group.term;
@@ -70,13 +82,35 @@ export default function SubastasPage() {
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
-                    <div className="flex items-center gap-2"><Hourglass className="h-4 w-4 text-muted-foreground" /> <span>Progreso: {monthsElapsed} / {plan.group.term} meses</span></div>
-                    <div className="flex items-center gap-2"><FileText className="h-4 w-4 text-muted-foreground" /> <span>{issuedFees} cuotas emitidas</span></div>
-                    <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${Math.round(alicuota).toLocaleString('en-US')}</span></div>
-                    <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${Math.round(plan.minPrice).toLocaleString('en-US')}</span></div>
-                    <div className="flex items-center gap-2"><UsersIcon className="h-4 w-4 text-muted-foreground" /> <span>{plan.bidders} Ofertantes</span></div>
-                    <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" /> <span>Cierra en: {getTimeRemaining(plan.endDate)}</span></div>
+                <CardContent className="space-y-4">
+                  {plan.plan.adjudicationStatus && (
+                    <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-sm">
+                      <div className="flex items-center gap-2 font-bold text-green-800">
+                        <Trophy className="h-5 w-5" />
+                        <span>Adjudicado por {plan.plan.adjudicationMethod}</span>
+                      </div>
+                       <div className="mt-2 pl-7 space-y-1 text-green-700">
+                           <div className="flex items-center gap-2">
+                                <ShieldCheck className="h-4 w-4" />
+                                <span>Estado: {plan.plan.adjudicationStatus}</span>
+                           </div>
+                           {guaranteeDaysRemaining !== null && plan.plan.adjudicationStatus === 'Pendiente de Garantía' && (
+                               <div className="flex items-center gap-2">
+                                   <CalendarClock className="h-4 w-4" />
+                                   <span>{guaranteeDaysRemaining} días restantes para presentar garantías.</span>
+                               </div>
+                           )}
+                       </div>
+                    </div>
+                  )}
+                  <div className={cn("grid grid-cols-2 md:grid-cols-3 gap-4 text-sm", plan.plan.adjudicationStatus && "pt-4")}>
+                      <div className="flex items-center gap-2"><Hourglass className="h-4 w-4 text-muted-foreground" /> <span>Progreso: {monthsElapsed} / {plan.group.term} meses</span></div>
+                      <div className="flex items-center gap-2"><FileText className="h-4 w-4 text-muted-foreground" /> <span>{issuedFees} cuotas emitidas</span></div>
+                      <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${Math.round(alicuota).toLocaleString('en-US')}</span></div>
+                      <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${Math.round(plan.minPrice).toLocaleString('en-US')}</span></div>
+                      <div className="flex items-center gap-2"><UsersIcon className="h-4 w-4 text-muted-foreground" /> <span>{plan.bidders} Ofertantes</span></div>
+                      <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" /> <span>Cierra en: {getTimeRemaining(plan.endDate)}</span></div>
+                  </div>
                 </CardContent>
                 <CardFooter className="flex justify-between items-center">
                     <UserReliabilityScore user={seller} />

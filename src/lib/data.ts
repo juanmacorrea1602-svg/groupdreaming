@@ -160,12 +160,25 @@ const getUniqueRandomOrderId = (group: Group): number => {
   return orderId;
 };
 
-export const userPlans: UserPlan[] = existingGroups.map(group => ({
-    orderId: getUniqueRandomOrderId(group),
-    groupId: group.id,
-    userId: 'user-1',
-    payments: generatePayments(group)
-}));
+export const userPlans: UserPlan[] = existingGroups.map((group, index) => {
+    const plan: UserPlan = {
+        orderId: getUniqueRandomOrderId(group),
+        groupId: group.id,
+        userId: 'user-1',
+        payments: generatePayments(group)
+    };
+    
+    // Make one plan adjudicated for mock data
+    if (index === 0) { // Adjudicate the first plan
+        plan.adjudicationStatus = 'Pendiente de Garantía';
+        plan.adjudicationMethod = 'Sorteo';
+        const today = new Date();
+        today.setDate(today.getDate() - 1); // Adjudicated yesterday
+        plan.adjudicationDate = today.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'});
+    }
+
+    return plan;
+});
 
 
 // Function to calculate min price based on new business rules
@@ -178,16 +191,26 @@ const calculateMinPrice = (plan: UserPlan): number => {
     return totalMora + (paidAlicuotasTotal * 0.5);
 };
 
+const planForAuction1: UserPlan = { 
+    orderId: getUniqueRandomOrderId(groups[0]), 
+    groupId: '2025052200001', 
+    userId: 'user-2', 
+    payments: generatePayments(groups[0]),
+    adjudicationStatus: 'Pendiente de Garantía',
+    adjudicationMethod: 'Sorteo',
+    adjudicationDate: new Date(new Date().setDate(new Date().getDate() - 1)).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'})
+};
+
 
 export const auctionPlans: AuctionPlan[] = [
     {
         id: 'auc-1',
-        plan: { orderId: getUniqueRandomOrderId(groups[0]), groupId: '2025052200001', userId: 'user-2', payments: generatePayments(groups[0]) },
-        group: groups.find(g => g.id === '2025052200001')!,
+        plan: planForAuction1,
+        group: groups.find(g => g.id === planForAuction1.groupId)!,
         sellerId: 'user-2',
         get minPrice() { return calculateMinPrice(this.plan); },
         maxPrice: 0, // No max price
-        currentBid: calculateMinPrice({ orderId: getUniqueRandomOrderId(groups[0]), groupId: '2025052200001', userId: 'user-2', payments: generatePayments(groups[0]) }), // Initial bid is min price
+        currentBid: calculateMinPrice(planForAuction1), // Initial bid is min price
         bidders: 0,
         endDate: new Date(new Date().getTime() + 48 * 60 * 60 * 1000), // 48 hours from now
     },
