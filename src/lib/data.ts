@@ -107,6 +107,7 @@ const existingGroups: Group[] = [
 const group1 = existingGroups.find(g => g.id === '2025052200001');
 if (group1) {
     group1.adjudicationHistory = [
+        { month: 'Mayo 2024', lotteryWinner: 78, bidWinner: 23 },
         { month: 'Junio 2024', lotteryWinner: 45, bidWinner: 88 },
         { month: 'Julio 2024', lotteryWinner: 12, bidWinner: 101 },
     ];
