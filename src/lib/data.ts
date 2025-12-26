@@ -107,7 +107,8 @@ const existingGroups: Group[] = [
 const group1 = existingGroups.find(g => g.id === '2025052200001');
 if (group1) {
     group1.adjudicationHistory = [
-        { month: 'Junio 2024', lotteryWinner: 45, bidWinner: 88 }
+        { month: 'Junio 2024', lotteryWinner: 45, bidWinner: 88 },
+        { month: 'Julio 2024', lotteryWinner: 12, bidWinner: 101 },
     ];
 }
 const group3 = existingGroups.find(g => g.id === '2025052200003');
@@ -116,6 +117,20 @@ if (group3) {
         { month: 'Julio 2024', lotteryWinner: 12, bidWinner: 180 }
     ];
 }
+
+const group5 = existingGroups.find(g => g.id === '2025052200005');
+if (group5) {
+    group5.adjudicationHistory = [
+        { month: 'Enero 2023', lotteryWinner: 1, bidWinner: 80 },
+        { month: 'Febrero 2023', lotteryWinner: 22, bidWinner: 5 },
+        { month: 'Marzo 2023', lotteryWinner: 43, bidWinner: 150 },
+        { month: 'Abril 2023', lotteryWinner: 91, bidWinner: 33 },
+        { month: 'Mayo 2023', lotteryWinner: 7, bidWinner: 121 },
+        { month: 'Junio 2023', lotteryWinner: 65, bidWinner: 4 },
+        { month: 'Julio 2023', lotteryWinner: 111, bidWinner: 99 },
+    ];
+}
+
 
 const generatedGroups: Group[] = [];
 const capitals = [5000, 10000, 15000, 20000, 30000, 40000, 50000, 75000, 100000];

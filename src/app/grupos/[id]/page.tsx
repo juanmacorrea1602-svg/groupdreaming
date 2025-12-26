@@ -247,7 +247,7 @@ export default function GroupDetailPage() {
                                             </div>
                                         </div>
                                     ) : (
-                                        <Badge variant="outline" className="font-normal">Pendiente</Badge>
+                                        <Badge variant="outline" className="font-normal">Sin adjudicaciones este mes</Badge>
                                     )}
                                 </div>
                             )})}
@@ -256,7 +256,7 @@ export default function GroupDetailPage() {
                          <div className="text-center py-8">
                             <UserCheck className="h-10 w-10 mx-auto text-muted-foreground/50" />
                             <p className="mt-4 text-sm text-muted-foreground">
-                                {group.status === 'Activo' ? 'El historial de adjudicaciones aparecerá aquí.' : 'Aún no hay adjudicaciones en este grupo.'}
+                                {group.status === 'Activo' ? 'El historial de adjudicaciones aparecerá aquí una vez que comiencen.' : 'Aún no hay adjudicaciones en este grupo.'}
                             </p>
                         </div>
                     )}
