@@ -22,22 +22,22 @@ export const features = [
     {
         icon: Scale,
         title: "Vs. Crédito Tradicional",
-        description: "Olvida las tasas de interés abusivas y los requisitos interminables. En Group Dreaming 1.0, el interés es 0%, lo que te permite planificar sin sorpresas."
+        description: "Olvida las tasas de interés y los requisitos interminables. En Group Dreaming 1.0, el interés es 0%, permitiéndote planificar sin sorpresas."
     },
     {
         icon: PiggyBank,
         title: "Vs. Plan de Ahorro",
-        description: "Un plan de ahorro tradicional te obliga a comprar un bien específico. Aquí, obtienes el capital y lo usas con total libertad: remodela tu casa, viaja, invierte o empieza ese negocio que tanto sueñas."
+        description: "Un plan de ahorro tradicional te ata a un bien específico. Aquí, obtienes el capital y lo usas con total libertad para tu proyecto, sea cual sea."
     },
     {
         icon: Rocket,
         title: "Acelera tus Sueños",
-        description: "Nuestra plataforma está diseñada para que personas con la misma visión se unan en grupos, creando una sinergia que les permite a todos alcanzar sus objetivos de capital de forma más rápida y segura."
+        description: "Nuestra plataforma une a personas con la misma visión, creando una sinergia que permite a todos alcanzar sus metas de capital de forma más rápida y segura."
     },
     {
         icon: Lightbulb,
         title: "Inversión Inteligente",
-        description: "Mientras esperas tu adjudicación, estás construyendo un capital sólido en dólares. Es una forma de ahorro disciplinado que, al final del plan, se convierte en la herramienta para lograr tus metas más ambiciosas."
+        description: "Mientras esperas tu adjudicación, construyes un capital sólido en dólares. Es un ahorro disciplinado que se convierte en la herramienta para lograr tus metas."
     }
 ]
 
