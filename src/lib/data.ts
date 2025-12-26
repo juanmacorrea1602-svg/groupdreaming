@@ -116,9 +116,9 @@ capitals.forEach(capital => {
     if (capital >= 50000) {
         availableTerms = allTerms.filter(t => t >= 60);
     } 
-    // Rule: if capital > 30000 and < 50000, exclude terms 12 and 24
-    else if (capital > 30000 && capital < 50000) {
-        availableTerms = allTerms.filter(t => t !== 12 && t !== 24);
+    // Rule: if capital >= 30000, exclude terms 12, 24, 36
+    else if (capital >= 30000) {
+        availableTerms = allTerms.filter(t => ![12, 24, 36].includes(t));
     }
     
     availableTerms.forEach(term => {
