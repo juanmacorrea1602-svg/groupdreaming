@@ -106,16 +106,22 @@ const existingGroups: Group[] = [
 
 const generatedGroups: Group[] = [];
 const capitals = [5000, 10000, 15000, 20000, 30000, 40000, 50000, 75000, 100000];
-const terms = Array.from({ length: 10 }, (_, i) => (i + 1) * 12);
+const allTerms = Array.from({ length: 10 }, (_, i) => (i + 1) * 12); // [12, 24, 36, 48, 60, 72, 84, 96, 108, 120]
 let groupCounter = 100;
 
 capitals.forEach(capital => {
-    terms.forEach(term => {
-        // Exclude terms 12 and 24 for capitals > 30000 and <= 50000
-        if (capital > 30000 && capital <= 50000 && (term === 12 || term === 24)) {
-            return;
-        }
+    let availableTerms = allTerms;
 
+    // Rule: if capital >= 50000, minimum term is 60
+    if (capital >= 50000) {
+        availableTerms = allTerms.filter(t => t >= 60);
+    } 
+    // Rule: if capital > 30000 and < 50000, exclude terms 12 and 24
+    else if (capital > 30000 && capital < 50000) {
+        availableTerms = allTerms.filter(t => t !== 12 && t !== 24);
+    }
+    
+    availableTerms.forEach(term => {
         const id = `G-${capital}-${term}`;
         const existing = existingGroups.find(g => g.capital === capital && g.term === term);
         if (!existing) {
