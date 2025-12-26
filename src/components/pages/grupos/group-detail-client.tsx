@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Group, UserPlan, FeePayment } from '@/lib/definitions';
+import { getGroupById, getPlanDetails } from '@/lib/data';
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { DollarSign, HandCoins, Landmark, Eye } from "lucide-react";
+import { DollarSign, HandCoins, Landmark, Eye, Loader2 } from "lucide-react";
 import { FeeReceiptDialog } from './fee-receipt-dialog';
 import { Badge } from '@/components/ui/badge';
 import { differenceInMonths, isValid, parse } from 'date-fns';
@@ -20,13 +21,42 @@ type Adjudication = {
   };
 };
 
+export function GroupDetailClient({ groupId }: { groupId: string }) {
+  const [group, setGroup] = useState<Group | null>(null);
+  const [plan, setPlan] = useState<UserPlan | undefined>(undefined);
+  const [loading, setLoading] = useState(true);
 
-export function GroupDetailClient({ group, plan }: { group: Group, plan: UserPlan | undefined }) {
   const [showAllFees, setShowAllFees] = useState(false);
   const [selectedFee, setSelectedFee] = useState<FeePayment | null>(null);
+
+  useEffect(() => {
+    const groupData = getGroupById(groupId);
+    if (groupData) {
+      setGroup(groupData);
+      const planData = getPlanDetails(groupId);
+      setPlan(planData);
+    }
+    setLoading(false);
+  }, [groupId]);
+
+  if (loading) {
+    return (
+       <div className="container mx-auto px-0 flex justify-center items-center h-64">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+       </div>
+    )
+  }
+
+  if (!group) {
+    return (
+      <div className="container mx-auto px-0">
+        <h1 className="text-2xl font-bold">Grupo no encontrado</h1>
+        <p>El grupo que estás buscando no existe.</p>
+      </div>
+    );
+  }
   
   const fees = plan?.payments || [];
-  
   const feesToShow = showAllFees ? fees : fees.slice(0, 5);
 
   const statusConfig = {
@@ -54,21 +84,19 @@ export function GroupDetailClient({ group, plan }: { group: Group, plan: UserPla
     for (let i = 0; i < monthsElapsed; i++) {
       const monthNumber = i + 1;
       
-      // Raffle Winner (deterministic based on month)
       let raffleWinnerOrderId;
       do {
         raffleWinnerOrderId = ((monthNumber * 3) + i) % group.totalMembers + 1;
       } while (usedOrderIds.includes(raffleWinnerOrderId));
       usedOrderIds.push(raffleWinnerOrderId);
 
-      // Bid Winner (deterministic based on month)
       let bidWinnerOrderId;
        do {
         bidWinnerOrderId = ((monthNumber * 5) + i) % group.totalMembers + 1;
       } while (usedOrderIds.includes(bidWinnerOrderId));
       usedOrderIds.push(bidWinnerOrderId);
       
-      const bidInstallments = Math.floor(Math.random() * (group.term / 2)) + 1; // Random bid between 1 and half the term
+      const bidInstallments = Math.floor(Math.random() * (group.term / 2)) + 1;
   
       history.push({
         month: monthNumber,
@@ -83,7 +111,6 @@ export function GroupDetailClient({ group, plan }: { group: Group, plan: UserPla
   };
 
   const adjudicationHistory = getAdjudicationHistory();
-
 
   return (
     <div className="container mx-auto px-0">
