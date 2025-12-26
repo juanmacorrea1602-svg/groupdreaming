@@ -1,0 +1,74 @@
+import { PageHeader } from "@/components/shared/page-header";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { auctionPlans, users } from "@/lib/data";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, BarChart, Calendar, Tag, Users as UsersIcon } from "lucide-react";
+import Link from "next/link";
+import { UserReliabilityScore } from "@/components/features/user-reliability-score";
+
+export default function SubastasPage() {
+  return (
+    <div className="container mx-auto px-0">
+      <PageHeader
+        title="Subasta de Planes"
+        description="Mercado secundario para comprar y vender planes de inversión activos."
+      />
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 space-y-6">
+          {auctionPlans.map(plan => {
+            const seller = users.find(u => u.id === plan.sellerId);
+            if (!seller) return null;
+
+            return (
+              <Card key={plan.id} className="hover:shadow-md transition-shadow">
+                <CardHeader>
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <Badge variant="secondary" className="mb-2">ID Plan: {plan.plan.orderId}</Badge>
+                      <CardTitle className="font-headline text-2xl">
+                        Plan de Ahorro USD {plan.group.capital.toLocaleString('en-US')}
+                      </CardTitle>
+                      <CardDescription>
+                        Grupo ID {plan.group.id} - {plan.group.term} cuotas
+                      </CardDescription>
+                    </div>
+                    <div className="text-right">
+                       <div className="text-sm text-muted-foreground">Oferta actual</div>
+                       <div className="text-2xl font-bold text-primary">USD {plan.currentBid.toLocaleString('en-US')}</div>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                    <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${plan.minPrice.toLocaleString('en-US')}</span></div>
+                    <div className="flex items-center gap-2"><BarChart className="h-4 w-4 text-muted-foreground" /> <span>Max: ${plan.maxPrice.toLocaleString('en-US')}</span></div>
+                    <div className="flex items-center gap-2"><UsersIcon className="h-4 w-4 text-muted-foreground" /> <span>{plan.bidders} Ofertantes</span></div>
+                    <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" /> <span>Cierra en: {Math.ceil((plan.endDate.getTime() - new Date().getTime()) / (1000 * 3600 * 24))} días</span></div>
+                </CardContent>
+                <CardFooter className="flex justify-between items-center">
+                    <UserReliabilityScore user={seller} />
+                    <Button asChild>
+                        <Link href="#">Ofertar <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                    </Button>
+                </CardFooter>
+              </Card>
+            )
+          })}
+        </div>
+        <div className="lg:col-span-1">
+          <Card className="sticky top-20">
+            <CardHeader>
+                <CardTitle className="font-headline">¿Cómo funciona?</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4 text-sm text-muted-foreground">
+                <p>1. Los vendedores publican sus planes indicando un rango de precio.</p>
+                <p>2. Los compradores ofertan por los planes. Puedes ver el ranking de reputación del vendedor.</p>
+                <p>3. Al ganar una subasta, el plan se transfiere a tu cuenta y continúas con los pagos.</p>
+                <p>Todas las operaciones son seguras y requieren validación de identidad.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-avatar-1",
+      "description": "User avatar for the header",
+      "imageUrl": "https://images.unsplash.com/photo-1624395213043-fa2e123b2656?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY2NzQwMjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "group-card-1",
+      "description": "Image for a group card",
+      "imageUrl": "https://images.unsplash.com/photo-1504607798333-52a30db54a5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZmluYW5jaWFsJTIwY2hhcnR8ZW58MHx8fHwxNzY2NzMxMTkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "financial chart"
+    },
+    {
+      "id": "group-card-2",
+      "description": "Image for a group card",
+      "imageUrl": "https://images.unsplash.com/photo-1579621970588-a35d0e7ab9b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpbnZlc3RtZW50JTIwZ3Jvd3RofGVufDB8fHx8MTc2Njc2MzkyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "investment growth"
+    },
+    {
+      "id": "group-card-3",
+      "description": "Image for a group card",
+      "imageUrl": "https://images.unsplash.com/photo-1711991833778-0e6dcc773c85?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZG9sbGFyJTIwYmlsbHN8ZW58MHx8fHwxNzY2NzY5NzcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dollar bills"
+    },
+    {
+      "id": "user-reliability-avatar",
+      "description": "Avatar for user reliability score component",
+      "imageUrl": "https://images.unsplash.com/photo-1551836022-deb4988cc6c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwcm9mZXNzaW9uYWwlMjBwZXJzb258ZW58MHx8fHwxNzY2NzEzOTQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional person"
+    }
+  ]
 }
