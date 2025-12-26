@@ -73,7 +73,7 @@ export default function SobreNosotrosPage() {
                              <TableCell className="border-l border-primary/20 bg-primary/5">
                                 <div className="flex items-start gap-2 text-left">
                                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
-                                    <span><strong className="block">Propósito Libre:</strong> Tú defines tu sueño (meta de capital), sin ataduras.</span>
+                                    <span><strong className="block">Agilidad y Liquidez:</strong> El capital se acredita en tu wallet para uso inmediato, ideal para aprovechar oportunidades de mercado.</span>
                                 </div>
                             </TableCell>
                         </TableRow>
@@ -226,5 +226,7 @@ export default function SobreNosotrosPage() {
     </div>
   );
 }
+
+    
 
     
