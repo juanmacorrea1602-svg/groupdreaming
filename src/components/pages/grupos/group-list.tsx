@@ -6,10 +6,11 @@ import { GroupCard } from "@/components/pages/dashboard/group-card";
 type GroupListProps = {
   capitalFilters: number[];
   termFilters: number[];
+  feeRangeFilters: { min: number, max: number }[];
   sortBy: 'progress' | 'fee_asc' | 'fee_desc' | 'default';
 };
 
-export function GroupList({ capitalFilters, termFilters, sortBy }: GroupListProps) {
+export function GroupList({ capitalFilters, termFilters, feeRangeFilters, sortBy }: GroupListProps) {
   
   let filteredGroups = groups.filter(g => g.status === 'Abierto');
 
@@ -18,6 +19,12 @@ export function GroupList({ capitalFilters, termFilters, sortBy }: GroupListProp
   }
   if (termFilters.length > 0) {
     filteredGroups = filteredGroups.filter(g => termFilters.includes(g.term));
+  }
+
+  if (feeRangeFilters.length > 0) {
+    filteredGroups = filteredGroups.filter(g => 
+        feeRangeFilters.some(range => g.averageFee >= range.min && g.averageFee <= range.max)
+    );
   }
 
   switch (sortBy) {

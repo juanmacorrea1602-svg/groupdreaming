@@ -13,11 +13,21 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 const capitalOptions = Array.from(new Set(groups.map(g => g.capital))).sort((a, b) => a - b);
 const termOptions = Array.from(new Set(groups.map(g => g.term))).sort((a, b) => a - b);
 
+const maxAverageFee = Math.max(...groups.map(g => g.averageFee));
+const feeRangeStep = 250;
+const feeRanges = Array.from({ length: Math.ceil(maxAverageFee / feeRangeStep) }, (_, i) => {
+  const min = i * feeRangeStep;
+  const max = (i + 1) * feeRangeStep - 1;
+  return { label: `$${min.toLocaleString()} - $${max.toLocaleString()}`, min, max };
+});
+
+
 type SortOption = 'progress' | 'fee_asc' | 'fee_desc' | 'default';
 
 export default function GruposPage() {
   const [capitalFilters, setCapitalFilters] = useState<number[]>([]);
   const [termFilters, setTermFilters] = useState<number[]>([]);
+  const [feeRangeFilters, setFeeRangeFilters] = useState<{min: number, max: number}[]>([]);
   const [sortBy, setSortBy] = useState<SortOption>('default');
 
   const handleCapitalChange = (capital: number) => {
@@ -29,6 +39,14 @@ export default function GruposPage() {
   const handleTermChange = (term: number) => {
     setTermFilters(prev =>
       prev.includes(term) ? prev.filter(t => t !== term) : [...prev, term]
+    );
+  };
+  
+  const handleFeeRangeChange = (range: {min: number, max: number}) => {
+    setFeeRangeFilters(prev =>
+        prev.some(r => r.min === range.min)
+            ? prev.filter(r => r.min !== range.min)
+            : [...prev, range]
     );
   };
 
@@ -47,7 +65,7 @@ export default function GruposPage() {
         <CardHeader>
           <CardTitle className="font-headline text-xl">Filtros y Orden</CardTitle>
         </CardHeader>
-        <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="space-y-2">
             <h3 className="font-semibold mb-3">Capital (USD)</h3>
             <ScrollArea className="h-48">
@@ -86,6 +104,25 @@ export default function GruposPage() {
               </div>
             </ScrollArea>
           </div>
+          <div className="space-y-2">
+            <h3 className="font-semibold mb-3">Cuota Promedio (USD)</h3>
+             <ScrollArea className="h-48">
+              <div className="space-y-2">
+                {feeRanges.map(range => (
+                  <div key={range.label} className="flex items-center space-x-2">
+                    <Checkbox
+                      id={`fee-${range.label}`}
+                      checked={feeRangeFilters.some(r => r.min === range.min)}
+                      onCheckedChange={() => handleFeeRangeChange(range)}
+                    />
+                    <Label htmlFor={`fee-${range.label}`} className="font-normal">
+                      {range.label}
+                    </Label>
+                  </div>
+                ))}
+              </div>
+            </ScrollArea>
+          </div>
           <div className="space-y-4">
             <h3 className="font-semibold">Ordenar por</h3>
             <RadioGroup 
@@ -114,7 +151,12 @@ export default function GruposPage() {
         </CardContent>
       </Card>
       
-      <GroupList capitalFilters={capitalFilters} termFilters={termFilters} sortBy={sortBy} />
+      <GroupList 
+        capitalFilters={capitalFilters} 
+        termFilters={termFilters} 
+        feeRangeFilters={feeRangeFilters}
+        sortBy={sortBy} 
+      />
     </div>
   );
 }
