@@ -14,13 +14,13 @@ const capitalOptions = Array.from(new Set(groups.map(g => g.capital))).sort((a, 
 const termOptions = Array.from(new Set(groups.map(g => g.term))).sort((a, b) => a - b);
 
 const maxAverageFee = Math.max(...groups.map(g => g.averageFee));
-const feeRangeStep = 750;
+const feeRangeStep = 250;
 const feeRanges = Array.from({ length: Math.ceil(maxAverageFee / feeRangeStep) }, (_, i) => {
   const min = i * feeRangeStep;
   const max = (i + 1) * feeRangeStep - 1;
   return { 
     id: `fee-range-${min}-${max}`,
-    label: `$${min.toLocaleString('en-US')} - $${max.toLocaleString('en-US')}`, 
+    label: `$${min} - $${max}`, 
     min, 
     max 
   };
