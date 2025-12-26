@@ -106,7 +106,7 @@ const existingGroups: Group[] = [
 ];
 
 const generatedGroups: Group[] = [];
-const capitals = Array.from({ length: 20 }, (_, i) => (i + 1) * 5000);
+const capitals = [5000, 10000, 15000, 20000, 30000, 40000, 50000, 75000, 100000];
 const terms = Array.from({ length: 10 }, (_, i) => (i + 1) * 12);
 let groupCounter = 100;
 
