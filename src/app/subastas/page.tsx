@@ -27,7 +27,7 @@ export default function SubastasPage() {
                     <div>
                       <Badge variant="secondary" className="mb-2">ID Plan: {plan.plan.orderId}</Badge>
                       <CardTitle className="font-headline text-2xl">
-                        Plan de Ahorro USD {plan.group.capital.toLocaleString('en-US')}
+                        USD {plan.group.capital.toLocaleString('en-US')}
                       </CardTitle>
                       <CardDescription>
                         Grupo ID {plan.group.id} - {plan.group.term} cuotas
