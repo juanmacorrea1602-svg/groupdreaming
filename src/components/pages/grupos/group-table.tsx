@@ -24,12 +24,13 @@ export function GroupTable({ groups }: GroupTableProps) {
   const myGroups = getMyGroups();
 
   const handleJoinClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (myGroups.length >= 5) {
+    const activeGroupsCount = myGroups.filter(g => g.status !== 'Cerrado').length;
+    if (activeGroupsCount >= 5) {
       e.preventDefault();
       toast({
         variant: 'destructive',
         title: 'Límite de grupos alcanzado',
-        description: 'Ya eres miembro de 5 grupos. No puedes unirte a más.',
+        description: 'Ya eres miembro de 5 grupos activos o pendientes. Los grupos cerrados no cuentan para el límite.',
       });
     }
   };
