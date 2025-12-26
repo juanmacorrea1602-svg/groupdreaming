@@ -76,26 +76,9 @@ export function GroupCard({ group, context }: GroupCardProps) {
     
     // Dashboard context
     return (
-      <div className="flex items-center gap-2 w-full">
-         <Button asChild variant="outline" className="flex-1">
-          <Link href={`/grupos/${id}`}>Ver Detalle</Link>
-        </Button>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon">
-              <MoreVertical className="h-4 w-4" />
-              <span className="sr-only">Más acciones</span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {status === 'Pendiente' && <DropdownMenuItem> <CheckCircle className="mr-2 h-4 w-4" />Confirmar Suscripción</DropdownMenuItem>}
-            {status === 'Activo' && <DropdownMenuItem><HandCoins className="mr-2 h-4 w-4" />Licitar</DropdownMenuItem>}
-            {status === 'Activo' && <DropdownMenuItem><DollarSign className="mr-2 h-4 w-4" />Adelantar Cuotas</DropdownMenuItem>}
-            <DropdownMenuItem disabled={group.status === 'Pendiente'}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive focus:text-destructive"><MinusCircle className="mr-2 h-4 w-4" />Dar de Baja</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
+      <Button asChild className="w-full">
+        <Link href={`/grupos/${id}`}>Ver Detalle</Link>
+      </Button>
     );
   };
 
@@ -116,14 +99,16 @@ export function GroupCard({ group, context }: GroupCardProps) {
         {status === 'Activo' ? (
           <div className="space-y-2">
             <div className="flex justify-between items-baseline">
+                <span className="text-sm text-muted-foreground flex items-center"><Hourglass className="mr-2 h-4 w-4" />Progreso del Plazo</span>
                 <span className="text-sm font-medium">{monthsElapsed} / {term} Cuotas</span>
             </div>
-            <Progress value={termProgress} aria-label={`${termProgress.toFixed(0)}% del plazo completado`} className="[&>div]:bg-green-500" />
+            <Progress value={termProgress} aria-label={`${termProgress.toFixed(0)}% del plazo completado`} />
           </div>
         ) : (
           <div className="space-y-2">
               <div className="flex justify-between items-baseline">
-                  <span className="text-sm font-medium">{members}/{totalMembers}</span>
+                  <span className="text-sm text-muted-foreground flex items-center"><Users className="mr-2 h-4 w-4" />Progreso</span>
+                  <span className="text-sm font-medium">{members}/{totalMembers} Miembros</span>
               </div>
               <Progress value={progress} aria-label={`${progress}% completado`} />
           </div>
@@ -132,7 +117,7 @@ export function GroupCard({ group, context }: GroupCardProps) {
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 text-muted-foreground" />
-            <span>Cuota promedio: <strong>USD {averageFee.toLocaleString('en-US', {maximumFractionDigits: 0})}</strong></span>
+            <span>Cuota promedio: <strong>USD {averageFee.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-muted-foreground" />
