@@ -96,7 +96,7 @@ export default function SubastasPage() {
             <CardContent className="space-y-4 text-sm text-muted-foreground">
                 <p>1. Los vendedores publican sus planes indicando un precio mínimo de subasta.</p>
                 <p>2. Los compradores ofertan por los planes. Puedes ver el ranking de reputación del vendedor.</p>
-                <p>3. Al ganar, tienes 24hs para integrar el capital ofertado en tu wallet. Se te informará la comisión para que puedas abonar el monto final.</p>
+                <p>3. Al ganar, tienes 24hs para integrar el capital ofertado en tu wallet. La comisión de la subasta se prorrateará en las cuotas restantes, y en caso de ser adjudicado, se descontará de ahí.</p>
                 <p>4. Una vez debitado el monto, el plan se transfiere a tu cuenta y continúas con los pagos de las cuotas restantes.</p>
                 <p>5. Todos los planes se entregan libres de deuda. El monto mínimo de la subasta ya incluye cualquier concepto adeudado por el vendedor, el cual será retenido de la venta.</p>
                 <p>6. Si no hay oferentes en el plazo de 48hs, la plataforma absorberá el plan abonando el mínimo a subastar.</p>
