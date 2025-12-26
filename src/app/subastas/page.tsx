@@ -64,7 +64,8 @@ export default function SubastasPage() {
                 <p>1. Los vendedores publican sus planes indicando un rango de precio.</p>
                 <p>2. Los compradores ofertan por los planes. Puedes ver el ranking de reputación del vendedor.</p>
                 <p>3. Al ganar una subasta, el plan se transfiere a tu cuenta y continúas con los pagos.</p>
-                <p>Todas las operaciones son seguras y requieren validación de identidad.</p>
+                <p>4. Todos los planes se entregan libres de deuda. El monto mínimo de la subasta ya incluye cualquier concepto adeudado por el vendedor, el cual será retenido de la venta.</p>
+                <p>5. Todas las operaciones son seguras y requieren validación de identidad.</p>
             </CardContent>
           </Card>
         </div>
