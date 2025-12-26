@@ -122,6 +122,11 @@ capitals.forEach(capital => {
     }
     
     availableTerms.forEach(term => {
+        // Rule: average fee must not exceed 1500
+        if ((capital / term) > 1500) {
+            return;
+        }
+
         const id = `G-${capital}-${term}`;
         const existing = existingGroups.find(g => g.capital === capital && g.term === term);
         if (!existing) {
