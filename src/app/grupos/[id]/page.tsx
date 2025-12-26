@@ -1,7 +1,7 @@
 import { getGroupById, getPlanDetails } from '@/lib/data';
 import { GroupDetailClient } from '@/components/pages/grupos/group-detail-client';
 
-export default async function GroupDetailPage({ params }: { params: { id: string } }) {
+export default function GroupDetailPage({ params }: { params: { id: string } }) {
   const { id } = params;
   const group = getGroupById(id);
   const plan = getPlanDetails(id);
