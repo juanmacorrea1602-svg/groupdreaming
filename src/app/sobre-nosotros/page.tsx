@@ -107,7 +107,7 @@ export default function SobreNosotrosPage() {
                     </div>
                     <div className="flex items-start gap-3">
                         <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Tasa 0% Real:</strong> Sin intereses. Tu cuota se compone de alícuota y gastos transparentes.</div>
+                        <div><strong className="block">Tasa 0% Real:</strong> Sin intereses, gastos de sellado ni derecho de adjudicación. Tu cuota se compone de alícuota y gastos administrativos transparentes.</div>
                     </div>
                      <div className="flex items-start gap-3">
                         <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
