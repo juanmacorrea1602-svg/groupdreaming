@@ -42,8 +42,8 @@ export const groups: Group[] = [
     term: 60,
     status: 'Activo',
     statusDate: '20/05/2024',
-    members: 120, // Corregido: Ya completo
-    totalMembers: 120, // 60 cuotas * 2 adjudicaciones/mes
+    members: 120, 
+    totalMembers: 120, 
     averageFee: 985,
   },
   {
@@ -52,8 +52,8 @@ export const groups: Group[] = [
     term: 48,
     status: 'Pendiente',
     statusDate: '15/06/2024',
-    members: 96, // Corregido: Ya completo
-    totalMembers: 96, // 48 cuotas * 2 adjudicaciones/mes
+    members: 96,
+    totalMembers: 96,
     averageFee: 620,
   },
   {
@@ -63,7 +63,7 @@ export const groups: Group[] = [
     status: 'Abierto',
     statusDate: '01/07/2024',
     members: 85,
-    totalMembers: 240, // 120 cuotas * 2 adjudicaciones/mes
+    totalMembers: 240, 
     averageFee: 998,
   },
   {
@@ -73,20 +73,20 @@ export const groups: Group[] = [
     status: 'Abierto',
     statusDate: '10/07/2024',
     members: 1,
-    totalMembers: 48, // 24 cuotas * 2 adjudicaciones/mes
+    totalMembers: 48,
     averageFee: 490,
   },
 ];
 
 export const userPlans: UserPlan[] = [
-  { orderId: 'ORD-001-A', groupId: '2025052200001', userId: 'user-1' },
-  { orderId: 'ORD-002-B', groupId: '2025052200002', userId: 'user-1' },
+  { orderId: '1', groupId: '2025052200001', userId: 'user-1' },
+  { orderId: '2', groupId: '2025052200002', userId: 'user-1' },
 ];
 
 export const auctionPlans: AuctionPlan[] = [
     {
         id: 'auc-1',
-        plan: { orderId: 'ORD-003-C', groupId: '2025052200001', userId: 'user-2' },
+        plan: { orderId: '3', groupId: '2025052200001', userId: 'user-2' },
         group: groups[0],
         sellerId: 'user-2',
         minPrice: 42000,
@@ -97,7 +97,7 @@ export const auctionPlans: AuctionPlan[] = [
     },
     {
         id: 'auc-2',
-        plan: { orderId: 'ORD-004-D', groupId: '2025052200003', userId: 'user-3' },
+        plan: { orderId: '4', groupId: '2025052200003', userId: 'user-3' },
         group: groups[2],
         sellerId: 'user-3',
         minPrice: 15000,

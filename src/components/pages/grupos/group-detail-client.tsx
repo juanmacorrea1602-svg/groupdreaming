@@ -81,8 +81,8 @@ export function GroupDetailClient({ group, plan }: { group: Group, plan: UserPla
                   </CardHeader>
                   <CardContent>
                       <div className="space-y-4">
-                          <div className="flex justify-between items-center"><div>Mes 1: <Badge variant="outline">ORDEN ID: ORD-003-C (Licitación)</Badge></div><span className="text-sm text-muted-foreground">15/06/2024</span></div>
-                          <div className="flex justify-between items-center"><div>Mes 2: <Badge variant="outline">ORDEN ID: ORD-009-G (Sorteo)</Badge></div><span className="text-sm text-muted-foreground">15/07/2024</span></div>
+                          <div className="flex justify-between items-center"><div>Mes 1: <Badge variant="outline">ORDEN ID: 3 (Licitación)</Badge></div><span className="text-sm text-muted-foreground">15/06/2024</span></div>
+                          <div className="flex justify-between items-center"><div>Mes 2: <Badge variant="outline">ORDEN ID: 9 (Sorteo)</Badge></div><span className="text-sm text-muted-foreground">15/07/2024</span></div>
                       </div>
                   </CardContent>
               </Card>
