@@ -17,17 +17,11 @@ import { isValid, parse, differenceInMonths } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { getMyGroups } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
+import { statusConfig } from '@/lib/config';
 
 type GroupCardProps = {
   group: Group;
   context: 'dashboard' | 'explore';
-};
-
-const statusConfig = {
-  'Abierto': { color: 'bg-blue-100 text-blue-800 border-blue-200', icon: PlayCircle },
-  'Pendiente': { color: 'bg-yellow-100 text-yellow-800 border-yellow-200', icon: Clock },
-  'Activo': { color: 'bg-green-100 text-green-800 border-green-200', icon: CheckCircle },
-  'Cerrado': { color: 'bg-gray-100 text-gray-800 border-gray-200', icon: CircleSlash },
 };
 
 export function GroupCard({ group, context }: GroupCardProps) {
@@ -85,7 +79,7 @@ export function GroupCard({ group, context }: GroupCardProps) {
   const renderActionButtons = () => {
     if (context === 'explore') {
       return (
-        <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+        <Button asChild className="w-full">
           <Link href={`/grupos/${id}`} onClick={handleJoinClick}>Unirme al Grupo</Link>
         </Button>
       );
@@ -93,9 +87,26 @@ export function GroupCard({ group, context }: GroupCardProps) {
     
     // Dashboard context
     return (
-      <Button asChild className="w-full">
-        <Link href={`/grupos/${id}`}>Ver Detalle</Link>
-      </Button>
+      <div className="flex items-center gap-2 w-full">
+         <Button asChild variant="outline" className="flex-1">
+          <Link href={`/grupos/${id}`}>Ver Detalle</Link>
+        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <MoreVertical className="h-4 w-4" />
+              <span className="sr-only">Más acciones</span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {status === 'Pendiente' && <DropdownMenuItem> <CheckCircle className="mr-2 h-4 w-4" />Confirmar Suscripción</DropdownMenuItem>}
+            {status === 'Activo' && <DropdownMenuItem><HandCoins className="mr-2 h-4 w-4" />Licitar</DropdownMenuItem>}
+            {status === 'Activo' && <DropdownMenuItem><DollarSign className="mr-2 h-4 w-4" />Adelantar Cuotas</DropdownMenuItem>}
+            <DropdownMenuItem disabled={group.status === 'Pendiente'}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
+            <DropdownMenuItem className="text-destructive focus:text-destructive"><MinusCircle className="mr-2 h-4 w-4" />Dar de Baja</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
     );
   };
 

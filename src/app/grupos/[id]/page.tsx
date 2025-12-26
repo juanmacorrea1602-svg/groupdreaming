@@ -7,8 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { HandCoins, Landmark, MinusCircle, DollarSign, Download, PlayCircle, Clock, CheckCircle, CircleSlash, Users, Calendar, Target, Award, Ticket, UserCheck, ShieldQuestion } from 'lucide-react';
-import type { FeePayment, Group } from '@/lib/definitions';
+import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Clock, CheckCircle, Users, Calendar, Target, Award, Ticket, ShieldQuestion, CircleSlash } from 'lucide-react';
+import type { FeePayment } from '@/lib/definitions';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { eachMonthOfInterval, format, isValid, parse } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -32,6 +32,7 @@ import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { UserCheck } from 'lucide-react';
 
 const formatCurrency = (value: number) => {
     return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

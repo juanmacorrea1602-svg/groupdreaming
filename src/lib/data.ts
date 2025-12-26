@@ -1,4 +1,4 @@
-import type { Group, UserPlan, AuctionPlan, User, FeePayment, Transaction } from './definitions';
+import type { Group, UserPlan, AuctionPlan, User, FeePayment } from './definitions';
 
 export const currentUser: User = {
     id: 'user-1',
@@ -13,7 +13,7 @@ export const currentUser: User = {
         balance: 8500.00,
         transactions: [
             { id: 'txn-1', date: '15/07/2024', type: 'Depósito', amount: 10000, description: 'Depósito inicial' },
-            { id: 'txn-5', date: '24/07/2024', type: 'Adjudicación', amount: 14500.00, description: 'Adjudicación Grupo 2025052200006' },
+            { id: 'txn-5', date: '24/07/2024', type: 'Adjudicación', amount: 48000.00, description: 'Adjudicación Grupo 2025052200001 (Sorteo)' },
             { id: 'txn-2', date: '16/07/2024', type: 'Pago de Cuota', amount: -525.50, description: 'Cuota #3 Grupo 2025052200001' },
             { id: 'txn-3', date: '20/07/2024', type: 'Retiro', amount: -1000, description: 'Retiro a cuenta bancaria' },
              { id: 'txn-4', date: '25/07/2024', type: 'Comisión', amount: -290.00, description: 'Comisión por subasta de plan' },
@@ -168,7 +168,7 @@ if (group1) {
     group1.adjudicationHistory = [
         { month: 'Mayo 2024', lotteryWinner: 78, bidWinner: 23 },
         { month: 'Junio 2024', lotteryWinner: 45, bidWinner: 88 },
-        { month: 'Julio 2024', lotteryWinner: 12, bidWinner: 101 },
+        { month: 'Julio 2024', lotteryWinner: 51, bidWinner: 101 },
     ];
 }
 const group3 = existingGroups.find(g => g.id === '2025052200003');
