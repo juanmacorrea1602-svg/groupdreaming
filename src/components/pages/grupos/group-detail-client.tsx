@@ -11,6 +11,16 @@ import { FeeReceiptDialog } from './fee-receipt-dialog';
 import { Badge } from '@/components/ui/badge';
 import { differenceInMonths, isValid, parse } from 'date-fns';
 
+type Adjudication = {
+  month: number;
+  raffleWinner: number;
+  bidWinner: {
+    orderId: number;
+    installments: number;
+  };
+};
+
+
 export function GroupDetailClient({ group, plan }: { group: Group, plan: UserPlan | undefined }) {
   const [showAllFees, setShowAllFees] = useState(false);
   const [selectedFee, setSelectedFee] = useState<FeePayment | null>(null);
@@ -25,37 +35,51 @@ export function GroupDetailClient({ group, plan }: { group: Group, plan: UserPla
     'Vencido': 'bg-red-100 text-red-800',
   };
 
-  const getAdjudicationHistory = () => {
+  const getAdjudicationHistory = (): Adjudication[] => {
     if (group.status !== 'Activo' || !group.statusDate) {
       return [];
     }
-
+  
     const startDate = parse(group.statusDate, 'dd/MM/yyyy', new Date());
     if (!isValid(startDate)) return [];
     
     const now = new Date();
     const monthsElapsed = differenceInMonths(now, startDate);
-
+  
     if (monthsElapsed < 0) return [];
     
-    // For demonstration, we'll generate some deterministic winners.
-    const history = [];
-    // We assume 2 adjudications per month: 1 by raffle, 1 by bid.
+    const history: Adjudication[] = [];
+    const usedOrderIds: number[] = [];
+
     for (let i = 0; i < monthsElapsed; i++) {
-        const monthNumber = i + 1;
-        
-        // Raffle Winner (deterministic based on month)
-        const raffleWinnerOrderId = (monthNumber * 3) % group.totalMembers + 1;
-        history.push(`Mes ${monthNumber}: ORDEN ID: ${raffleWinnerOrderId} (Sorteo)`);
-        
-        // Bid Winner (deterministic based on month)
-        const bidWinnerOrderId = (monthNumber * 5) % group.totalMembers + 1;
-        if (bidWinnerOrderId !== raffleWinnerOrderId) {
-             history.push(`Mes ${monthNumber}: ORDEN ID: ${bidWinnerOrderId} (Licitación)`);
+      const monthNumber = i + 1;
+      
+      // Raffle Winner (deterministic based on month)
+      let raffleWinnerOrderId;
+      do {
+        raffleWinnerOrderId = ((monthNumber * 3) + i) % group.totalMembers + 1;
+      } while (usedOrderIds.includes(raffleWinnerOrderId));
+      usedOrderIds.push(raffleWinnerOrderId);
+
+      // Bid Winner (deterministic based on month)
+      let bidWinnerOrderId;
+       do {
+        bidWinnerOrderId = ((monthNumber * 5) + i) % group.totalMembers + 1;
+      } while (usedOrderIds.includes(bidWinnerOrderId));
+      usedOrderIds.push(bidWinnerOrderId);
+      
+      const bidInstallments = Math.floor(Math.random() * (group.term / 2)) + 1; // Random bid between 1 and half the term
+  
+      history.push({
+        month: monthNumber,
+        raffleWinner: raffleWinnerOrderId,
+        bidWinner: {
+          orderId: bidWinnerOrderId,
+          installments: bidInstallments
         }
+      });
     }
-    // Sort chronologically by month
-    return history.sort((a,b) => parseInt(a.split(':')[0].replace('Mes ', '')) - parseInt(b.split(':')[0].replace('Mes ', '')));
+    return history.sort((a,b) => a.month - b.month);
   };
 
   const adjudicationHistory = getAdjudicationHistory();
@@ -119,20 +143,31 @@ export function GroupDetailClient({ group, plan }: { group: Group, plan: UserPla
               <Card>
                   <CardHeader>
                       <CardTitle className="font-headline">Historial de Adjudicaciones</CardTitle>
+                      <CardDescription>Ganadores por sorteo y licitación de cada mes.</CardDescription>
                   </CardHeader>
                   <CardContent>
-                      <div className="space-y-2 text-sm">
-                          {adjudicationHistory.length > 0 ? (
-                              adjudicationHistory.map((entry, index) => (
-                                  <div key={index} className="flex justify-between items-center">
-                                      <Badge variant="outline">{entry.split(':')[1].trim()}</Badge>
-                                      <span className="text-muted-foreground">{entry.split(':')[0]}</span>
-                                  </div>
-                              ))
-                          ) : (
-                              <p className="text-muted-foreground">Aún no hay adjudicaciones en este grupo.</p>
-                          )}
-                      </div>
+                      {adjudicationHistory.length > 0 ? (
+                           <Table>
+                              <TableHeader>
+                                <TableRow>
+                                  <TableHead>Mes</TableHead>
+                                  <TableHead>Ganador Sorteo (ID)</TableHead>
+                                  <TableHead>Ganador Licitación (ID / Cuotas)</TableHead>
+                                </TableRow>
+                              </TableHeader>
+                              <TableBody>
+                                {adjudicationHistory.map((entry) => (
+                                  <TableRow key={entry.month}>
+                                    <TableCell className="font-medium">{entry.month}</TableCell>
+                                    <TableCell>#{entry.raffleWinner}</TableCell>
+                                    <TableCell>#{entry.bidWinner.orderId} ({entry.bidWinner.installments} cuotas)</TableCell>
+                                  </TableRow>
+                                ))}
+                              </TableBody>
+                            </Table>
+                      ) : (
+                          <p className="text-muted-foreground text-sm">Aún no hay adjudicaciones en este grupo.</p>
+                      )}
                   </CardContent>
               </Card>
             )}
