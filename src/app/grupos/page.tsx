@@ -8,6 +8,7 @@ import { groups } from '@/lib/data';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const capitalOptions = Array.from(new Set(groups.map(g => g.capital))).sort((a, b) => a - b);
 const termOptions = Array.from(new Set(groups.map(g => g.term))).sort((a, b) => a - b);
