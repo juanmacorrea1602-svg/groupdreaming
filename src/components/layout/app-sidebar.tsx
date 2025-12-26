@@ -12,7 +12,7 @@ import { Home, Users, BarChart, Handshake, UserCircle, LogOut, Rocket, LucidePro
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const DreamingIcon = (props: LucideProps) => (
+export const DreamingIcon = (props: LucideProps) => (
   <svg
     {...props}
     xmlns="http://www.w3.org/2000/svg"
@@ -36,7 +36,7 @@ const DreamingIcon = (props: LucideProps) => (
 
 
 const menuItems = [
-  { href: '/', label: 'Mis Grupos', icon: Home },
+  { href: '/mis-grupos', label: 'Mis Grupos', icon: Home },
   { href: '/grupos', label: 'Grupos', icon: Users },
   { href: '/subastas', label: 'Subastas', icon: BarChart },
   { href: '/reglas', label: 'Reglas', icon: Handshake },

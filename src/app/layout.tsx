@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { SidebarProvider } from '@/components/ui/sidebar';
 import AppSidebar from '@/components/layout/app-sidebar';
 import Header from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
@@ -8,7 +7,7 @@ import SupportChatbot from '@/components/features/support-chatbot';
 
 export const metadata: Metadata = {
   title: 'Group Dreaming 1.0',
-  description: 'Plataforma de financiamiento colectivo de dólares.',
+  description: 'Plataforma de financiamiento colectivo de dólares a tasa 0%.',
 };
 
 export default function RootLayout({
@@ -16,6 +15,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isAuthenticated = false; // This should be dynamic based on auth state
+
   return (
     <html lang="es">
       <head>
@@ -27,18 +28,16 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased bg-background">
-        <SidebarProvider>
-          <div className="flex min-h-screen">
-            <AppSidebar />
-            <div className="flex-1 flex flex-col w-full">
-              <Header />
-              <main className="flex-1 p-4 md:p-6 lg:p-8">
-                {children}
-              </main>
-            </div>
+        <div className="flex min-h-screen">
+          {isAuthenticated && <AppSidebar />}
+          <div className="flex-1 flex flex-col w-full">
+            <Header />
+            <main className="flex-1 p-8">
+              {children}
+            </main>
           </div>
-          <SupportChatbot />
-        </SidebarProvider>
+        </div>
+        <SupportChatbot />
         <Toaster />
       </body>
     </html>
