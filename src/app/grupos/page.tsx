@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Button } from '@/components/ui/button';
 
 const capitalOptions = Array.from(new Set(groups.map(g => g.capital))).sort((a, b) => a - b);
 const termOptions = Array.from(new Set(groups.map(g => g.term))).sort((a, b) => a - b);
@@ -55,6 +56,13 @@ export default function GruposPage() {
     );
   };
 
+  const handleClearFilters = () => {
+    setCapitalFilters([]);
+    setTermFilters([]);
+    setFeeRangeFilters([]);
+    setSortBy('default');
+  };
+
   return (
     <div className="container mx-auto px-0">
       <div className="flex flex-col md:flex-row justify-between md:items-start mb-8 gap-4">
@@ -67,8 +75,9 @@ export default function GruposPage() {
       </div>
 
       <Card className="mb-8">
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="font-headline text-xl">Filtros y Orden</CardTitle>
+          <Button variant="ghost" onClick={handleClearFilters}>Limpiar filtros</Button>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="space-y-2">
