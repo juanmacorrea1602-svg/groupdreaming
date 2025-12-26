@@ -96,12 +96,26 @@ const createGroup = (id: string, capital: number, term: number, status: Group['s
 });
 
 const existingGroups: Group[] = [
-  createGroup('2025052200001', 50000, 60, 'Activo', 5, '20/05/2024'),
-  createGroup('2025052200002', 25000, 48, 'Pendiente', 96, '15/06/2024'),
-  createGroup('2025052200003', 100000, 120, 'Activo', 1, '01/07/2024'),
-  createGroup('2025052200005', 75000, 84, 'Activo', 12, '01/01/2023'),
+  createGroup('2025052200001', 50000, 60, 'Activo', 120, '20/05/2024'),
+  createGroup('2025052200002', 25000, 48, 'Pendiente', 90, '15/06/2024'),
+  createGroup('2025052200003', 100000, 120, 'Activo', 240, '01/07/2024'),
+  createGroup('2025052200005', 75000, 84, 'Activo', 168, '01/01/2023'),
   createGroup('2025052200006', 15000, 36, 'Cerrado', 72, '01/01/2020'),
 ];
+
+// Add adjudication history to active groups
+const group1 = existingGroups.find(g => g.id === '2025052200001');
+if (group1) {
+    group1.adjudicationHistory = [
+        { month: 'Junio 2024', lotteryWinner: 45, bidWinner: 88 }
+    ];
+}
+const group3 = existingGroups.find(g => g.id === '2025052200003');
+if (group3) {
+    group3.adjudicationHistory = [
+        { month: 'Julio 2024', lotteryWinner: 12, bidWinner: 180 }
+    ];
+}
 
 const generatedGroups: Group[] = [];
 const capitals = [5000, 10000, 15000, 20000, 30000, 40000, 50000, 75000, 100000];
@@ -176,6 +190,14 @@ export const userPlans: UserPlan[] = existingGroups.map((group, index) => {
         today.setDate(today.getDate() - 1); // Adjudicated yesterday
         plan.adjudicationDate = today.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'});
     }
+    if (index === 2) {
+         plan.adjudicationStatus = 'Adjudicado';
+        plan.adjudicationMethod = 'Licitación';
+        const today = new Date();
+        today.setDate(today.getDate() - 30); // Adjudicated a month ago
+        plan.adjudicationDate = today.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'});
+    }
+
 
     return plan;
 });
@@ -237,15 +259,8 @@ export const getOpenGroups = () => {
   return groups.filter(g => g.status === 'Abierto');
 };
 
-export const getGroupById = (id: string) => {
-    const group = groups.find(g => g.id === id);
-    if (!group) {
-        const found = userPlans.find(p => p.groupId === id);
-        if (found) {
-            return groups.find(g => g.id === found.groupId);
-        }
-    }
-    return group;
+export const getGroupById = (id: string): Group | undefined => {
+    return groups.find(g => g.id === id);
 }
 
 export const getPlanDetails = (groupId: string): UserPlan | undefined => {

@@ -5,6 +5,8 @@ import { getMyGroups } from "@/lib/data";
 import { GroupCard } from "./group-card";
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export function MisGruposDashboard() {
   const [showClosed, setShowClosed] = useState(true);
@@ -14,9 +16,12 @@ export function MisGruposDashboard() {
 
   if (myGroups.length === 0) {
     return (
-      <div className="text-center py-20">
+      <div className="text-center py-20 bg-card border rounded-lg">
         <h2 className="text-2xl font-headline">Aún no te has unido a ningún grupo</h2>
-        <p className="text-muted-foreground mt-2">Explora los grupos disponibles y comienza a invertir en tu futuro.</p>
+        <p className="text-muted-foreground mt-2 mb-6">Explora los grupos disponibles y comienza a invertir en tu futuro.</p>
+        <Button asChild>
+            <Link href="/grupos">Explorar Grupos</Link>
+        </Button>
       </div>
     )
   }

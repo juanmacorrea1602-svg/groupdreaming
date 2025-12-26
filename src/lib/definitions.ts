@@ -1,5 +1,11 @@
 export type GroupStatus = 'Abierto' | 'Pendiente' | 'Activo' | 'Cerrado';
 
+export type AdjudicationHistory = {
+  month: string; // e.g., "Junio 2024"
+  lotteryWinner: number; // orderId
+  bidWinner: number; // orderId
+};
+
 export type Group = {
   id: string;
   capital: number;
@@ -9,6 +15,7 @@ export type Group = {
   members: number;
   totalMembers: number;
   averageFee: number;
+  adjudicationHistory?: AdjudicationHistory[];
 };
 
 export type FeePayment = {
