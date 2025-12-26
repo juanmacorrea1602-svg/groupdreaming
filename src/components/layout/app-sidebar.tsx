@@ -52,7 +52,7 @@ export default function AppSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href} legacyBehavior passHref>
+              <Link href={item.href} passHref>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
                   tooltip={{ children: item.label }}
@@ -68,7 +68,7 @@ export default function AppSidebar() {
       <SidebarContent className="p-2 mb-2">
         <SidebarMenu>
            <SidebarMenuItem>
-              <Link href="#" legacyBehavior passHref>
+              <Link href="#" passHref>
                 <SidebarMenuButton>
                   <UserCircle />
                   <span>Mi Perfil</span>
@@ -76,7 +76,7 @@ export default function AppSidebar() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <Link href="#" legacyBehavior passHref>
+              <Link href="#" passHref>
                 <SidebarMenuButton>
                   <LogOut />
                   <span>Cerrar Sesión</span>
