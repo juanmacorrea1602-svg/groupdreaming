@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import type { Group, UserPlan, FeePayment } from '@/lib/definitions';
-import { getGroupById, getPlanDetails, getMyGroups } from '@/lib/data';
+import { getGroupById, getPlanDetails } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,7 +32,6 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
   const [showAllFees, setShowAllFees] = useState(false);
   const [selectedFee, setSelectedFee] = useState<FeePayment | null>(null);
   const { toast } = useToast();
-  const myGroups = getMyGroups();
 
   useEffect(() => {
     const groupData = getGroupById(groupId);
@@ -47,7 +46,9 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
   }, [groupId]);
 
   const handleJoinClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (myGroups.length >= 5) {
+    // This is a mock function, in a real scenario you would check against a service
+    const myCurrentGroupCount = 4; // Mock value
+    if (myCurrentGroupCount >= 5) {
       e.preventDefault();
       toast({
         variant: "destructive",
@@ -55,7 +56,6 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
         description: "Ya eres miembro de 5 grupos. No puedes unirte a más.",
       });
     } else {
-        // Here you would add the logic to join the group
         toast({
             title: "¡Suscripción en proceso!",
             description: "Has sido añadido al grupo. Revisa tu panel para confirmarlo.",
@@ -71,7 +71,6 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
         setPlan(newPlan);
     }
   };
-
 
   if (loading) {
     return (
