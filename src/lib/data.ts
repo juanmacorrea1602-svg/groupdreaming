@@ -110,6 +110,8 @@ export const groups: Group[] = [
   createGroup('2025052200011', 10000, 24, 'Abierto', 40, '14/07/2024'),
   createGroup('2025052200012', 75000, 84, 'Abierto', 150, '15/07/2024'),
   createGroup('2025052200013', 15000, 36, 'Activo', 72, '01/02/2022'),
+  createGroup('2025052200014', 5000, 12, 'Abierto', 10, '16/07/2024'),
+  createGroup('2025052200015', 5000, 24, 'Abierto', 5, '17/07/2024'),
 ];
 
 export const userPlans: UserPlan[] = [

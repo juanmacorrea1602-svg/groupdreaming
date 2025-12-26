@@ -6,10 +6,10 @@ import { GroupCard } from "@/components/pages/dashboard/group-card";
 type GroupListProps = {
   capitalFilter: string;
   termFilter: string;
-  sortByProgress: boolean;
+  sortBy: 'progress' | 'fee_asc' | 'fee_desc' | 'default';
 };
 
-export function GroupList({ capitalFilter, termFilter, sortByProgress }: GroupListProps) {
+export function GroupList({ capitalFilter, termFilter, sortBy }: GroupListProps) {
   
   let filteredGroups = groups.filter(g => g.status === 'Abierto');
 
@@ -20,17 +20,27 @@ export function GroupList({ capitalFilter, termFilter, sortByProgress }: GroupLi
     filteredGroups = filteredGroups.filter(g => g.term === Number(termFilter));
   }
 
-  if (sortByProgress) {
-    filteredGroups.sort((a, b) => (b.members / b.totalMembers) - (a.members / a.totalMembers));
-  } else {
-    filteredGroups.sort((a, b) => a.id.localeCompare(b.id));
+  switch (sortBy) {
+    case 'progress':
+      filteredGroups.sort((a, b) => (b.members / b.totalMembers) - (a.members / a.totalMembers));
+      break;
+    case 'fee_asc':
+      filteredGroups.sort((a, b) => a.averageFee - b.averageFee);
+      break;
+    case 'fee_desc':
+      filteredGroups.sort((a, b) => b.averageFee - a.averageFee);
+      break;
+    case 'default':
+    default:
+      filteredGroups.sort((a, b) => a.id.localeCompare(b.id));
+      break;
   }
 
   if (filteredGroups.length === 0) {
     return (
       <div className="text-center py-20 bg-card rounded-lg border">
         <h2 className="text-2xl font-headline">No hay grupos que coincidan con tu búsqueda.</h2>
-        <p className="text-muted-foreground mt-2">Intenta cambiar los filtros o crea un nuevo grupo.</p>
+        <p className="text-muted-foreground mt-2">Intenta cambiar los filtros.</p>
       </div>
     )
   }
