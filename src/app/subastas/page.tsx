@@ -1,11 +1,15 @@
+'use client';
+
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { auctionPlans, users } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BarChart, Calendar, Tag, Users as UsersIcon } from "lucide-react";
+import { ArrowRight, BarChart, Calendar, Tag, Users as UsersIcon, Hourglass, FileText } from "lucide-react";
 import Link from "next/link";
 import { UserReliabilityScore } from "@/components/features/user-reliability-score";
+import { differenceInMonths, parse, isValid } from 'date-fns';
+
 
 export default function SubastasPage() {
   return (
@@ -19,6 +23,19 @@ export default function SubastasPage() {
           {auctionPlans.map(plan => {
             const seller = users.find(u => u.id === plan.sellerId);
             if (!seller) return null;
+
+            let monthsElapsed = 0;
+            if (plan.group.status === 'Activo' && plan.group.statusDate) {
+                const startDate = parse(plan.group.statusDate, 'dd/MM/yyyy', new Date());
+                if(isValid(startDate)) {
+                    const now = new Date();
+                    monthsElapsed = differenceInMonths(now, startDate);
+                    if (monthsElapsed < 0) monthsElapsed = 0;
+                    if (monthsElapsed > plan.group.term) monthsElapsed = plan.group.term;
+                }
+            }
+
+            const issuedFees = plan.plan.payments.filter(p => p.status === 'Pagado').length;
 
             return (
               <Card key={plan.id} className="hover:shadow-md transition-shadow">
@@ -39,7 +56,9 @@ export default function SubastasPage() {
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <CardContent className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+                    <div className="flex items-center gap-2"><Hourglass className="h-4 w-4 text-muted-foreground" /> <span>Progreso: {monthsElapsed} / {plan.group.term} meses</span></div>
+                    <div className="flex items-center gap-2"><FileText className="h-4 w-4 text-muted-foreground" /> <span>{issuedFees} cuotas emitidas</span></div>
                     <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${plan.minPrice.toLocaleString('en-US')}</span></div>
                     <div className="flex items-center gap-2"><BarChart className="h-4 w-4 text-muted-foreground" /> <span>Max: ${plan.maxPrice.toLocaleString('en-US')}</span></div>
                     <div className="flex items-center gap-2"><UsersIcon className="h-4 w-4 text-muted-foreground" /> <span>{plan.bidders} Ofertantes</span></div>
