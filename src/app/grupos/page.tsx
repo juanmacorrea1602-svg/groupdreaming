@@ -13,6 +13,7 @@ import { LayoutGrid, List } from 'lucide-react';
 import { GroupTable } from '@/components/pages/grupos/group-table';
 import type { Group } from '@/lib/definitions';
 import { cn } from '@/lib/utils';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const capitalOptions = Array.from(new Set(groups.map(g => g.capital))).sort((a, b) => a - b);
 const termOptions = Array.from(new Set(groups.map(g => g.term))).sort((a, b) => a - b);
@@ -31,7 +32,6 @@ const feeRanges = Array.from({ length: Math.ceil(maxAverageFee / feeRangeStep) }
 });
 
 export type SortKey = 'capital' | 'term' | 'averageFee' | 'progress';
-export type SortDirection = 'asc' | 'desc';
 
 type ViewMode = 'card' | 'list';
 
@@ -39,7 +39,7 @@ export default function GruposPage() {
   const [capitalFilters, setCapitalFilters] = useState<number[]>([]);
   const [termFilters, setTermFilters] = useState<number[]>([]);
   const [feeRangeFilters, setFeeRangeFilters] = useState<{min: number, max: number}[]>([]);
-  const [sortConfig, setSortConfig] = useState<{ key: SortKey; direction: SortDirection } | null>(null);
+  const [sortKey, setSortKey] = useState<SortKey | null>(null);
   const [viewMode, setViewMode] = useState<ViewMode>('card');
 
   const handleCapitalChange = (capital: number) => {
@@ -66,17 +66,9 @@ export default function GruposPage() {
     setCapitalFilters([]);
     setTermFilters([]);
     setFeeRangeFilters([]);
-    setSortConfig(null);
+    setSortKey(null);
   };
   
-  const handleSort = (key: SortKey) => {
-    let direction: SortDirection = 'asc';
-    if (sortConfig && sortConfig.key === key && sortConfig.direction === 'asc') {
-      direction = 'desc';
-    }
-    setSortConfig({ key, direction });
-  };
-
   let filteredGroups: Group[] = groups.filter(g => g.status === 'Abierto');
 
   if (capitalFilters.length > 0) {
@@ -91,26 +83,14 @@ export default function GruposPage() {
     );
   }
 
-  if (sortConfig !== null) {
+  if (sortKey) {
     filteredGroups.sort((a, b) => {
-      let aValue: number;
-      let bValue: number;
-
-      if(sortConfig.key === 'progress') {
-        aValue = a.members / a.totalMembers;
-        bValue = b.members / b.totalMembers;
-      } else {
-        aValue = a[sortConfig.key];
-        bValue = b[sortConfig.key];
+      if (sortKey === 'progress') {
+        const progressA = a.members / a.totalMembers;
+        const progressB = b.members / b.totalMembers;
+        return progressB - progressA; // Higher progress first
       }
-
-      if (aValue < bValue) {
-        return sortConfig.direction === 'asc' ? -1 : 1;
-      }
-      if (aValue > bValue) {
-        return sortConfig.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
+      return a[sortKey] - b[sortKey];
     });
   }
 
@@ -130,7 +110,7 @@ export default function GruposPage() {
           <CardTitle className="font-headline text-xl">Filtros</CardTitle>
           <Button variant="ghost" onClick={handleClearFilters}>Limpiar filtros</Button>
         </CardHeader>
-        <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="space-y-2">
             <h3 className="font-semibold mb-3">Capital (USD)</h3>
             <ScrollArea className="h-48">
@@ -188,6 +168,27 @@ export default function GruposPage() {
               </div>
             </ScrollArea>
           </div>
+           <div className="space-y-2">
+              <h3 className="font-semibold mb-3">Ordenar por</h3>
+              <RadioGroup value={sortKey || ''} onValueChange={(value) => setSortKey(value as SortKey)}>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="capital" id="sort-capital" />
+                  <Label htmlFor="sort-capital">Capital</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="term" id="sort-term" />
+                  <Label htmlFor="sort-term">Plazo</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="averageFee" id="sort-fee" />
+                  <Label htmlFor="sort-fee">Cuota Promedio</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="progress" id="sort-progress" />
+                  <Label htmlFor="sort-progress">Progreso</Label>
+                </div>
+              </RadioGroup>
+          </div>
         </CardContent>
       </Card>
 
@@ -218,7 +219,7 @@ export default function GruposPage() {
         viewMode === 'card' ? (
           <GroupList groups={filteredGroups} />
         ) : (
-          <GroupTable groups={filteredGroups} onSort={handleSort} sortConfig={sortConfig} />
+          <GroupTable groups={filteredGroups} />
         )
       ) : (
         <div className="text-center py-20 bg-card rounded-lg border">
