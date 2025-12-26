@@ -4,7 +4,7 @@ export const benefits = [
     {
         icon: BadgePercent,
         title: "Tasa 0% Real",
-        description: "A diferencia de los créditos tradicionales, nuestro sistema no tiene intereses. Solo una cuota administrativa transparente."
+        description: "A diferencia de los créditos tradicionales, nuestro sistema no tiene intereses. Tu cuota se compone de la alícuota pura y gastos transparentes."
     },
     {
         icon: Zap,
@@ -22,7 +22,7 @@ export const features = [
     {
         icon: Scale,
         title: "Vs. Crédito Tradicional",
-        description: "Olvida las tasas de interés abusivas y los requisitos interminables. En Group Dreaming 1.0, el interés es 0%. Solo pagas una cuota administrativa mínima por nuestro servicio."
+        description: "Olvida las tasas de interés abusivas y los requisitos interminables. En Group Dreaming 1.0, el interés es 0%, lo que te permite planificar sin sorpresas."
     },
     {
         icon: PiggyBank,
