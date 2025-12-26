@@ -11,10 +11,26 @@ export type Group = {
   averageFee: number;
 };
 
+export type FeePayment = {
+  feeNumber: number;
+  date: string; // "dd/MM/yyyy"
+  status: 'Pagado' | 'Pendiente' | 'Vencido';
+  alicuota: number;
+  gastosAdmin: number;
+  seguroVida: number;
+  suscripcion: number;
+  licitacion?: number;
+  mora?: number;
+  seguroCaucion?: number;
+  ajuste?: { amount: number; description: string };
+  total: number;
+};
+
 export type UserPlan = {
-  orderId: string;
+  orderId: number;
   groupId: string;
   userId: string;
+  payments: FeePayment[];
 };
 
 export type AuctionPlan = {
