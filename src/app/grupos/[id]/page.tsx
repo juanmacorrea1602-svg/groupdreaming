@@ -247,7 +247,7 @@ export default function GroupDetailPage() {
                                             </div>
                                         </div>
                                     ) : (
-                                        <Badge variant="outline" className="font-normal">Sin adjudicaciones este mes</Badge>
+                                        <Badge variant="outline" className="font-normal">Pendiente</Badge>
                                     )}
                                 </div>
                             )})}

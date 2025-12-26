@@ -78,7 +78,7 @@ export default function SubastasPage() {
                     </div>
                     <div className="text-right">
                        <div className="text-sm text-muted-foreground">Oferta actual</div>
-                       <div className="text-2xl font-bold text-primary">USD {Math.round(plan.currentBid).toLocaleString('en-US')}</div>
+                       <div className="text-2xl font-bold text-primary">USD {plan.currentBid.toLocaleString('en-US')}</div>
                     </div>
                   </div>
                 </CardHeader>
@@ -107,7 +107,7 @@ export default function SubastasPage() {
                       <div className="flex items-center gap-2"><Hourglass className="h-4 w-4 text-muted-foreground" /> <span>Progreso: {monthsElapsed} / {plan.group.term} meses</span></div>
                       <div className="flex items-center gap-2"><FileText className="h-4 w-4 text-muted-foreground" /> <span>{issuedFees} cuotas emitidas</span></div>
                       <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${Math.round(alicuota).toLocaleString('en-US')}</span></div>
-                      <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${Math.round(plan.minPrice).toLocaleString('en-US')}</span></div>
+                      <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${plan.minPrice.toLocaleString('en-US')}</span></div>
                       <div className="flex items-center gap-2"><UsersIcon className="h-4 w-4 text-muted-foreground" /> <span>{plan.bidders} Ofertantes</span></div>
                       <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" /> <span>Cierra en: {getTimeRemaining(plan.endDate)}</span></div>
                   </div>
@@ -128,7 +128,7 @@ export default function SubastasPage() {
                 <CardTitle className="font-headline">¿Cómo funciona?</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-sm text-muted-foreground">
-                <p>1. Los vendedores publican sus planes indicando un precio mínimo de subasta, que incluye una comisión del 2% + IVA que será retenida de la venta.</p>
+                <p>1. Los vendedores publican sus planes indicando un precio mínimo de subasta. La comisión del vendedor (2% + IVA) está incluida en este monto para ser retenida de la venta.</p>
                 <p>2. Los compradores ofertan por los planes. Puedes ver el ranking de reputación del vendedor.</p>
                 <p>3. Al ganar, tienes 24hs para integrar el capital ofertado en tu wallet. La comisión del comprador (2% + IVA) se prorrateará en las cuotas restantes o se descontará de la adjudicación si corresponde.</p>
                 <p>4. Una vez debitado el monto, el plan se transfiere a tu cuenta y continúas con los pagos de las cuotas restantes.</p>
