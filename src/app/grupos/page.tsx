@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { PageHeader } from "@/components/shared/page-header";
 import { GroupList } from "@/components/pages/grupos/group-list";
-import { CreateGroupDialog } from "@/components/pages/grupos/create-group-dialog";
 import { groups } from '@/lib/data';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
@@ -24,10 +23,9 @@ export default function GruposPage() {
         <div>
           <PageHeader
             title="Explorar Grupos"
-            description="Encuentra un grupo que se ajuste a tus metas o crea uno nuevo."
+            description="Encuentra un grupo que se ajuste a tus metas."
           />
         </div>
-        <CreateGroupDialog />
       </div>
 
       <Card className="mb-8">
