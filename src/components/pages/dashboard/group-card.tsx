@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { Users, Calendar, Target, MoreVertical, CheckCircle, Clock, PlayCircle, MinusCircle, CircleSlash, HandCoins, Landmark } from 'lucide-react';
+import { Users, Calendar, Target, MoreVertical, CheckCircle, Clock, PlayCircle, MinusCircle, CircleSlash, HandCoins, Landmark, Hourglass } from 'lucide-react';
 import Link from 'next/link';
 import {
   DropdownMenu,
@@ -11,6 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { differenceInMonths } from 'date-fns';
 
 type GroupCardProps = {
   group: Group;
@@ -24,11 +25,27 @@ const statusConfig = {
   'Cerrado': { color: 'bg-gray-100 text-gray-800 border-gray-200', icon: CircleSlash },
 };
 
+function parseDate(dateString: string): Date {
+  const [day, month, year] = dateString.split('/');
+  return new Date(Number(year), Number(month) - 1, Number(day));
+}
+
 export function GroupCard({ group, context }: GroupCardProps) {
-  const { capital, id, status, averageFee, term, members, totalMembers } = group;
+  const { capital, id, status, averageFee, term, members, totalMembers, statusDate } = group;
   const progress = (members / totalMembers) * 100;
   const currentStatus = statusConfig[status];
   const StatusIcon = currentStatus.icon;
+
+  let termProgress = 0;
+  let monthsElapsed = 0;
+  if (status === 'Activo') {
+    const startDate = parseDate(statusDate);
+    const now = new Date();
+    monthsElapsed = differenceInMonths(now, startDate);
+    if (monthsElapsed < 0) monthsElapsed = 0; // Ensure no negative progress
+    if (monthsElapsed > term) monthsElapsed = term;
+    termProgress = (monthsElapsed / term) * 100;
+  }
 
   const renderActionButtons = () => {
     if (context === 'explore') {
@@ -77,13 +94,24 @@ export function GroupCard({ group, context }: GroupCardProps) {
         </div>
       </CardHeader>
       <CardContent className="flex-grow space-y-4">
-        <div className="space-y-2">
+        {status === 'Activo' ? (
+          <div className="space-y-2">
             <div className="flex justify-between items-baseline">
-                <span className="text-sm text-muted-foreground">Progreso</span>
-                <span className="text-sm font-medium">{members}/{totalMembers} Miembros</span>
+                <span className="text-sm text-muted-foreground flex items-center"><Hourglass className="mr-2 h-4 w-4" />Progreso del Plazo</span>
+                <span className="text-sm font-medium">{monthsElapsed} / {term} Cuotas</span>
             </div>
-            <Progress value={progress} aria-label={`${progress}% completado`} />
-        </div>
+            <Progress value={termProgress} aria-label={`${termProgress.toFixed(0)}% del plazo completado`} />
+          </div>
+        ) : (
+          <div className="space-y-2">
+              <div className="flex justify-between items-baseline">
+                  <span className="text-sm text-muted-foreground flex items-center"><Users className="mr-2 h-4 w-4" />Progreso</span>
+                  <span className="text-sm font-medium">{members}/{totalMembers} Miembros</span>
+              </div>
+              <Progress value={progress} aria-label={`${progress}% completado`} />
+          </div>
+        )}
+
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 text-muted-foreground" />
