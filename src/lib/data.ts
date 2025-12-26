@@ -219,7 +219,13 @@ const getUniqueRandomOrderId = (group: Group): number => {
   return orderId;
 };
 
-export const userPlans: UserPlan[] = existingGroups.map((group, index) => {
+// Groups the user is a member of. Total Capital: 50k + 15k = 65k (under the 150k limit)
+const myUserGroups = [
+    existingGroups.find(g => g.id === '2025052200001')!,
+    existingGroups.find(g => g.id === '2025052200006')!,
+];
+
+export const userPlans: UserPlan[] = myUserGroups.map((group, index) => {
     const plan: UserPlan = {
         orderId: getUniqueRandomOrderId(group),
         groupId: group.id,
@@ -227,21 +233,14 @@ export const userPlans: UserPlan[] = existingGroups.map((group, index) => {
         payments: generatePaymentsForPlan(group)
     };
     
-    if (index === 0) {
+    // Custom logic for specific plans
+    if (group.id === '2025052200001') {
         plan.adjudicationStatus = 'Pendiente de Garantía';
         plan.adjudicationMethod = 'Sorteo';
         const today = new Date();
         today.setDate(today.getDate() - 1);
         plan.adjudicationDate = today.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'});
     }
-    if (index === 2) {
-         plan.adjudicationStatus = 'Adjudicado';
-        plan.adjudicationMethod = 'Licitación';
-        const today = new Date();
-        today.setDate(today.getDate() - 30);
-        plan.adjudicationDate = today.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'});
-    }
-
 
     return plan;
 });
