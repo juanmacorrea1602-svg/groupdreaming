@@ -1,7 +1,7 @@
 'use client';
 
 import { useParams } from 'next/navigation';
-import { getGroupById, getPlanDetails, users } from '@/lib/data';
+import { getGroupById, getPlanDetails } from '@/lib/data';
 import { PageHeader } from '@/components/shared/page-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -10,6 +10,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { HandCoins, Landmark, MinusCircle, DollarSign, Download, PlayCircle, Clock, CheckCircle, CircleSlash, Users, Calendar, Target, Award, Ticket, UserCheck, ShieldQuestion } from 'lucide-react';
 import type { FeePayment } from '@/lib/definitions';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { eachMonthOfInterval, format, isValid, parse } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 const statusConfig = {
     'Abierto': { color: 'bg-blue-100 text-blue-800 border-blue-200', icon: PlayCircle },
@@ -47,6 +49,23 @@ export default function GroupDetailPage() {
   const handleDownloadReceipt = (fee: FeePayment) => {
     alert(`Descargando recibo para la cuota #${fee.feeNumber}... (funcionalidad simulada)`);
   };
+
+  const getAdjudicationMonths = () => {
+    if (group.status !== 'Activo' || !group.statusDate) return [];
+
+    const startDate = parse(group.statusDate, 'dd/MM/yyyy', new Date());
+    if (!isValid(startDate)) return [];
+    
+    const now = new Date();
+    
+    // Ensure start date is not in the future
+    if (startDate > now) return [];
+
+    const interval = { start: startDate, end: now };
+    return eachMonthOfInterval(interval);
+  };
+
+  const adjudicationMonths = getAdjudicationMonths();
 
   return (
     <div className="container mx-auto px-0 space-y-8">
@@ -207,28 +226,38 @@ export default function GroupDetailPage() {
                     <CardTitle className="font-headline text-xl">Historial de Adjudicaciones</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    {group.adjudicationHistory && group.adjudicationHistory.length > 0 ? (
+                    {adjudicationMonths.length > 0 ? (
                         <div className="space-y-4">
-                            {group.adjudicationHistory.map(item => (
-                                <div key={item.month} className="flex justify-between items-center text-sm">
-                                    <span className="text-muted-foreground">{item.month}</span>
-                                    <div className="flex items-center gap-4">
-                                        <div className="flex items-center gap-2">
-                                            <Badge variant="secondary">#{item.lotteryWinner}</Badge>
-                                            <Ticket className="h-4 w-4 text-blue-500" />
+                            {adjudicationMonths.map(month => {
+                                const monthString = format(month, 'MMMM yyyy', { locale: es });
+                                const historyItem = group.adjudicationHistory?.find(item => item.month.toLowerCase() === monthString.toLowerCase());
+
+                                return (
+                                <div key={monthString} className="flex justify-between items-center text-sm">
+                                    <span className="text-muted-foreground capitalize">{monthString}</span>
+                                    {historyItem ? (
+                                        <div className="flex items-center gap-4">
+                                            <div className="flex items-center gap-2">
+                                                <Badge variant="secondary">#{historyItem.lotteryWinner}</Badge>
+                                                <Ticket className="h-4 w-4 text-blue-500" />
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <Badge variant="secondary">#{historyItem.bidWinner}</Badge>
+                                                <HandCoins className="h-4 w-4 text-green-500" />
+                                            </div>
                                         </div>
-                                        <div className="flex items-center gap-2">
-                                            <Badge variant="secondary">#{item.bidWinner}</Badge>
-                                            <HandCoins className="h-4 w-4 text-green-500" />
-                                        </div>
-                                    </div>
+                                    ) : (
+                                        <Badge variant="outline" className="font-normal">Pendiente</Badge>
+                                    )}
                                 </div>
-                            ))}
+                            )})}
                         </div>
                     ) : (
                          <div className="text-center py-8">
                             <UserCheck className="h-10 w-10 mx-auto text-muted-foreground/50" />
-                            <p className="mt-4 text-sm text-muted-foreground">Aún no hay adjudicaciones en este grupo.</p>
+                            <p className="mt-4 text-sm text-muted-foreground">
+                                {group.status === 'Activo' ? 'El historial de adjudicaciones aparecerá aquí.' : 'Aún no hay adjudicaciones en este grupo.'}
+                            </p>
                         </div>
                     )}
                 </CardContent>
