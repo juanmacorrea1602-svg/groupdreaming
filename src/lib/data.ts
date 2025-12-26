@@ -102,6 +102,7 @@ const existingGroups: Group[] = [
   createGroup('2025052200003', 100000, 120, 'Activo', 1, '01/07/2024'),
   createGroup('2025052200005', 75000, 84, 'Activo', 12, '01/01/2023'),
   createGroup('2025052200006', 15000, 36, 'Cerrado', 72, '01/01/2020'),
+  createGroup('2025052200007', 5000, 12, 'Abierto', 5, '01/07/2024')
 ];
 
 const generatedGroups: Group[] = [];
@@ -111,6 +112,11 @@ let groupCounter = 100;
 
 capitals.forEach(capital => {
     terms.forEach(term => {
+        // Exclude terms 12 and 24 for capitals > 30000
+        if (capital > 30000 && (term === 12 || term === 24)) {
+            return;
+        }
+
         const id = `G-${capital}-${term}`;
         const existing = existingGroups.find(g => g.capital === capital && g.term === term);
         if (!existing) {
@@ -175,7 +181,14 @@ export const getOpenGroups = () => {
 };
 
 export const getGroupById = (id: string) => {
-    return groups.find(g => g.id === id);
+    const group = groups.find(g => g.id === id);
+    if (!group) {
+        const found = userPlans.find(p => p.groupId === id);
+        if (found) {
+            return groups.find(g => g.id === found.groupId);
+        }
+    }
+    return group;
 }
 
 export const getPlanDetails = (groupId: string): UserPlan | undefined => {
