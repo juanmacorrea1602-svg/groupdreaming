@@ -18,7 +18,12 @@ const feeRangeStep = 250;
 const feeRanges = Array.from({ length: Math.ceil(maxAverageFee / feeRangeStep) }, (_, i) => {
   const min = i * feeRangeStep;
   const max = (i + 1) * feeRangeStep - 1;
-  return { label: `$${min.toLocaleString()} - $${max.toLocaleString()}`, min, max };
+  return { 
+    id: `fee-range-${min}-${max}`,
+    label: `$${min.toLocaleString('en-US')} - $${max.toLocaleString('en-US')}`, 
+    min, 
+    max 
+  };
 });
 
 
@@ -109,13 +114,13 @@ export default function GruposPage() {
              <ScrollArea className="h-48">
               <div className="space-y-2">
                 {feeRanges.map(range => (
-                  <div key={range.label} className="flex items-center space-x-2">
+                  <div key={range.id} className="flex items-center space-x-2">
                     <Checkbox
-                      id={`fee-${range.label}`}
+                      id={range.id}
                       checked={feeRangeFilters.some(r => r.min === range.min)}
                       onCheckedChange={() => handleFeeRangeChange(range)}
                     />
-                    <Label htmlFor={`fee-${range.label}`} className="font-normal">
+                    <Label htmlFor={range.id} className="font-normal">
                       {range.label}
                     </Label>
                   </div>
