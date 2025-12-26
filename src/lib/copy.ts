@@ -1,4 +1,4 @@
-import { TrendingUp, BadgePercent, Zap, PiggyBank, Rocket, Lightbulb, Scale } from 'lucide-react';
+import { TrendingUp, BadgePercent, Zap, PiggyBank, Rocket, Lightbulb, Scale, ShieldCheck } from 'lucide-react';
 
 export const benefits = [
     {
@@ -15,6 +15,11 @@ export const benefits = [
         icon: TrendingUp,
         title: "Capital en Dólares",
         description: "Ahorras y te capitalizas en una moneda fuerte, protegiendo tu inversión de la devaluación."
+    },
+    {
+        icon: ShieldCheck,
+        title: "Estructura y Confianza",
+        description: "A diferencia de círculos informales, operamos con reglas claras y un sistema que garantiza el cumplimiento, dándote seguridad para grandes metas."
     }
 ];
 

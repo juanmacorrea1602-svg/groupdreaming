@@ -130,7 +130,7 @@ export default function SobreNosotrosPage() {
                 Lo que nos diferencia no es solo una característica, es una filosofía.
             </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {benefits.map((benefit, index) => (
             <Card key={index} className="text-center">
               <CardHeader className="items-center">
