@@ -69,7 +69,6 @@ export function FeeReceiptDialog({ fee, group, isOpen, onOpenChange }: FeeReceip
                 <ReceiptRow label="Cargo Suscripción (IVA incl.)" value={fee.suscripcion} />
                 <ReceiptRow label="Licitación Ofertada" value={fee.licitacion} />
                 <ReceiptRow label="Intereses por Mora" value={fee.mora} />
-                <ReceiptRow label="Seguro de Caución" value={fee.seguroCaucion} />
             </div>
 
             {fee.ajuste && (

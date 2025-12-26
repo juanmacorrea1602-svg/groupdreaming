@@ -21,7 +21,6 @@ export type FeePayment = {
   suscripcion: number;
   licitacion?: number;
   mora?: number;
-  seguroCaucion?: number;
   ajuste?: { amount: number; description: string };
   total: number;
 };

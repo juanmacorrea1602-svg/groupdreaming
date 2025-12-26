@@ -71,10 +71,13 @@ const generatePayments = (group: Group): FeePayment[] => {
             payment.status = 'Pagado'; // Was late, but now paid
             payment.total += 150.50;
         }
-        if (group.id === '2025052200001' && i > 1 && i < 5) { // Surety insurance, applied after winning a bid (for example)
-            payment.seguroCaucion = 250;
-            payment.total += 250;
+        
+        // Winning a bid is a separate event, not part of the monthly fee.
+        // It would be an upfront payment. We can add a licitation field for example data.
+        if (i === 5 && group.id === '2025052200002') {
+            payment.licitacion = 5000;
         }
+
 
         payments.push(payment);
     }
@@ -168,7 +171,7 @@ export const userPlans: UserPlan[] = existingGroups.map(group => ({
 export const auctionPlans: AuctionPlan[] = [
     {
         id: 'auc-1',
-        plan: { orderId: 6, groupId: '2025052200001', userId: 'user-2', payments: generatePayments(groups[0]) },
+        plan: { orderId: getUniqueRandomOrderId(groups[0]), groupId: '2025052200001', userId: 'user-2', payments: generatePayments(groups[0]) },
         group: groups.find(g => g.id === '2025052200001')!,
         sellerId: 'user-2',
         minPrice: 42000,
@@ -179,7 +182,7 @@ export const auctionPlans: AuctionPlan[] = [
     },
     {
         id: 'auc-2',
-        plan: { orderId: 7, groupId: '2025052200003', userId: 'user-3', payments: generatePayments(groups[2]) },
+        plan: { orderId: getUniqueRandomOrderId(groups[2]), groupId: '2025052200003', userId: 'user-3', payments: generatePayments(groups[2]) },
         group: groups.find(g => g.id === '2025052200003')!,
         sellerId: 'user-3',
         minPrice: 15000,
