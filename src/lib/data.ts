@@ -102,7 +102,6 @@ const existingGroups: Group[] = [
   createGroup('2025052200003', 100000, 120, 'Activo', 1, '01/07/2024'),
   createGroup('2025052200005', 75000, 84, 'Activo', 12, '01/01/2023'),
   createGroup('2025052200006', 15000, 36, 'Cerrado', 72, '01/01/2020'),
-  createGroup('2025052200007', 5000, 12, 'Abierto', 5, '01/07/2024')
 ];
 
 const generatedGroups: Group[] = [];
@@ -112,8 +111,8 @@ let groupCounter = 100;
 
 capitals.forEach(capital => {
     terms.forEach(term => {
-        // Exclude terms 12 and 24 for capitals > 30000
-        if (capital > 30000 && (term === 12 || term === 24)) {
+        // Exclude terms 12 and 24 for capitals > 30000 and <= 50000
+        if (capital > 30000 && capital <= 50000 && (term === 12 || term === 24)) {
             return;
         }
 
