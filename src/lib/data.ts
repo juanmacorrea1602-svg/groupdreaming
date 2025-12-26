@@ -189,7 +189,7 @@ export const auctionPlans: AuctionPlan[] = [
         maxPrice: 0, // No max price
         currentBid: calculateMinPrice({ orderId: getUniqueRandomOrderId(groups[0]), groupId: '2025052200001', userId: 'user-2', payments: generatePayments(groups[0]) }), // Initial bid is min price
         bidders: 0,
-        endDate: new Date(new Date().getTime() + 10 * 24 * 60 * 60 * 1000), // 10 days from now
+        endDate: new Date(new Date().getTime() + 48 * 60 * 60 * 1000), // 48 hours from now
     },
     {
         id: 'auc-2',
@@ -200,7 +200,7 @@ export const auctionPlans: AuctionPlan[] = [
         maxPrice: 0, // No max price
         currentBid: calculateMinPrice({ orderId: getUniqueRandomOrderId(groups[2]), groupId: '2025052200003', userId: 'user-3', payments: generatePayments(groups[2]) }), // Initial bid is min price
         bidders: 0,
-        endDate: new Date(new Date().getTime() + 10 * 24 * 60 * 60 * 1000), // 10 days from now
+        endDate: new Date(new Date().getTime() + 48 * 60 * 60 * 1000), // 48 hours from now
     }
 ];
 

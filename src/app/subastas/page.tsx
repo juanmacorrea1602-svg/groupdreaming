@@ -12,6 +12,24 @@ import { differenceInMonths, parse, isValid } from 'date-fns';
 
 
 export default function SubastasPage() {
+  const getTimeRemaining = (endDate: Date) => {
+    const now = new Date().getTime();
+    const distance = endDate.getTime() - now;
+
+    if (distance < 0) {
+      return "Cerrada";
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    
+    if (days > 0) {
+      return `${days} día${days > 1 ? 's' : ''}`;
+    }
+    
+    return `${hours} hora${hours > 1 ? 's' : ''}`;
+  }
+
   return (
     <div className="container mx-auto px-0">
       <PageHeader
@@ -63,7 +81,7 @@ export default function SubastasPage() {
                     <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${Math.round(alicuota).toLocaleString('en-US')}</span></div>
                     <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${Math.round(plan.minPrice).toLocaleString('en-US')}</span></div>
                     <div className="flex items-center gap-2"><UsersIcon className="h-4 w-4 text-muted-foreground" /> <span>{plan.bidders} Ofertantes</span></div>
-                    <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" /> <span>Cierra en: {Math.ceil((plan.endDate.getTime() - new Date().getTime()) / (1000 * 3600 * 24))} días</span></div>
+                    <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" /> <span>Cierra en: {getTimeRemaining(plan.endDate)}</span></div>
                 </CardContent>
                 <CardFooter className="flex justify-between items-center">
                     <UserReliabilityScore user={seller} />
@@ -85,7 +103,7 @@ export default function SubastasPage() {
                 <p>2. Los compradores ofertan por los planes. Puedes ver el ranking de reputación del vendedor.</p>
                 <p>3. Al ganar una subasta, el plan se transfiere a tu cuenta y continúas con los pagos.</p>
                 <p>4. Todos los planes se entregan libres de deuda. El monto mínimo de la subasta ya incluye cualquier concepto adeudado por el vendedor, el cual será retenido de la venta.</p>
-                <p>5. Si no hay oferentes en el plazo de 10 días, la plataforma absorberá el plan abonando el mínimo a subastar.</p>
+                <p>5. Si no hay oferentes en el plazo de 48hs, la plataforma absorberá el plan abonando el mínimo a subastar.</p>
                 <p>6. Todas las operaciones son seguras y requieren validación de identidad.</p>
             </CardContent>
           </Card>
