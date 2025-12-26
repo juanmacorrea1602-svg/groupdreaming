@@ -4,20 +4,20 @@ import { groups } from "@/lib/data";
 import { GroupCard } from "@/components/pages/dashboard/group-card";
 
 type GroupListProps = {
-  capitalFilter: string;
-  termFilter: string;
+  capitalFilters: number[];
+  termFilters: number[];
   sortBy: 'progress' | 'fee_asc' | 'fee_desc' | 'default';
 };
 
-export function GroupList({ capitalFilter, termFilter, sortBy }: GroupListProps) {
+export function GroupList({ capitalFilters, termFilters, sortBy }: GroupListProps) {
   
   let filteredGroups = groups.filter(g => g.status === 'Abierto');
 
-  if (capitalFilter !== 'all') {
-    filteredGroups = filteredGroups.filter(g => g.capital === Number(capitalFilter));
+  if (capitalFilters.length > 0) {
+    filteredGroups = filteredGroups.filter(g => capitalFilters.includes(g.capital));
   }
-  if (termFilter !== 'all') {
-    filteredGroups = filteredGroups.filter(g => g.term === Number(termFilter));
+  if (termFilters.length > 0) {
+    filteredGroups = filteredGroups.filter(g => termFilters.includes(g.term));
   }
 
   switch (sortBy) {
