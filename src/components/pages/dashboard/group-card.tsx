@@ -1,3 +1,5 @@
+'use client';
+
 import type { Group } from '@/lib/definitions';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -13,6 +15,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { isValid, parse, differenceInMonths } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { getMyGroups } from '@/lib/data';
+import { useToast } from '@/hooks/use-toast';
 
 type GroupCardProps = {
   group: Group;
@@ -27,10 +31,12 @@ const statusConfig = {
 };
 
 export function GroupCard({ group, context }: GroupCardProps) {
-  const { capital, id, status, averageFee, term, members, totalMembers, statusDate } = group;
+  const { capital, id, status, term, members, totalMembers, statusDate } = group;
   const progress = (members / totalMembers) * 100;
   const currentStatus = statusConfig[status];
   const StatusIcon = currentStatus.icon;
+  const myGroups = getMyGroups();
+  const { toast } = useToast();
 
   let termProgress = 0;
   let monthsElapsed = 0;
@@ -44,12 +50,26 @@ export function GroupCard({ group, context }: GroupCardProps) {
         termProgress = (monthsElapsed / term) * 100;
     }
   }
+  
+  const averageFee = group.capital / group.term;
+
+  const handleJoinClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (myGroups.length >= 5) {
+      e.preventDefault();
+      toast({
+        variant: "destructive",
+        title: "Límite de grupos alcanzado",
+        description: "Ya eres miembro de 5 grupos. No puedes unirte a más.",
+      });
+    }
+  };
+
 
   const renderActionButtons = () => {
     if (context === 'explore') {
       return (
         <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
-          <Link href={`/grupos/${id}`}>Unirme al Grupo</Link>
+          <Link href={`/grupos/${id}`} onClick={handleJoinClick}>Unirme al Grupo</Link>
         </Button>
       );
     }
@@ -114,7 +134,7 @@ export function GroupCard({ group, context }: GroupCardProps) {
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 text-muted-foreground" />
-            <span>Cuota promedio: <strong>USD {averageFee.toLocaleString('en-US')}</strong></span>
+            <span>Cuota promedio: <strong>USD {averageFee.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-muted-foreground" />

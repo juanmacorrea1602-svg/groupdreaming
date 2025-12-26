@@ -15,15 +15,27 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { PlusCircle } from "lucide-react";
 import { useState } from "react";
-import { groups } from "@/lib/data"; // Using mock data for simulation
+import { groups, getMyGroups } from "@/lib/data"; // Using mock data for simulation
 
 export function CreateGroupDialog() {
   const [open, setOpen] = useState(false);
   const [capital, setCapital] = useState('');
   const [term, setTerm] = useState('');
   const { toast } = useToast();
+  const myGroups = getMyGroups();
+
 
   const handleCreateGroup = () => {
+    if (myGroups.length >= 5) {
+      toast({
+        variant: "destructive",
+        title: "Límite de grupos alcanzado",
+        description: "Ya eres miembro de 5 grupos. No puedes unirte a más.",
+      });
+      setOpen(false);
+      return;
+    }
+
     const capitalNum = parseInt(capital);
     const termNum = parseInt(term);
 
@@ -43,7 +55,7 @@ export function CreateGroupDialog() {
     if (existingGroup) {
       toast({
         title: "Grupo existente",
-        description: "Ya existe un grupo con estas características. ¡Únete para completarlo más rápido!",
+        description: "Ya existe un grupo abierto con estas características. ¡Únete para completarlo más rápido!",
       });
     } else {
       toast({

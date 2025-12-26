@@ -1,0 +1,177 @@
+'use client';
+
+import type { Group } from '@/lib/definitions';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
+import { Button } from '@/components/ui/button';
+import { Users, Calendar, Target, MoreVertical, CheckCircle, Clock, PlayCircle, MinusCircle, CircleSlash, HandCoins, Landmark, Hourglass, Ticket, DollarSign } from 'lucide-react';
+import Link from 'next/link';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { isValid, parse, differenceInMonths } from 'date-fns';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { getMyGroups } from '@/lib/data';
+import { useToast } from '@/hooks/use-toast';
+
+type GroupCardProps = {
+  group: Group;
+  context: 'dashboard' | 'explore';
+};
+
+const statusConfig = {
+  'Abierto': { color: 'bg-blue-100 text-blue-800 border-blue-200', icon: PlayCircle },
+  'Pendiente': { color: 'bg-yellow-100 text-yellow-800 border-yellow-200', icon: Clock },
+  'Activo': { color: 'bg-green-100 text-green-800 border-green-200', icon: CheckCircle },
+  'Cerrado': { color: 'bg-gray-100 text-gray-800 border-gray-200', icon: CircleSlash },
+};
+
+export function GroupCard({ group, context }: GroupCardProps) {
+  const { capital, id, status, term, members, totalMembers, statusDate } = group;
+  const progress = (members / totalMembers) * 100;
+  const currentStatus = statusConfig[status];
+  const StatusIcon = currentStatus.icon;
+  const myGroups = getMyGroups();
+  const { toast } = useToast();
+
+  let termProgress = 0;
+  let monthsElapsed = 0;
+  if (status === 'Activo' && statusDate) {
+    const startDate = parse(statusDate, 'dd/MM/yyyy', new Date());
+    if(isValid(startDate)) {
+        const now = new Date();
+        monthsElapsed = differenceInMonths(now, startDate);
+        if (monthsElapsed < 0) monthsElapsed = 0;
+        if (monthsElapsed > term) monthsElapsed = term;
+        termProgress = (monthsElapsed / term) * 100;
+    }
+  }
+  
+  const averageFee = group.capital / group.term;
+
+  const handleJoinClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (myGroups.length >= 5) {
+      e.preventDefault();
+      toast({
+        variant: "destructive",
+        title: "Límite de grupos alcanzado",
+        description: "Ya eres miembro de 5 grupos. No puedes unirte a más.",
+      });
+    }
+  };
+
+
+  const renderActionButtons = () => {
+    if (context === 'explore') {
+      return (
+        <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+          <Link href={`/grupos/${id}`} onClick={handleJoinClick}>Unirme al Grupo</Link>
+        </Button>
+      );
+    }
+    
+    // Dashboard context
+    return (
+      <div className="flex items-center gap-2 w-full">
+         <Button asChild variant="outline" className="flex-1">
+          <Link href={`/grupos/${id}`}>Ver Detalle</Link>
+        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <MoreVertical className="h-4 w-4" />
+              <span className="sr-only">Más acciones</span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {status === 'Pendiente' && <DropdownMenuItem> <CheckCircle className="mr-2 h-4 w-4" />Confirmar Suscripción</DropdownMenuItem>}
+            {status === 'Activo' && <DropdownMenuItem><HandCoins className="mr-2 h-4 w-4" />Licitar</DropdownMenuItem>}
+            {status === 'Activo' && <DropdownMenuItem><DollarSign className="mr-2 h-4 w-4" />Adelantar Cuotas</DropdownMenuItem>}
+            <DropdownMenuItem disabled={group.status === 'Pendiente'}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
+            <DropdownMenuItem className="text-destructive focus:text-destructive"><MinusCircle className="mr-2 h-4 w-4" />Dar de Baja</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    );
+  };
+
+  return (
+    <Card className="flex flex-col h-full hover:shadow-lg transition-shadow duration-300">
+      <CardHeader>
+        <div className="flex justify-between items-start">
+            <div>
+                <CardTitle className="font-headline text-2xl">USD {capital.toLocaleString('en-US')}</CardTitle>
+                <CardDescription className="font-mono text-xs pt-1">GRUPO ID {id}</CardDescription>
+            </div>
+            <Badge variant="outline" className={`font-semibold ${currentStatus.color}`}>
+                <StatusIcon className="mr-2 h-4 w-4" /> {status}
+            </Badge>
+        </div>
+      </CardHeader>
+      <CardContent className="flex-grow space-y-4">
+        {status === 'Activo' ? (
+          <div className="space-y-2">
+            <div className="flex justify-between items-baseline">
+                <span className="text-sm text-muted-foreground flex items-center"><Hourglass className="mr-2 h-4 w-4" />Progreso del Plazo</span>
+                <span className="text-sm font-medium">{monthsElapsed} / {term} Cuotas</span>
+            </div>
+            <Progress value={termProgress} aria-label={`${termProgress.toFixed(0)}% del plazo completado`} />
+          </div>
+        ) : (
+          <div className="space-y-2">
+              <div className="flex justify-between items-baseline">
+                  <span className="text-sm text-muted-foreground flex items-center"><Users className="mr-2 h-4 w-4" />Progreso</span>
+                  <span className="text-sm font-medium">{members}/{totalMembers} Miembros</span>
+              </div>
+              <Progress value={progress} aria-label={`${progress}% completado`} />
+          </div>
+        )}
+
+        <div className="grid grid-cols-2 gap-4 text-sm">
+          <div className="flex items-center gap-2">
+            <Target className="h-4 w-4 text-muted-foreground" />
+            <span>Cuota promedio: <strong>USD {averageFee.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Calendar className="h-4 w-4 text-muted-foreground" />
+            <span>Plazo: <strong>{term} cuotas</strong></span>
+          </div>
+        </div>
+        <div className="text-xs text-muted-foreground flex items-center gap-4">
+          <span>Adjudicación:</span>
+           <TooltipProvider>
+            <div className="flex items-center gap-3">
+              <Tooltip>
+                <TooltipTrigger>
+                  <div className="flex items-center gap-1">
+                    <Ticket className="h-4 w-4" />
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>1 por Sorteo</p>
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger>
+                   <div className="flex items-center gap-1">
+                    <HandCoins className="h-4 w-4" />
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>1 por Licitación</p>
+                </TooltipContent>
+              </Tooltip>
+            </div>
+          </TooltipProvider>
+        </div>
+      </CardContent>
+      <CardFooter>
+        {renderActionButtons()}
+      </CardFooter>
+    </Card>
+  );
+}
