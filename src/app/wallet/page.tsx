@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { PageHeader } from "@/components/shared/page-header";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { DollarSign, ArrowDown, ArrowUp, Banknote, CreditCard, Settings, Wallet as WalletIcon } from "lucide-react";
+import { DollarSign, ArrowDown, ArrowUp, Banknote, CreditCard, Settings, Wallet as WalletIcon, ArrowRight } from "lucide-react";
 import { getCurrentUser } from "@/lib/data";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -21,6 +21,7 @@ export default function WalletPage() {
     const user = getCurrentUser();
     const [autoDebitEnabled, setAutoDebitEnabled] = useState(user.wallet.autoDebit.enabled);
     const [paymentMethod, setPaymentMethod] = useState(user.wallet.autoDebit.paymentMethod);
+    const sortedTransactions = [...user.wallet.transactions].sort((a, b) => new Date(b.date.split('/').reverse().join('-')).getTime() - new Date(a.date.split('/').reverse().join('-')).getTime());
 
     const getTransactionIcon = (type: Transaction['type']) => {
         switch(type) {
@@ -54,7 +55,7 @@ export default function WalletPage() {
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {user.wallet.transactions.map(tx => (
+                                        {sortedTransactions.map(tx => (
                                             <TableRow key={tx.id}>
                                                 <TableCell className="font-medium">{tx.date}</TableCell>
                                                 <TableCell>
@@ -78,6 +79,11 @@ export default function WalletPage() {
                                 </Table>
                              </div>
                         </CardContent>
+                         <CardFooter>
+                            <Button variant="outline" className="w-full">
+                                Ver todos los movimientos <ArrowRight className="ml-2 h-4 w-4" />
+                            </Button>
+                        </CardFooter>
                     </Card>
                 </div>
                 <div className="lg:col-span-1 space-y-8">
