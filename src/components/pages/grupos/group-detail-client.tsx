@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import type { Group, UserPlan, FeePayment } from '@/lib/definitions';
-import { getGroupById, getPlanDetails } from '@/lib/data';
+import { getGroupById, getPlanDetails, getMyGroups } from '@/lib/data';
+import { useToast } from '@/hooks/use-toast';
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { DollarSign, HandCoins, Landmark, Eye, Loader2 } from "lucide-react";
 import { FeeReceiptDialog } from './fee-receipt-dialog';
 import { Badge } from '@/components/ui/badge';
 import { differenceInMonths, isValid, parse } from 'date-fns';
+import Link from 'next/link';
 
 type Adjudication = {
   month: number;
@@ -24,10 +26,13 @@ type Adjudication = {
 export function GroupDetailClient({ groupId }: { groupId: string }) {
   const [group, setGroup] = useState<Group | null>(null);
   const [plan, setPlan] = useState<UserPlan | undefined>(undefined);
+  const [isMember, setIsMember] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const [showAllFees, setShowAllFees] = useState(false);
   const [selectedFee, setSelectedFee] = useState<FeePayment | null>(null);
+  const { toast } = useToast();
+  const myGroups = getMyGroups();
 
   useEffect(() => {
     const groupData = getGroupById(groupId);
@@ -35,9 +40,28 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
       setGroup(groupData);
       const planData = getPlanDetails(groupId);
       setPlan(planData);
+      setIsMember(!!planData);
     }
     setLoading(false);
   }, [groupId]);
+
+  const handleJoinClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (myGroups.length >= 5) {
+      e.preventDefault();
+      toast({
+        variant: "destructive",
+        title: "Límite de grupos alcanzado",
+        description: "Ya eres miembro de 5 grupos. No puedes unirte a más.",
+      });
+    } else {
+        // Here you would add the logic to join the group
+        toast({
+            title: "¡Suscripción en proceso!",
+            description: "Has sido añadido al grupo. Revisa tu panel para confirmarlo.",
+        });
+    }
+  };
+
 
   if (loading) {
     return (
@@ -50,8 +74,7 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
   if (!group) {
     return (
       <div className="container mx-auto px-0">
-        <h1 className="text-2xl font-bold">Grupo no encontrado</h1>
-        <p>El grupo que estás buscando no existe.</p>
+        <PageHeader title="Grupo no encontrado" description="El grupo que estás buscando no existe o no está disponible."/>
       </div>
     );
   }
@@ -107,7 +130,7 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
         }
       });
     }
-    return history.sort((a,b) => a.month - b.month);
+    return history.sort((a,b) => b.month - a.month);
   };
 
   const adjudicationHistory = getAdjudicationHistory();
@@ -116,121 +139,142 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
     <div className="container mx-auto px-0">
       <PageHeader
         title={`Detalle del Grupo: USD ${group.capital.toLocaleString('en-US')}`}
-        description={`Tu dashboard personalizado para el grupo ID ${group.id}.`}
+        description={isMember ? `Tu dashboard personalizado para el grupo ID ${group.id}.` : `Información general del grupo ID ${group.id}.`}
       />
       
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 space-y-6">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline">Plan de Cuotas</CardTitle>
-                    <CardDescription>Desglose de tus próximas cuotas.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Cuota</TableHead>
-                                <TableHead>Fecha</TableHead>
-                                <TableHead>Estado</TableHead>
-                                <TableHead className="text-right">Total</TableHead>
-                                <TableHead className="text-right">Acción</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {feesToShow.map((fee) => (
-                                <TableRow key={fee.feeNumber}>
-                                    <TableCell>#{fee.feeNumber}</TableCell>
-                                    <TableCell>{fee.date}</TableCell>
-                                    <TableCell>
-                                      <Badge variant="outline" className={statusConfig[fee.status]}>{fee.status}</Badge>
-                                    </TableCell>
-                                    <TableCell className="text-right font-bold">${fee.total.toFixed(2)}</TableCell>
-                                    <TableCell className="text-right">
-                                      <Button variant="ghost" size="icon" onClick={() => setSelectedFee(fee)}>
-                                        <Eye className="h-4 w-4" />
-                                        <span className="sr-only">Ver Recibo</span>
-                                      </Button>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                    {fees.length > 5 && (
-                      <div className="text-center mt-4">
-                          <Button variant="link" onClick={() => setShowAllFees(!showAllFees)}>
-                              {showAllFees ? 'Ver menos' : 'Ver plan de cuotas completo'}
-                          </Button>
-                      </div>
-                    )}
-                </CardContent>
-            </Card>
-            
-            {group.status === 'Activo' && (
+      {isMember && plan ? (
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2 space-y-6">
               <Card>
                   <CardHeader>
-                      <CardTitle className="font-headline">Historial de Adjudicaciones</CardTitle>
-                      <CardDescription>Ganadores por sorteo y licitación de cada mes.</CardDescription>
+                      <CardTitle className="font-headline">Plan de Cuotas</CardTitle>
+                      <CardDescription>Desglose de tus próximas cuotas.</CardDescription>
                   </CardHeader>
                   <CardContent>
-                      {adjudicationHistory.length > 0 ? (
-                           <Table>
-                              <TableHeader>
-                                <TableRow>
-                                  <TableHead>Mes</TableHead>
-                                  <TableHead>Ganador Sorteo (ID)</TableHead>
-                                  <TableHead>Ganador Licitación (ID / Cuotas)</TableHead>
-                                </TableRow>
-                              </TableHeader>
-                              <TableBody>
-                                {adjudicationHistory.map((entry) => (
-                                  <TableRow key={entry.month}>
-                                    <TableCell className="font-medium">{entry.month}</TableCell>
-                                    <TableCell>#{entry.raffleWinner}</TableCell>
-                                    <TableCell>#{entry.bidWinner.orderId} ({entry.bidWinner.installments} cuotas)</TableCell>
+                      <Table>
+                          <TableHeader>
+                              <TableRow>
+                                  <TableHead>Cuota</TableHead>
+                                  <TableHead>Fecha</TableHead>
+                                  <TableHead>Estado</TableHead>
+                                  <TableHead className="text-right">Total</TableHead>
+                                  <TableHead className="text-right">Acción</TableHead>
+                              </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                              {feesToShow.map((fee) => (
+                                  <TableRow key={fee.feeNumber}>
+                                      <TableCell>#{fee.feeNumber}</TableCell>
+                                      <TableCell>{fee.date}</TableCell>
+                                      <TableCell>
+                                        <Badge variant="outline" className={statusConfig[fee.status]}>{fee.status}</Badge>
+                                      </TableCell>
+                                      <TableCell className="text-right font-bold">${fee.total.toFixed(2)}</TableCell>
+                                      <TableCell className="text-right">
+                                        <Button variant="ghost" size="icon" onClick={() => setSelectedFee(fee)}>
+                                          <Eye className="h-4 w-4" />
+                                          <span className="sr-only">Ver Recibo</span>
+                                        </Button>
+                                      </TableCell>
                                   </TableRow>
-                                ))}
-                              </TableBody>
-                            </Table>
-                      ) : (
-                          <p className="text-muted-foreground text-sm">Aún no hay adjudicaciones en este grupo.</p>
+                              ))}
+                          </TableBody>
+                      </Table>
+                      {fees.length > 5 && (
+                        <div className="text-center mt-4">
+                            <Button variant="link" onClick={() => setShowAllFees(!showAllFees)}>
+                                {showAllFees ? 'Ver menos' : 'Ver plan de cuotas completo'}
+                            </Button>
+                        </div>
                       )}
                   </CardContent>
               </Card>
-            )}
-        </div>
+              
+              {group.status === 'Activo' && (
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline">Historial de Adjudicaciones</CardTitle>
+                        <CardDescription>Ganadores por sorteo y licitación de cada mes.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        {adjudicationHistory.length > 0 ? (
+                             <Table>
+                                <TableHeader>
+                                  <TableRow>
+                                    <TableHead>Mes</TableHead>
+                                    <TableHead>Ganador Sorteo (ID)</TableHead>
+                                    <TableHead>Ganador Licitación (ID / Cuotas)</TableHead>
+                                  </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                  {adjudicationHistory.map((entry) => (
+                                    <TableRow key={entry.month}>
+                                      <TableCell className="font-medium">{entry.month}</TableCell>
+                                      <TableCell>#{entry.raffleWinner}</TableCell>
+                                      <TableCell>#{entry.bidWinner.orderId} ({entry.bidWinner.installments} cuotas)</TableCell>
+                                    </TableRow>
+                                  ))}
+                                </TableBody>
+                              </Table>
+                        ) : (
+                            <p className="text-muted-foreground text-sm">Aún no hay adjudicaciones en este grupo.</p>
+                        )}
+                    </CardContent>
+                </Card>
+              )}
+          </div>
 
-        <div className="lg:col-span-1 space-y-6">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline">Tu Plan</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                     {plan && (
-                      <div className="text-sm">
-                          <div className="text-muted-foreground">ORDEN ID:</div>
-                          <p className="font-mono font-bold text-primary">{plan.orderId}</p>
-                      </div>
-                     )}
-                     <div className="text-sm">
-                        <div className="text-muted-foreground">Estado:</div>
-                        <p className="font-bold">Al día</p>
-                     </div>
-                </CardContent>
-            </Card>
-             <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline">Acciones Rápidas</CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-col space-y-3">
-                    <Button variant="outline" disabled={group.status !== 'Activo'}><HandCoins className="mr-2 h-4 w-4"/>Licitar</Button>
-                    <Button variant="outline" disabled={group.status !== 'Activo'}><DollarSign className="mr-2 h-4 w-4"/>Adelantar Cuotas</Button>
-                    <Button disabled={group.status !== 'Activo'}><Landmark className="mr-2 h-4 w-4"/>Publicar en Subasta</Button>
-                </CardContent>
-            </Card>
+          <div className="lg:col-span-1 space-y-6">
+              <Card>
+                  <CardHeader>
+                      <CardTitle className="font-headline">Tu Plan</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                       <div className="text-sm">
+                            <div className="text-muted-foreground">ORDEN ID:</div>
+                            <p className="font-mono font-bold text-primary">{plan.orderId}</p>
+                        </div>
+                       <div className="text-sm">
+                          <div className="text-muted-foreground">Estado:</div>
+                          <p className="font-bold">Al día</p>
+                       </div>
+                  </CardContent>
+              </Card>
+               <Card>
+                  <CardHeader>
+                      <CardTitle className="font-headline">Acciones Rápidas</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-col space-y-3">
+                      <Button variant="outline" disabled={group.status !== 'Activo'}><HandCoins className="mr-2 h-4 w-4"/>Licitar</Button>
+                      <Button variant="outline" disabled={group.status !== 'Activo'}><DollarSign className="mr-2 h-4 w-4"/>Adelantar Cuotas</Button>
+                      <Button disabled={group.status !== 'Activo'}><Landmark className="mr-2 h-4 w-4"/>Publicar en Subasta</Button>
+                  </CardContent>
+              </Card>
+          </div>
         </div>
-      </div>
-      {selectedFee && (
+        ) : (
+          <Card className="max-w-lg mx-auto">
+              <CardHeader>
+                  <CardTitle className="font-headline">Aún no eres miembro de este grupo</CardTitle>
+                  <CardDescription>Puedes unirte para empezar a participar en los sorteos y licitaciones.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                  <ul className="text-sm text-muted-foreground space-y-2">
+                      <li><span className="font-semibold text-foreground">Capital:</span> ${group.capital.toLocaleString('en-US')}</li>
+                      <li><span className="font-semibold text-foreground">Plazo:</span> {group.term} cuotas</li>
+                      <li><span className="font-semibold text-foreground">Cuota Promedio:</span> ${group.averageFee.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</li>
+                      <li><span className="font-semibold text-foreground">Miembros actuales:</span> {group.members} / {group.totalMembers}</li>
+                  </ul>
+              </CardContent>
+              <CardFooter>
+                <Button className="w-full" onClick={handleJoinClick} disabled={group.status !== 'Abierto'}>
+                  {group.status === 'Abierto' ? 'Unirme al Grupo' : 'El grupo no está abierto para suscripciones'}
+                </Button>
+              </CardFooter>
+          </Card>
+        )}
+
+      {selectedFee && group && (
         <FeeReceiptDialog 
             fee={selectedFee}
             group={group}
@@ -241,3 +285,5 @@ export function GroupDetailClient({ groupId }: { groupId: string }) {
     </div>
   );
 }
+
+    
