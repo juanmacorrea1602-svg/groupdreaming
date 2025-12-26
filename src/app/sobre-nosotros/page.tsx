@@ -1,6 +1,7 @@
+
 'use client';
 
-import { benefits, features, testimonials } from '@/lib/copy';
+import { benefits, testimonials } from '@/lib/copy';
 import { PageHeader } from '@/components/shared/page-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
@@ -8,7 +9,9 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { CheckCircle, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
+
 
 export default function SobreNosotrosPage() {
   return (
@@ -36,88 +39,98 @@ export default function SobreNosotrosPage() {
         <p className="mt-4 text-lg text-muted-foreground">
           En los sistemas tradicionales, tu dinero está atado a un activo. En Group Dreaming 1.0, la lógica es diferente: el capital que obtienes es el combustible para tus decisiones, no el fin del camino.
         </p>
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-            {/* Columna Crédito Bancario */}
-            <Card className="flex flex-col">
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl">Crédito Bancario</CardTitle>
-                    <CardDescription>Financiamiento con condiciones</CardDescription>
-                </CardHeader>
-                <CardContent className="flex-grow space-y-3">
-                    <div className="flex items-start gap-3">
-                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Propósito Atado:</strong> El crédito define el bien a comprar (auto, casa).</div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Intereses Altos:</strong> Pagas un costo financiero elevado por el capital.</div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Auditoría de Gasto:</strong> El banco audita y controla el uso de los fondos.</div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Garantía Real:</strong> Tu activo (la casa, el auto) es la garantía directa.</div>
-                    </div>
-                </CardContent>
-            </Card>
-
-            {/* Columna Plan de Ahorro */}
-            <Card className="flex flex-col">
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl">Plan de Ahorro Tradicional</CardTitle>
-                    <CardDescription>Ahorro para un bien específico</CardDescription>
-                </CardHeader>
-                <CardContent className="flex-grow space-y-3">
-                     <div className="flex items-start gap-3">
-                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Foco en el Activo:</strong> El objetivo final es la entrega de un producto concreto.</div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Sin Flexibilidad:</strong> No puedes usar el valor del plan para otros fines.</div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Costos Ocultos:</strong> Incluye gastos de sellado y derecho de adjudicación.</div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Dependencia del Fabricante:</strong> El valor de la cuota y el bien pueden cambiar.</div>
-                    </div>
-                </CardContent>
-            </Card>
-
-            {/* Columna Group Dreaming 1.0 */}
-             <Card className="border-2 border-primary shadow-2xl relative flex flex-col">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold text-primary-foreground bg-primary">
-                        TU MEJOR OPCIÓN
-                    </span>
-                </div>
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl">Group Dreaming 1.0</CardTitle>
-                    <CardDescription>Capital como libertad</CardDescription>
-                </CardHeader>
-                <CardContent className="flex-grow space-y-3">
-                    <div className="flex items-start gap-3">
-                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Propósito Libre:</strong> Tú defines tu sueño (meta de capital), sin ataduras.</div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Tasa 0% Real:</strong> Sin intereses, gastos de sellado ni derecho de adjudicación.</div>
-                    </div>
-                     <div className="flex items-start gap-3">
-                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Libre Disponibilidad:</strong> Recibes el capital y lo usas como y cuando quieras.</div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
-                        <div><strong className="block">Garantía Personal:</strong> Tu respaldo es personal, no un activo específico.</div>
-                    </div>
-                </CardContent>
+        <div className="mt-12">
+            <Card>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead className="text-left w-1/4 font-headline text-lg">Crédito Bancario</TableHead>
+                            <TableHead className="text-left w-1/4 font-headline text-lg">Plan de Ahorro</TableHead>
+                            <TableHead className="text-left w-1/4 font-headline text-lg">Círculo Informal</TableHead>
+                            <TableHead className="text-left w-1/4 font-headline text-lg text-primary border-primary/20 bg-primary/5">Group Dreaming 1.0</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        <TableRow className="align-top">
+                           <TableCell>
+                                <div className="flex items-start gap-2 text-left">
+                                    <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                                    <span><strong className="block">Propósito Atado:</strong> El crédito define el bien a comprar (auto, casa).</span>
+                                </div>
+                            </TableCell>
+                             <TableCell>
+                                <div className="flex items-start gap-2 text-left">
+                                    <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                                    <span><strong className="block">Foco en el Activo:</strong> El objetivo final es la entrega de un producto concreto.</span>
+                                </div>
+                            </TableCell>
+                            <TableCell>
+                                <div className="flex items-start gap-2 text-left">
+                                    <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                                    <span><strong className="block">Sin Estructura:</strong> Basado en confianza informal, sin respaldo legal claro.</span>
+                                </div>
+                            </TableCell>
+                             <TableCell className="border-l border-primary/20 bg-primary/5">
+                                <div className="flex items-start gap-2 text-left">
+                                    <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
+                                    <span><strong className="block">Propósito Libre:</strong> Tú defines tu sueño (meta de capital), sin ataduras.</span>
+                                </div>
+                            </TableCell>
+                        </TableRow>
+                         <TableRow className="align-top">
+                           <TableCell>
+                                <div className="flex items-start gap-2 text-left">
+                                    <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                                    <span><strong className="block">Intereses Altos:</strong> Pagas un costo financiero elevado por el capital.</span>
+                                </div>
+                            </TableCell>
+                             <TableCell>
+                                <div className="flex items-start gap-2 text-left">
+                                    <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                                    <span><strong className="block">Costos Ocultos:</strong> Incluye gastos de sellado y derecho de adjudicación.</span>
+                                </div>
+                            </TableCell>
+                            <TableCell>
+                                <div className="flex items-start gap-2 text-left">
+                                    <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                                    <span><strong className="block">Riesgo de Incumplimiento:</strong> Si un miembro falla, el sistema colapsa sin recurso.</span>
+                                </div>
+                            </TableCell>
+                             <TableCell className="border-l border-primary/20 bg-primary/5">
+                                <div className="flex items-start gap-2 text-left">
+                                    <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
+                                    <span><strong className="block">Tasa 0% Real:</strong> Sin intereses, gastos de sellado ni derecho de adjudicación.</span>
+                                </div>
+                            </TableCell>
+                        </TableRow>
+                         <TableRow className="align-top">
+                           <TableCell>
+                                <div className="flex items-start gap-2 text-left">
+                                    <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                                    <span><strong className="block">Auditoría de Gasto:</strong> El banco controla el uso de los fondos.</span>
+                                </div>
+                            </TableCell>
+                             <TableCell>
+                                <div className="flex items-start gap-2 text-left">
+                                    <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                                    <span><strong className="block">Sin Flexibilidad:</strong> No puedes usar el valor del plan para otros fines.</span>
+                                </div>
+                            </TableCell>
+                            <TableCell>
+                                <div className="flex items-start gap-2 text-left">
+                                    <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                                     <span><strong className="block">Capital Limitado:</strong> Generalmente para montos pequeños y metas a corto plazo.</span>
+                                </div>
+                            </TableCell>
+                             <TableCell className="border-l border-primary/20 bg-primary/5">
+                                <div className="flex items-start gap-2 text-left">
+                                    <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
+                                    <span><strong className="block">Libre Disponibilidad:</strong> Recibes el capital y lo usas como y cuando quieras.</span>
+                                </div>
+                            </TableCell>
+                        </TableRow>
+                    </TableBody>
+                </Table>
             </Card>
         </div>
       </section>
@@ -213,3 +226,5 @@ export default function SobreNosotrosPage() {
     </div>
   );
 }
+
+    
