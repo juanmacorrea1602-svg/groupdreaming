@@ -21,7 +21,7 @@ export default function SupportChatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
-      text: '¡Hola! Soy tu asistente de Sinergia Capital. ¿Cómo puedo ayudarte hoy?',
+      text: '¡Hola! Soy tu asistente de Group Dreaming 1.0. ¿Cómo puedo ayudarte hoy?',
       sender: 'bot',
     },
   ]);

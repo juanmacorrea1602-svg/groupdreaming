@@ -7,7 +7,7 @@ import { Toaster } from '@/components/ui/toaster';
 import SupportChatbot from '@/components/features/support-chatbot';
 
 export const metadata: Metadata = {
-  title: 'Sinergia Capital',
+  title: 'Group Dreaming 1.0',
   description: 'Plataforma de financiamiento colectivo de dólares.',
 };
 

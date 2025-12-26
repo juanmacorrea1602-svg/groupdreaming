@@ -6,7 +6,7 @@ const features = [
     {
         icon: Target,
         title: "Nuestra Misión",
-        description: "En Sinergia Capital, nuestra misión es democratizar el acceso al capital. Creemos que todos merecen la oportunidad de financiar sus proyectos, ya sea comprar un auto, remodelar una casa, iniciar un negocio o simplemente alcanzar una meta financiera."
+        description: "En Group Dreaming 1.0, nuestra misión es democratizar el acceso al capital. Creemos que todos merecen la oportunidad de financiar sus proyectos, ya sea comprar un auto, remodelar una casa, iniciar un negocio o simplemente alcanzar una meta financiera."
     },
     {
         icon: Rocket,
@@ -30,7 +30,7 @@ export default function SobreNosotrosPage() {
     <div className="container mx-auto px-0 max-w-4xl">
       <PageHeader
         title="El Poder de la Sinergia para tus Proyectos"
-        description="Descubre por qué Sinergia Capital es la herramienta que necesitas para hacer realidad tus sueños."
+        description="Descubre por qué Group Dreaming 1.0 es la herramienta que necesitas para hacer realidad tus sueños."
       />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {features.map((feature, index) => (

@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview An AI-powered support chatbot for Sinergia Capital.
+ * @fileOverview An AI-powered support chatbot for Group Dreaming 1.0.
  *
  * - aiPoweredSupportChatbot - A function that handles user queries and provides assistance.
  * - AiPoweredSupportChatbotInput - The input type for the aiPoweredSupportChatbot function.
@@ -28,7 +28,7 @@ const prompt = ai.definePrompt({
   name: 'aiPoweredSupportChatbotPrompt',
   input: {schema: AiPoweredSupportChatbotInputSchema},
   output: {schema: AiPoweredSupportChatbotOutputSchema},
-  prompt: `You are an AI-powered support chatbot for Sinergia Capital. Your goal is to assist users with their queries regarding their account status, sweepstakes dates, and document uploads.
+  prompt: `You are an AI-powered support chatbot for Group Dreaming 1.0. Your goal is to assist users with their queries regarding their account status, sweepstakes dates, and document uploads.
 
   Here are some guidelines to follow:
 
