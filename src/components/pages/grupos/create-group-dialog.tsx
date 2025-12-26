@@ -48,20 +48,31 @@ export function CreateGroupDialog() {
       return;
     }
 
-    const existingGroup = groups.find(
+    const openGroup = groups.find(
       g => g.capital === capitalNum && g.term === termNum && g.status === 'Abierto'
     );
 
-    if (existingGroup) {
+    if (openGroup) {
       toast({
         title: "Grupo existente",
-        description: "Ya existe un grupo abierto con estas características. ¡Únete para completarlo más rápido!",
+        description: `Ya existe un grupo abierto (ID: ${openGroup.id}). ¡Únete para completarlo más rápido!`,
       });
     } else {
-      toast({
-        title: "¡Éxito!",
-        description: "Nuevo grupo creado. Serás redirigido en breve.",
-      });
+        const fullGroup = groups.find(
+            g => g.capital === capitalNum && g.term === termNum && (g.status === 'Pendiente' || g.status === 'Activo')
+        );
+
+        if (fullGroup) {
+             toast({
+                title: "Grupo lleno, creando alternativa",
+                description: "Se creó un nuevo grupo abierto con las mismas características para que puedas unirte.",
+            });
+        } else {
+            toast({
+                title: "¡Éxito!",
+                description: "Nuevo grupo creado. Serás redirigido en breve.",
+            });
+        }
     }
     setOpen(false);
   };
