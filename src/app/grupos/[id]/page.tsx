@@ -11,7 +11,7 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
   const group = getGroupById(params.id);
   const plan = getPlanDetails(params.id);
 
-  if (!group || !plan) {
+  if (!group) {
     notFound();
   }
   
@@ -72,18 +72,20 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
                     </div>
                 </CardContent>
             </Card>
-
-             <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline">Historial de Adjudicaciones</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <div className="space-y-4">
-                        <div className="flex justify-between items-center"><div>Mes 1: <Badge variant="outline">ORDEN ID: ORD-003-C (Licitación)</Badge></div><span className="text-sm text-muted-foreground">15/06/2024</span></div>
-                        <div className="flex justify-between items-center"><div>Mes 2: <Badge variant="outline">ORDEN ID: ORD-009-G (Sorteo)</Badge></div><span className="text-sm text-muted-foreground">15/07/2024</span></div>
-                    </div>
-                </CardContent>
-            </Card>
+            
+            {group.status === 'Activo' && (
+              <Card>
+                  <CardHeader>
+                      <CardTitle className="font-headline">Historial de Adjudicaciones</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                      <div className="space-y-4">
+                          <div className="flex justify-between items-center"><div>Mes 1: <Badge variant="outline">ORDEN ID: ORD-003-C (Licitación)</Badge></div><span className="text-sm text-muted-foreground">15/06/2024</span></div>
+                          <div className="flex justify-between items-center"><div>Mes 2: <Badge variant="outline">ORDEN ID: ORD-009-G (Sorteo)</Badge></div><span className="text-sm text-muted-foreground">15/07/2024</span></div>
+                      </div>
+                  </CardContent>
+              </Card>
+            )}
         </div>
 
         <div className="lg:col-span-1 space-y-6">
@@ -92,10 +94,12 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
                     <CardTitle className="font-headline">Tu Plan</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                     <div className="text-sm">
-                        <span className="text-muted-foreground">ORDEN ID:</span>
-                        <p className="font-mono font-bold text-primary">{plan.orderId}</p>
-                     </div>
+                     {plan && (
+                      <div className="text-sm">
+                          <span className="text-muted-foreground">ORDEN ID:</span>
+                          <p className="font-mono font-bold text-primary">{plan.orderId}</p>
+                      </div>
+                     )}
                      <div className="text-sm">
                         <span className="text-muted-foreground">Estado:</span>
                         <p className="font-bold">Al día</p>
