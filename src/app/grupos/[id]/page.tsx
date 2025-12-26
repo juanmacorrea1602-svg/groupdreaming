@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import { getGroupById, getPlanDetails } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/shared/page-header";
@@ -8,6 +11,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { DollarSign, HandCoins, Landmark } from "lucide-react";
 
 export default function GroupDetailPage({ params }: { params: { id: string } }) {
+  const [showAllFees, setShowAllFees] = useState(false);
+  
   const group = getGroupById(params.id);
   const plan = getPlanDetails(params.id);
 
@@ -27,6 +32,8 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
   fees.forEach(fee => {
       fee.total = (parseFloat(fee.alicuota) + parseFloat(fee.gastosAdmin) + parseFloat(fee.seguro) + parseFloat(fee.suscripcion));
   });
+  
+  const feesToShow = showAllFees ? fees : fees.slice(0, 5);
 
   return (
     <div className="container mx-auto px-0">
@@ -55,7 +62,7 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {fees.slice(0, 5).map((fee) => (
+                            {feesToShow.map((fee) => (
                                 <TableRow key={fee.month}>
                                     <TableCell>#{fee.month}</TableCell>
                                     <TableCell className="text-right">${fee.alicuota}</TableCell>
@@ -68,7 +75,9 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
                         </TableBody>
                     </Table>
                     <div className="text-center mt-4">
-                        <Button variant="link">Ver plan de cuotas completo</Button>
+                        <Button variant="link" onClick={() => setShowAllFees(!showAllFees)}>
+                            {showAllFees ? 'Ver menos' : 'Ver plan de cuotas completo'}
+                        </Button>
                     </div>
                 </CardContent>
             </Card>
@@ -96,12 +105,12 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
                 <CardContent className="space-y-4">
                      {plan && (
                       <div className="text-sm">
-                          <span className="text-muted-foreground">ORDEN ID:</span>
+                          <div className="text-muted-foreground">ORDEN ID:</div>
                           <p className="font-mono font-bold text-primary">{plan.orderId}</p>
                       </div>
                      )}
                      <div className="text-sm">
-                        <span className="text-muted-foreground">Estado:</span>
+                        <div className="text-muted-foreground">Estado:</div>
                         <p className="font-bold">Al día</p>
                      </div>
                 </CardContent>
