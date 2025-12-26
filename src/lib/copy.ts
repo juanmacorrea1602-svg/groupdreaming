@@ -4,7 +4,7 @@ export const benefits = [
     {
         icon: BadgePercent,
         title: "Tasa 0% Real",
-        description: "Sin intereses, gastos de sellado ni derecho de adjudicación. Tu cuota se compone de la alícuota pura y gastos administrativos transparentes."
+        description: "A diferencia de los créditos tradicionales, nuestro sistema no tiene intereses, gastos de sellado ni derecho de adjudicación."
     },
     {
         icon: Zap,
