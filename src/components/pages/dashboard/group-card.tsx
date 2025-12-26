@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { Users, Calendar, Target, MoreVertical, CheckCircle, Clock, PlayCircle, MinusCircle, CircleSlash, HandCoins, Landmark, Hourglass } from 'lucide-react';
+import { Users, Calendar, Target, MoreVertical, CheckCircle, Clock, PlayCircle, MinusCircle, CircleSlash, HandCoins, Landmark, Hourglass, Ticket } from 'lucide-react';
 import Link from 'next/link';
 import {
   DropdownMenu,
@@ -11,7 +11,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { differenceInMonths, parse, isValid } from 'date-fns';
+import { isValid, parse, differenceInMonths } from 'date-fns';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 type GroupCardProps = {
   group: Group;
@@ -36,11 +37,11 @@ export function GroupCard({ group, context }: GroupCardProps) {
   if (status === 'Activo' && statusDate) {
     const startDate = parse(statusDate, 'dd/MM/yyyy', new Date());
     if(isValid(startDate)) {
-      const now = new Date();
-      monthsElapsed = differenceInMonths(now, startDate);
-      if (monthsElapsed < 0) monthsElapsed = 0;
-      if (monthsElapsed > term) monthsElapsed = term;
-      termProgress = (monthsElapsed / term) * 100;
+        const now = new Date();
+        monthsElapsed = differenceInMonths(now, startDate);
+        if (monthsElapsed < 0) monthsElapsed = 0;
+        if (monthsElapsed > term) monthsElapsed = term;
+        termProgress = (monthsElapsed / term) * 100;
     }
   }
 
@@ -119,7 +120,35 @@ export function GroupCard({ group, context }: GroupCardProps) {
             <span>Plazo: <strong>{term} cuotas</strong></span>
           </div>
         </div>
-        <div className="text-xs text-muted-foreground">Adjudicación: Sorteo 1 y Licitación 1</div>
+        <div className="text-xs text-muted-foreground flex items-center gap-4">
+          <span>Adjudicación:</span>
+           <TooltipProvider>
+            <div className="flex items-center gap-3">
+              <Tooltip>
+                <TooltipTrigger>
+                  <div className="flex items-center gap-1">
+                    <Ticket className="h-4 w-4" />
+                    <span>1</span>
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>1 por Sorteo</p>
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger>
+                   <div className="flex items-center gap-1">
+                    <HandCoins className="h-4 w-4" />
+                    <span>1</span>
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>1 por Licitación</p>
+                </TooltipContent>
+              </Tooltip>
+            </div>
+          </TooltipProvider>
+        </div>
       </CardContent>
       <CardFooter>
         {renderActionButtons()}
