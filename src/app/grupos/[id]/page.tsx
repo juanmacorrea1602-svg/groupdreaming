@@ -25,6 +25,9 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
+import { useState } from 'react';
 
 const formatCurrency = (value: number) => {
     return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -36,6 +39,7 @@ export default function GroupDetailPage() {
   const router = useRouter();
   const { toast } = useToast();
   const id = params.id as string;
+  const [paymentMethod, setPaymentMethod] = useState("wallet");
 
   const group = getGroupById(id);
   const plan = getPlanDetails(id); // This will be undefined if user is not a member
@@ -105,7 +109,7 @@ export default function GroupDetailPage() {
     // For now, we just simulate success and navigate.
     toast({
         title: "¡Suscripción confirmada!",
-        description: `Te has unido al grupo ${group.id}. La primera cuota se debitará cuando el grupo se active.`,
+        description: `Te has unido al grupo ${group.id}. La primera cuota se debitará cuando el grupo se active desde ${paymentMethod === 'wallet' ? 'tu Sinergia Wallet' : 'tu cuenta bancaria'}.`,
     });
     router.push('/?newGroupId=' + group.id); // A real app would update state, not just navigate
     
@@ -184,8 +188,21 @@ export default function GroupDetailPage() {
                         <AlertDialogContent>
                             <AlertDialogHeader>
                             <AlertDialogTitle>Confirmar Suscripción</AlertDialogTitle>
-                            <AlertDialogDescription>
-                                Para unirte, debes tener el monto de la primera cuota (aprox. USD {formatCurrency(genericPayments[0]?.total || 0)}) disponible en tu wallet o un método de pago válido configurado. Una vez que el grupo se complete, el débito se realizará automáticamente.
+                            <AlertDialogDescription className="space-y-4">
+                                <p>Para unirte, debes tener el monto de la primera cuota (aprox. USD {formatCurrency(genericPayments[0]?.total || 0)}) disponible en tu wallet o un método de pago válido configurado. Una vez que el grupo se complete, el débito se realizará automáticamente.</p>
+                                <div className='text-foreground text-left'>
+                                    <Label className='font-medium'>Seleccionar método de pago para débito automático:</Label>
+                                    <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
+                                        <div className="flex items-center space-x-2">
+                                            <RadioGroupItem value="wallet" id="r-wallet" />
+                                            <Label htmlFor="r-wallet">Sinergia Wallet (Saldo disponible: USD 8,500.00)</Label>
+                                        </div>
+                                        <div className="flex items-center space-x-2">
+                                            <RadioGroupItem value="bank" id="r-bank" />
+                                            <Label htmlFor="r-bank">Cuenta Bancaria (CBU/Alias: **** 1234)</Label>
+                                        </div>
+                                    </RadioGroup>
+                                </div>
                             </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>

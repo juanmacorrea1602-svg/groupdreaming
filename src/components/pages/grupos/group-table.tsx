@@ -1,6 +1,6 @@
 'use client';
 
-import type { Group } from '@/lib/definitions';
+import { Group } from '@/lib/definitions';
 import {
   Table,
   TableBody,
@@ -25,6 +25,9 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 
 
 type GroupTableProps = {
@@ -35,6 +38,7 @@ export function GroupTable({ groups }: GroupTableProps) {
   const { toast } = useToast();
   const myGroups = getMyGroups();
   const router = useRouter();
+  const [paymentMethod, setPaymentMethod] = useState("wallet");
 
   const handleJoin = (group: Group) => {
     const activeGroups = myGroups.filter(g => g.status !== 'Cerrado');
@@ -65,6 +69,10 @@ export function GroupTable({ groups }: GroupTableProps) {
   
   const onConfirmJoin = (group: Group) => {
     if (handleJoin(group)) {
+        toast({
+            title: "¡Suscripción confirmada!",
+            description: `Te has unido al grupo ${group.id}. La primera cuota se debitará cuando el grupo se active desde ${paymentMethod === 'wallet' ? 'tu Sinergia Wallet' : 'tu cuenta bancaria'}.`,
+        });
         router.push(`/grupos/${group.id}`);
     }
   }
@@ -110,8 +118,21 @@ export function GroupTable({ groups }: GroupTableProps) {
                       <AlertDialogContent>
                         <AlertDialogHeader>
                           <AlertDialogTitle>Confirmar Suscripción</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            Para unirte, debes tener el monto de la primera cuota disponible en tu wallet o un método de pago válido configurado. Una vez que el grupo se complete, el débito se realizará automáticamente.
+                          <AlertDialogDescription className="space-y-4">
+                            <p>Para unirte, debes tener el monto de la primera cuota disponible en tu wallet o un método de pago válido configurado. Una vez que el grupo se complete, el débito se realizará automáticamente.</p>
+                            <div className='text-foreground text-left'>
+                                <Label className='font-medium'>Seleccionar método de pago para débito automático:</Label>
+                                <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
+                                    <div className="flex items-center space-x-2">
+                                        <RadioGroupItem value="wallet" id={`r-wallet-table-${group.id}`} />
+                                        <Label htmlFor={`r-wallet-table-${group.id}`}>Sinergia Wallet (Saldo disponible: USD 8,500.00)</Label>
+                                    </div>
+                                    <div className="flex items-center space-x-2">
+                                        <RadioGroupItem value="bank" id={`r-bank-table-${group.id}`} />
+                                        <Label htmlFor={`r-bank-table-${group.id}`}>Cuenta Bancaria (CBU/Alias: **** 1234)</Label>
+                                    </div>
+                                </RadioGroup>
+                            </div>
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
