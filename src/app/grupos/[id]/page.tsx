@@ -28,6 +28,7 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useState } from 'react';
+import { Slider } from '@/components/ui/slider';
 
 const formatCurrency = (value: number) => {
     return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -40,6 +41,7 @@ export default function GroupDetailPage() {
   const { toast } = useToast();
   const id = params.id as string;
   const [paymentMethod, setPaymentMethod] = useState("wallet");
+  const [bidInstallments, setBidInstallments] = useState([1]);
 
   const group = getGroupById(id);
   const plan = getPlanDetails(id); // This will be undefined if user is not a member
@@ -56,8 +58,11 @@ export default function GroupDetailPage() {
   const currentStatus = statusConfig[group.status];
   const StatusIcon = currentStatus.icon;
 
-  const paidFees = plan?.payments.filter(p => p.status === 'Pagado');
+  const paidFees = plan?.payments.filter(p => p.status === 'Pagado') || [];
   const capitalPaid = paidFees?.reduce((sum, p) => sum + p.alicuota, 0);
+  const remainingInstallments = group.term - paidFees.length;
+  const pureInstallment = group.capital / group.term;
+  const bidAmount = bidInstallments[0] * pureInstallment;
 
   const handleDownloadReceipt = (fee: FeePayment) => {
     alert(`Descargando recibo para la cuota #${fee.feeNumber}... (funcionalidad simulada)`);
@@ -115,6 +120,13 @@ export default function GroupDetailPage() {
     
     return true;
   };
+  
+  const handleConfirmBid = () => {
+    toast({
+        title: "Oferta de licitación enviada",
+        description: `Has ofertado ${bidInstallments[0]} cuotas por un total de USD ${formatCurrency(bidAmount)}. ¡Mucha suerte!`,
+    });
+  }
 
   return (
     <div className="container mx-auto px-0 space-y-8">
@@ -167,7 +179,38 @@ export default function GroupDetailPage() {
                             </div>
                         </div>
                         <div className="border-t pt-4 flex gap-2">
-                            <Button disabled={group.status !== 'Activo'}><HandCoins className="mr-2 h-4 w-4" /> Licitar</Button>
+                             <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                    <Button disabled={group.status !== 'Activo'}><HandCoins className="mr-2 h-4 w-4" /> Licitar</Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                    <AlertDialogTitle>Licitar para Adjudicación</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                        Selecciona la cantidad de cuotas que deseas adelantar para realizar tu oferta. La oferta más alta del mes gana la adjudicación.
+                                    </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <div className="py-4 space-y-6">
+                                        <div className="text-center">
+                                            <div className="text-sm text-muted-foreground">Oferta Total</div>
+                                            <div className="text-3xl font-bold">USD {formatCurrency(bidAmount)}</div>
+                                            <div className="text-xs text-muted-foreground">({bidInstallments[0]} cuotas de USD {formatCurrency(pureInstallment)})</div>
+                                        </div>
+                                        <Slider
+                                            defaultValue={[1]}
+                                            value={bidInstallments}
+                                            onValueChange={setBidInstallments}
+                                            min={1}
+                                            max={remainingInstallments}
+                                            step={1}
+                                        />
+                                    </div>
+                                    <AlertDialogFooter>
+                                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                                    <AlertDialogAction onClick={handleConfirmBid}>Confirmar Oferta</AlertDialogAction>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
                             <Button disabled={group.status !== 'Activo'} variant="outline"><DollarSign className="mr-2 h-4 w-4" /> Adelantar Cuotas</Button>
                             <Button disabled={group.status === 'Pendiente'} variant="outline"><Landmark className="mr-2 h-4 w-4" /> Subastar Plan</Button>
                             <Button variant="destructive" className="ml-auto"><MinusCircle className="mr-2 h-4 w-4" /> Dar de Baja</Button>
