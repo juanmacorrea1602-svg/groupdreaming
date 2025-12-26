@@ -6,7 +6,6 @@ import { GroupList } from "@/components/pages/grupos/group-list";
 import { groups } from '@/lib/data';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
@@ -31,14 +30,16 @@ const feeRanges = Array.from({ length: Math.ceil(maxAverageFee / feeRangeStep) }
   };
 });
 
-type SortOption = 'progress' | 'fee_asc' | 'fee_desc' | 'default';
+export type SortKey = 'capital' | 'term' | 'averageFee' | 'progress';
+export type SortDirection = 'asc' | 'desc';
+
 type ViewMode = 'card' | 'list';
 
 export default function GruposPage() {
   const [capitalFilters, setCapitalFilters] = useState<number[]>([]);
   const [termFilters, setTermFilters] = useState<number[]>([]);
   const [feeRangeFilters, setFeeRangeFilters] = useState<{min: number, max: number}[]>([]);
-  const [sortBy, setSortBy] = useState<SortOption>('default');
+  const [sortConfig, setSortConfig] = useState<{ key: SortKey; direction: SortDirection } | null>(null);
   const [viewMode, setViewMode] = useState<ViewMode>('card');
 
   const handleCapitalChange = (capital: number) => {
@@ -65,7 +66,15 @@ export default function GruposPage() {
     setCapitalFilters([]);
     setTermFilters([]);
     setFeeRangeFilters([]);
-    setSortBy('default');
+    setSortConfig(null);
+  };
+  
+  const handleSort = (key: SortKey) => {
+    let direction: SortDirection = 'asc';
+    if (sortConfig && sortConfig.key === key && sortConfig.direction === 'asc') {
+      direction = 'desc';
+    }
+    setSortConfig({ key, direction });
   };
 
   let filteredGroups: Group[] = groups.filter(g => g.status === 'Abierto');
@@ -82,20 +91,27 @@ export default function GruposPage() {
     );
   }
 
-  switch (sortBy) {
-    case 'progress':
-      filteredGroups.sort((a, b) => (b.members / b.totalMembers) - (a.members / a.totalMembers));
-      break;
-    case 'fee_asc':
-      filteredGroups.sort((a, b) => a.averageFee - b.averageFee);
-      break;
-    case 'fee_desc':
-      filteredGroups.sort((a, b) => b.averageFee - a.averageFee);
-      break;
-    case 'default':
-    default:
-      filteredGroups.sort((a, b) => a.id.localeCompare(b.id));
-      break;
+  if (sortConfig !== null) {
+    filteredGroups.sort((a, b) => {
+      let aValue: number;
+      let bValue: number;
+
+      if(sortConfig.key === 'progress') {
+        aValue = a.members / a.totalMembers;
+        bValue = b.members / b.totalMembers;
+      } else {
+        aValue = a[sortConfig.key];
+        bValue = b[sortConfig.key];
+      }
+
+      if (aValue < bValue) {
+        return sortConfig.direction === 'asc' ? -1 : 1;
+      }
+      if (aValue > bValue) {
+        return sortConfig.direction === 'asc' ? 1 : -1;
+      }
+      return 0;
+    });
   }
 
   return (
@@ -111,10 +127,10 @@ export default function GruposPage() {
 
       <Card className="mb-8">
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="font-headline text-xl">Filtros y Orden</CardTitle>
+          <CardTitle className="font-headline text-xl">Filtros</CardTitle>
           <Button variant="ghost" onClick={handleClearFilters}>Limpiar filtros</Button>
         </CardHeader>
-        <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div className="space-y-2">
             <h3 className="font-semibold mb-3">Capital (USD)</h3>
             <ScrollArea className="h-48">
@@ -172,31 +188,6 @@ export default function GruposPage() {
               </div>
             </ScrollArea>
           </div>
-          <div className="space-y-4">
-            <h3 className="font-semibold">Ordenar por</h3>
-            <RadioGroup 
-              value={sortBy} 
-              onValueChange={(value) => setSortBy(value as SortOption)}
-              className="grid grid-cols-1 gap-2"
-            >
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="default" id="sort-default" />
-                <Label htmlFor="sort-default" className="font-normal">Defecto</Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="progress" id="sort-progress" />
-                <Label htmlFor="sort-progress" className="font-normal">Progreso</Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="fee_asc" id="sort-fee-asc" />
-                <Label htmlFor="sort-fee-asc" className="font-normal">Cuota (Menor)</Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="fee_desc" id="sort-fee-desc" />
-                <Label htmlFor="sort-fee-desc" className="font-normal">Cuota (Mayor)</Label>
-              </div>
-            </RadioGroup>
-          </div>
         </CardContent>
       </Card>
 
@@ -227,7 +218,7 @@ export default function GruposPage() {
         viewMode === 'card' ? (
           <GroupList groups={filteredGroups} />
         ) : (
-          <GroupTable groups={filteredGroups} />
+          <GroupTable groups={filteredGroups} onSort={handleSort} sortConfig={sortConfig} />
         )
       ) : (
         <div className="text-center py-20 bg-card rounded-lg border">

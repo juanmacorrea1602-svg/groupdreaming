@@ -1,6 +1,7 @@
 'use client';
 
 import type { Group } from '@/lib/definitions';
+import type { SortKey, SortDirection } from '@/app/grupos/page';
 import {
   Table,
   TableBody,
@@ -14,12 +15,45 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { getMyGroups } from '@/lib/data';
+import { ArrowUpDown } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 type GroupTableProps = {
   groups: Group[];
+  onSort: (key: SortKey) => void;
+  sortConfig: { key: SortKey; direction: SortDirection } | null;
 };
 
-export function GroupTable({ groups }: GroupTableProps) {
+const SortableHeader = ({
+  sortKey,
+  label,
+  onSort,
+  sortConfig,
+}: {
+  sortKey: SortKey;
+  label: string;
+  onSort: (key: SortKey) => void;
+  sortConfig: GroupTableProps['sortConfig'];
+}) => {
+  const isSorted = sortConfig?.key === sortKey;
+  const direction = sortConfig?.direction;
+
+  return (
+    <TableHead>
+      <Button variant="ghost" onClick={() => onSort(sortKey)} className="-ml-4 h-8">
+        {label}
+        <ArrowUpDown
+          className={cn(
+            'ml-2 h-4 w-4 text-muted-foreground/50',
+            isSorted && 'text-foreground'
+          )}
+        />
+      </Button>
+    </TableHead>
+  );
+};
+
+export function GroupTable({ groups, onSort, sortConfig }: GroupTableProps) {
   const { toast } = useToast();
   const myGroups = getMyGroups();
 
@@ -39,10 +73,10 @@ export function GroupTable({ groups }: GroupTableProps) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Capital (USD)</TableHead>
-            <TableHead>Plazo</TableHead>
-            <TableHead>Cuota Promedio</TableHead>
-            <TableHead className="w-[200px]">Progreso</TableHead>
+            <SortableHeader sortKey="capital" label="Capital (USD)" onSort={onSort} sortConfig={sortConfig} />
+            <SortableHeader sortKey="term" label="Plazo" onSort={onSort} sortConfig={sortConfig} />
+            <SortableHeader sortKey="averageFee" label="Cuota Promedio" onSort={onSort} sortConfig={sortConfig} />
+            <SortableHeader sortKey="progress" label="Progreso" onSort={onSort} sortConfig={sortConfig} />
             <TableHead className="text-right">Acción</TableHead>
           </TableRow>
         </TableHeader>
