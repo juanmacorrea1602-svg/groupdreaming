@@ -2,7 +2,7 @@
 
 'use client';
 
-import { benefits, testimonials } from '@/lib/copy';
+import { benefits, features, testimonials } from '@/lib/copy';
 import { PageHeader } from '@/components/shared/page-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
@@ -56,19 +56,19 @@ export default function SobreNosotrosPage() {
                            <TableCell>
                                 <div className="flex items-start gap-2 text-left">
                                     <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                                    <span><strong className="block">Propósito Atado:</strong> El crédito define el bien a comprar (auto, casa). Tu dinero ya tiene una etiqueta.</span>
+                                    <span><strong className="block">Propósito Atado:</strong> El banco define en qué puedes usar el dinero (ej. un auto específico). Tu poder de negociación es cero.</span>
                                 </div>
                             </TableCell>
                              <TableCell>
                                 <div className="flex items-start gap-2 text-left">
                                     <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                                    <span><strong className="block">Foco en el Activo:</strong> El objetivo final es la entrega de un producto concreto, limitando tu poder de negociación.</span>
+                                    <span><strong className="block">Foco en el Activo:</strong> El objetivo es la entrega de un bien. No tienes control sobre el capital, solo esperas un producto.</span>
                                 </div>
                             </TableCell>
                             <TableCell>
                                 <div className="flex items-start gap-2 text-left">
                                     <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                                    <span><strong className="block">Sin Estructura:</strong> Basado en confianza, sin respaldo legal claro. Si alguien falla, el sistema colapsa y pierdes.</span>
+                                    <span><strong className="block">Sin Estructura:</strong> Basado en confianza, sin respaldo legal. Si alguien falla, el sistema colapsa y pierdes.</span>
                                 </div>
                             </TableCell>
                              <TableCell className="border-l border-primary/20 bg-primary/5">
@@ -82,19 +82,19 @@ export default function SobreNosotrosPage() {
                            <TableCell>
                                 <div className="flex items-start gap-2 text-left">
                                     <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                                    <span><strong className="block">Intereses Elevados:</strong> Pagas un alto costo financiero que incrementa el valor final de tu meta.</span>
+                                    <span><strong className="block">Intereses Elevados:</strong> El costo financiero (CFT) incrementa exponencialmente el valor de tu meta. Pagas mucho más de lo que recibes.</span>
                                 </div>
                             </TableCell>
                              <TableCell>
                                 <div className="flex items-start gap-2 text-left">
                                     <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                                    <span><strong className="block">Costos Inflexibles:</strong> Incluye gastos de sellado y un "derecho de adjudicación" que encarecen el plan.</span>
+                                    <span><strong className="block">Costos Ocultos:</strong> Incluye gastos de sellado y un "derecho de adjudicación" que encarecen el plan y no son transparentes.</span>
                                 </div>
                             </TableCell>
                             <TableCell>
                                 <div className="flex items-start gap-2 text-left">
                                     <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                                    <span><strong className="block">Riesgo de Incumplimiento:</strong> La confianza es el único colateral. Si un miembro no cumple, no hay recurso.</span>
+                                    <span><strong className="block">Riesgo de Incumplimiento:</strong> La confianza es el único colateral. Si un miembro no cumple, no hay recurso y el grupo se resiente.</span>
                                 </div>
                             </TableCell>
                              <TableCell className="border-l border-primary/20 bg-primary/5">
@@ -108,25 +108,25 @@ export default function SobreNosotrosPage() {
                            <TableCell>
                                 <div className="flex items-start gap-2 text-left">
                                     <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                                    <span><strong className="block">Auditoría de Gasto:</strong> El banco controla y aprueba el uso de los fondos, restándote autonomía.</span>
+                                    <span><strong className="block">Auditoría de Gasto:</strong> El banco controla y aprueba el uso de los fondos, restándote autonomía y poder de decisión.</span>
                                 </div>
                             </TableCell>
                              <TableCell>
                                 <div className="flex items-start gap-2 text-left">
                                     <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                                    <span><strong className="block">Sin Flexibilidad:</strong> No puedes usar el valor del plan para otros fines. Estás atado a un producto.</span>
+                                    <span><strong className="block">Sin Flexibilidad:</strong> No puedes usar el valor del plan para otros fines. Estás atado a un producto específico y sus condiciones.</span>
                                 </div>
                             </TableCell>
                             <TableCell>
                                 <div className="flex items-start gap-2 text-left">
                                     <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-                                     <span><strong className="block">Capital Limitado:</strong> Generalmente para montos pequeños y metas a corto plazo, sin seguridad.</span>
+                                     <span><strong className="block">Capital Limitado:</strong> Generalmente para montos pequeños y metas a corto plazo, sin escalabilidad ni seguridad.</span>
                                 </div>
                             </TableCell>
                              <TableCell className="border-l border-primary/20 bg-primary/5">
                                 <div className="flex items-start gap-2 text-left">
                                     <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
-                                    <span><strong className="block">Libre Disponibilidad:</strong> Recibes el capital y lo usas como y cuando quieras. Tu proyecto, tus reglas.</span>
+                                    <span><strong className="block">Libre Disponibilidad:</strong> Recibes el capital y lo usas como y cuando quieras, sin dar explicaciones. Tu proyecto, tus reglas.</span>
                                 </div>
                             </TableCell>
                         </TableRow>
@@ -160,32 +160,29 @@ export default function SobreNosotrosPage() {
           ))}
         </div>
       </section>
-
-      {/* Dreamer Cycle Section */}
-       <section className="max-w-5xl mx-auto">
-        <div className="text-center mb-12">
-            <h2 className="text-3xl font-headline font-bold text-foreground">El Ciclo del Dreamer</h2>
-             <p className="mt-4 text-lg text-muted-foreground">Un modelo colaborativo donde cada paso te acerca a tu meta y ayuda a otros a alcanzar la suya.</p>
+      
+      {/* Features Section */}
+      <section>
+        <div className="max-w-4xl mx-auto text-center mb-12">
+            <h2 className="text-3xl font-headline font-bold text-foreground">Las Ventajas de ser un Dreamer</h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+                Unirte a Group Dreaming 1.0 te da acceso a un ecosistema financiero diseñado para tu crecimiento.
+            </p>
         </div>
-        <div className="relative">
-            {/* Desktop View */}
-            <div className="hidden md:grid grid-cols-5 gap-8 text-center">
-                {['Definición', 'Sincronía', 'Construcción', 'Realización', 'Retribución'].map((step, index) => (
-                    <div key={index} className="flex flex-col items-center">
-                        <div className="flex items-center justify-center h-16 w-16 rounded-full bg-primary text-primary-foreground font-bold text-2xl mb-4">{index + 1}</div>
-                        <h3 className="font-semibold">{step}</h3>
-                    </div>
-                ))}
-            </div>
-             {/* Mobile View */}
-             <div className="md:hidden space-y-8">
-                 {['Definición', 'Sincronía', 'Construcción', 'Realización', 'Retribución'].map((step, index) => (
-                    <div key={index} className="flex items-center gap-4">
-                        <div className="flex items-center justify-center h-12 w-12 rounded-full bg-primary text-primary-foreground font-bold text-xl shrink-0">{index + 1}</div>
-                        <h3 className="font-semibold text-lg">{step}</h3>
-                    </div>
-                ))}
-             </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {features.map((feature, index) => (
+            <Card key={index} className="text-center">
+              <CardHeader className="items-center">
+                <div className="p-3 bg-primary/10 rounded-full mb-2">
+                    <feature.icon className="h-8 w-8 text-primary" />
+                </div>
+                <CardTitle className="font-headline">{feature.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">{feature.description}</p>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </section>
       
@@ -227,9 +224,3 @@ export default function SobreNosotrosPage() {
     </div>
   );
 }
-
-    
-
-    
-
-    

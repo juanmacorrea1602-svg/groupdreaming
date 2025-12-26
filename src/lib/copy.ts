@@ -4,7 +4,7 @@ export const benefits = [
     {
         icon: BadgePercent,
         title: "Tasa 0% Real",
-        description: "A diferencia de los créditos tradicionales, nuestro sistema no tiene intereses, gastos de sellado ni derecho de adjudicación."
+        description: "Sin intereses, sin gastos de sellado, y sin derecho de adjudicación."
     },
     {
         icon: Zap,
@@ -26,23 +26,23 @@ export const benefits = [
 export const features = [
     {
         icon: Scale,
-        title: "Vs. Crédito Tradicional",
-        description: "Olvida las tasas de interés y los requisitos interminables. En Group Dreaming 1.0, el interés es 0%, permitiéndote planificar sin sorpresas."
+        title: "Mercado Secundario",
+        description: "Puedes vender tu plan a otro inversor en nuestra plataforma de subastas, dándote una salida flexible si tus planes cambian."
     },
     {
         icon: PiggyBank,
-        title: "Vs. Plan de Ahorro",
-        description: "Un plan de ahorro tradicional te ata a un bien específico. Aquí, obtienes el capital y lo usas con total libertad para tu proyecto, sea cual sea."
+        title: "Ahorro Inteligente",
+        description: "Cada cuota que pagas construye tu capital en dólares, funcionando como un ahorro disciplinado que te protege de la inflación."
     },
     {
         icon: Rocket,
-        title: "Acelera tus Sueños",
-        description: "Nuestra plataforma une a personas con la misma visión, creando una sinergia que permite a todos alcanzar sus metas de capital de forma más rápida y segura."
+        title: "Acelera tu Adjudicación",
+        description: "Además del sorteo mensual, puedes licitar ofertando cuotas para acelerar la obtención de tu capital y poner en marcha tu sueño antes."
     },
     {
         icon: Lightbulb,
-        title: "Inversión Inteligente",
-        description: "Mientras esperas tu adjudicación, construyes un capital sólido en dólares. Es un ahorro disciplinado que se convierte en la herramienta para lograr tus metas."
+        title: "Poder de Negociación",
+        description: "Con el capital en mano, tienes el poder de negociar precios de contado, obteniendo mejores ofertas y maximizando el valor de tu dinero."
     }
 ]
 
