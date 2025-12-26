@@ -202,48 +202,23 @@ capitals.forEach(capital => {
 
 export const groups: Group[] = [...existingGroups, ...generatedGroups];
 
-// Helper to generate unique random orderIds for a group
-const assignedOrderIds: { [groupId: string]: number[] } = {};
-
-const getUniqueRandomOrderId = (group: Group): number => {
-  if (!assignedOrderIds[group.id]) {
-    assignedOrderIds[group.id] = [];
-  }
-
-  let orderId;
-  do {
-    orderId = Math.floor(Math.random() * group.totalMembers) + 1;
-  } while (assignedOrderIds[group.id].includes(orderId));
-  
-  assignedOrderIds[group.id].push(orderId);
-  return orderId;
-};
-
-// Groups the user is a member of. Total Capital: 50k + 15k = 65k (under the 150k limit)
-const myUserGroups = [
-    existingGroups.find(g => g.id === '2025052200001')!,
-    existingGroups.find(g => g.id === '2025052200006')!,
-];
-
-export const userPlans: UserPlan[] = myUserGroups.map((group, index) => {
-    const plan: UserPlan = {
-        orderId: getUniqueRandomOrderId(group),
-        groupId: group.id,
+export const userPlans: UserPlan[] = [
+    {
+        orderId: 51,
+        groupId: '2025052200001',
         userId: 'user-1',
-        payments: generatePaymentsForPlan(group)
-    };
-    
-    // Custom logic for specific plans
-    if (group.id === '2025052200001') {
-        plan.adjudicationStatus = 'Pendiente de Garantía';
-        plan.adjudicationMethod = 'Sorteo';
-        const today = new Date();
-        today.setDate(today.getDate() - 1);
-        plan.adjudicationDate = today.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'});
+        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200001')!),
+        adjudicationStatus: 'Pendiente de Garantía',
+        adjudicationMethod: 'Sorteo',
+        adjudicationDate: new Date(new Date().setDate(new Date().getDate() - 1)).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'})
+    },
+    {
+        orderId: 23,
+        groupId: '2025052200006',
+        userId: 'user-1',
+        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200006')!)
     }
-
-    return plan;
-});
+];
 
 
 const calculateMinPrice = (plan: UserPlan): number => {
@@ -256,7 +231,7 @@ const calculateMinPrice = (plan: UserPlan): number => {
 };
 
 const planForAuction1: UserPlan = { 
-    orderId: getUniqueRandomOrderId(groups[0]), 
+    orderId: 116, 
     groupId: '2025052200001', 
     userId: 'user-2', 
     payments: generatePaymentsForPlan(groups[0]),
@@ -280,7 +255,7 @@ export const auctionPlans: AuctionPlan[] = [
     },
     {
         id: 'auc-2',
-        plan: { orderId: getUniqueRandomOrderId(groups[2]), groupId: '2025052200003', userId: 'user-3', payments: generatePaymentsForPlan(groups[2]) },
+        plan: { orderId: 88, groupId: '2025052200003', userId: 'user-3', payments: generatePaymentsForPlan(groups[2]) },
         group: groups.find(g => g.id === '2025052200003')!,
         sellerId: 'user-3',
         get minPrice() { return calculateMinPrice(this.plan); },
