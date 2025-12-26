@@ -8,7 +8,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { Home, Users, BarChart, Handshake, UserCircle, LogOut } from 'lucide-react';
+import { Home, Users, BarChart, Handshake, UserCircle, LogOut, Rocket } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -33,6 +33,7 @@ const menuItems = [
   { href: '/grupos', label: 'Grupos', icon: Users },
   { href: '/subastas', label: 'Subastas', icon: BarChart },
   { href: '/reglas', label: 'Reglas', icon: Handshake },
+  { href: '/sobre-nosotros', label: 'Sobre Nosotros', icon: Rocket },
 ];
 
 export default function AppSidebar() {
