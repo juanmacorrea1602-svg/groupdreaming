@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { Users, Calendar, Target, MoreVertical, CheckCircle, Clock, PlayCircle, MinusCircle, CircleSlash, HandCoins, Landmark, Hourglass, Ticket } from 'lucide-react';
+import { Users, Calendar, Target, MoreVertical, CheckCircle, Clock, PlayCircle, MinusCircle, CircleSlash, HandCoins, Landmark, Hourglass, Ticket, DollarSign } from 'lucide-react';
 import Link from 'next/link';
 import {
   DropdownMenu,
@@ -70,7 +70,8 @@ export function GroupCard({ group, context }: GroupCardProps) {
           <DropdownMenuContent align="end">
             {status === 'Pendiente' && <DropdownMenuItem> <CheckCircle className="mr-2 h-4 w-4" />Confirmar Suscripción</DropdownMenuItem>}
             {status === 'Activo' && <DropdownMenuItem><HandCoins className="mr-2 h-4 w-4" />Licitar</DropdownMenuItem>}
-            <DropdownMenuItem><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
+            {status === 'Activo' && <DropdownMenuItem><DollarSign className="mr-2 h-4 w-4" />Adelantar Cuotas</DropdownMenuItem>}
+            <DropdownMenuItem disabled={group.status === 'Pendiente'}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
             <DropdownMenuItem className="text-destructive focus:text-destructive"><MinusCircle className="mr-2 h-4 w-4" />Dar de Baja</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -128,7 +129,6 @@ export function GroupCard({ group, context }: GroupCardProps) {
                 <TooltipTrigger>
                   <div className="flex items-center gap-1">
                     <Ticket className="h-4 w-4" />
-                    <span>1</span>
                   </div>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -139,7 +139,6 @@ export function GroupCard({ group, context }: GroupCardProps) {
                 <TooltipTrigger>
                    <div className="flex items-center gap-1">
                     <HandCoins className="h-4 w-4" />
-                    <span>1</span>
                   </div>
                 </TooltipTrigger>
                 <TooltipContent>

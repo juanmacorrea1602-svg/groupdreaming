@@ -108,8 +108,8 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
                 </CardHeader>
                 <CardContent className="flex flex-col space-y-3">
                     <Button variant="outline" disabled={group.status !== 'Activo'}><HandCoins className="mr-2 h-4 w-4"/>Licitar</Button>
-                    <Button variant="outline"><DollarSign className="mr-2 h-4 w-4"/>Adelantar Cuotas</Button>
-                    <Button><Landmark className="mr-2 h-4 w-4"/>Publicar en Subasta</Button>
+                    <Button variant="outline" disabled={group.status === 'Pendiente'}><DollarSign className="mr-2 h-4 w-4"/>Adelantar Cuotas</Button>
+                    <Button disabled={group.status === 'Pendiente'}><Landmark className="mr-2 h-4 w-4"/>Publicar en Subasta</Button>
                 </CardContent>
             </Card>
         </div>
