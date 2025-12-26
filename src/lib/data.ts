@@ -75,14 +75,6 @@ const generatePayments = (group: Group): FeePayment[] => {
             payment.seguroCaucion = 250;
             payment.total += 250;
         }
-        // A won bid would be a separate transaction, not part of a regular fee.
-        // It's a promise to pay if you win.
-        if (group.id === '2025052200001' && i === 0) {
-             // Example: User won the bid in month 0 and paid it. 
-             // We can represent this in the receipt if needed, but it's not part of the standard fee total.
-             payment.licitacion = 5000;
-             // The `total` of the fee itself doesn't change, but a receipt might show this extra payment.
-        }
 
         payments.push(payment);
     }
@@ -137,7 +129,7 @@ capitals.forEach(capital => {
                     capital,
                     term,
                     'Abierto',
-                    Math.floor(deterministicValue), 
+                    deterministicValue, 
                     '20/07/2024'
                 )
             );
@@ -148,13 +140,30 @@ capitals.forEach(capital => {
 
 export const groups: Group[] = [...existingGroups, ...generatedGroups];
 
-export const userPlans: UserPlan[] = [
-    { orderId: 1, groupId: '2025052200001', userId: 'user-1', payments: generatePayments(existingGroups.find(g => g.id === '2025052200001')!) },
-    { orderId: 2, groupId: '2025052200002', userId: 'user-1', payments: generatePayments(existingGroups.find(g => g.id === '2025052200002')!) },
-    { orderId: 3, groupId: '2025052200003', userId: 'user-1', payments: generatePayments(existingGroups.find(g => g.id === '2025052200003')!) },
-    { orderId: 4, groupId: '2025052200005', userId: 'user-1', payments: generatePayments(existingGroups.find(g => g.id === '2025052200005')!) },
-    { orderId: 5, groupId: '2025052200006', userId: 'user-1', payments: generatePayments(existingGroups.find(g => g.id === '2025052200006')!) },
-];
+// Helper to generate unique random orderIds for a group
+const assignedOrderIds: { [groupId: string]: number[] } = {};
+
+const getUniqueRandomOrderId = (group: Group): number => {
+  if (!assignedOrderIds[group.id]) {
+    assignedOrderIds[group.id] = [];
+  }
+
+  let orderId;
+  do {
+    orderId = Math.floor(Math.random() * group.totalMembers) + 1;
+  } while (assignedOrderIds[group.id].includes(orderId));
+  
+  assignedOrderIds[group.id].push(orderId);
+  return orderId;
+};
+
+export const userPlans: UserPlan[] = existingGroups.map(group => ({
+    orderId: getUniqueRandomOrderId(group),
+    groupId: group.id,
+    userId: 'user-1',
+    payments: generatePayments(group)
+}));
+
 
 export const auctionPlans: AuctionPlan[] = [
     {
