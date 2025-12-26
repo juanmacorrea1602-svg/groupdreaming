@@ -5,9 +5,10 @@ import { PageHeader } from '@/components/shared/page-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 export default function SobreNosotrosPage() {
   return (
@@ -30,32 +31,92 @@ export default function SobreNosotrosPage() {
       </section>
 
       {/* Axiom Section */}
-      <section className="max-w-4xl mx-auto text-center">
+      <section className="max-w-6xl mx-auto text-center">
         <h2 className="text-3xl font-headline font-bold text-foreground">El Axioma: Capital como Libertad de Acción</h2>
         <p className="mt-4 text-lg text-muted-foreground">
           En los sistemas tradicionales, tu dinero está atado a un activo. En Group Dreaming 1.0, la lógica es diferente: el capital que obtienes es el combustible para tus decisiones, no el fin del camino.
         </p>
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-            <Card>
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+            {/* Columna Crédito Bancario */}
+            <Card className="flex flex-col">
                 <CardHeader>
-                    <CardTitle className="font-headline text-xl">Sistema Tradicional</CardTitle>
-                    <CardDescription>Capital atado</CardDescription>
+                    <CardTitle className="font-headline text-xl">Crédito Bancario</CardTitle>
+                    <CardDescription>Financiamiento con condiciones</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-2">
-                    <p className="flex items-start gap-2"><span className="text-red-500 mt-1">●</span> <span>El crédito define el bien (auto, casa).</span></p>
-                    <p className="flex items-start gap-2"><span className="text-red-500 mt-1">●</span> <span>El banco audita el uso de los fondos.</span></p>
-                    <p className="flex items-start gap-2"><span className="text-red-500 mt-1">●</span> <span>Tu activo es la garantía directa.</span></p>
+                <CardContent className="flex-grow space-y-3">
+                    <div className="flex items-start gap-3">
+                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Propósito Atado:</strong> El crédito define el bien a comprar (auto, casa).</div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Intereses Altos:</strong> Pagas un costo financiero elevado por el capital.</div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Auditoría de Gasto:</strong> El banco audita y controla el uso de los fondos.</div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Garantía Real:</strong> Tu activo (la casa, el auto) es la garantía directa.</div>
+                    </div>
                 </CardContent>
             </Card>
-             <Card className="border-primary shadow-lg">
+
+            {/* Columna Plan de Ahorro */}
+            <Card className="flex flex-col">
+                <CardHeader>
+                    <CardTitle className="font-headline text-xl">Plan de Ahorro Tradicional</CardTitle>
+                    <CardDescription>Ahorro para un bien específico</CardDescription>
+                </CardHeader>
+                <CardContent className="flex-grow space-y-3">
+                     <div className="flex items-start gap-3">
+                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Foco en el Activo:</strong> El objetivo final es la entrega de un producto concreto.</div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Sin Flexibilidad:</strong> No puedes usar el valor del plan para otros fines.</div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Costos Administrativos:</strong> Aunque no hay interés, existen gastos de gestión.</div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <XCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Dependencia del Fabricante:</strong> El valor de la cuota y el bien pueden cambiar.</div>
+                    </div>
+                </CardContent>
+            </Card>
+
+            {/* Columna Group Dreaming 1.0 */}
+             <Card className="border-2 border-primary shadow-2xl relative flex flex-col">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold text-primary-foreground bg-primary">
+                        TU MEJOR OPCIÓN
+                    </span>
+                </div>
                 <CardHeader>
                     <CardTitle className="font-headline text-xl">Group Dreaming 1.0</CardTitle>
                     <CardDescription>Capital como libertad</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-2">
-                    <p className="flex items-start gap-2"><CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" /> <span>Tú defines tu sueño (meta de capital).</span></p>
-                    <p className="flex items-start gap-2"><CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" /> <span>Recibes capital de libre disponibilidad.</span></p>
-                    <p className="flex items-start gap-2"><CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" /> <span>Tú mantienes el control de tu estrategia.</span></p>
+                <CardContent className="flex-grow space-y-3">
+                    <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Propósito Libre:</strong> Tú defines tu sueño (meta de capital), sin ataduras.</div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Tasa 0% Real:</strong> Sin intereses. Tu cuota se compone de alícuota y gastos transparentes.</div>
+                    </div>
+                     <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Libre Disponibilidad:</strong> Recibes el capital y lo usas como y cuando quieras.</div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
+                        <div><strong className="block">Garantía Personal:</strong> Tu respaldo es personal, no un activo específico.</div>
+                    </div>
                 </CardContent>
             </Card>
         </div>
