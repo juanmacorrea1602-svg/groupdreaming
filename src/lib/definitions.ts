@@ -54,6 +54,23 @@ export type AuctionPlan = {
   endDate: Date;
 };
 
+export type Transaction = {
+  id: string;
+  date: string;
+  type: 'Depósito' | 'Retiro' | 'Pago de Cuota' | 'Comisión' | 'Adjudicación';
+  amount: number;
+  description: string;
+};
+
+export type Wallet = {
+  balance: number;
+  transactions: Transaction[];
+  autoDebit: {
+    enabled: boolean;
+    paymentMethod: 'wallet' | 'bank';
+  };
+};
+
 export type User = {
     id: string;
     name: string;
@@ -63,4 +80,5 @@ export type User = {
     platformAgeDays: number;
     successfulOperations: number;
     onTimePaymentsPercentage: number;
+    wallet: Wallet;
 };

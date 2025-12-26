@@ -8,7 +8,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { Home, Users, BarChart, Handshake, UserCircle, LogOut, Rocket, LucideProps } from 'lucide-react';
+import { Home, Users, BarChart, Handshake, UserCircle, LogOut, Rocket, LucideProps, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -37,6 +37,7 @@ export const DreamingIcon = (props: LucideProps) => (
 
 const menuItems = [
   { href: '/mis-grupos', label: 'Mis Grupos', icon: Home },
+  { href: '/wallet', label: 'Mi Wallet', icon: Wallet },
   { href: '/grupos', label: 'Grupos', icon: Users },
   { href: '/subastas', label: 'Subastas', icon: BarChart },
   { href: '/reglas', label: 'Reglas', icon: Handshake },

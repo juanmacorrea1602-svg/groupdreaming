@@ -1,4 +1,4 @@
-import type { Group, UserPlan, AuctionPlan, User, FeePayment } from './definitions';
+import type { Group, UserPlan, AuctionPlan, User, FeePayment, Transaction } from './definitions';
 
 export const currentUser: User = {
     id: 'user-1',
@@ -9,6 +9,19 @@ export const currentUser: User = {
     platformAgeDays: 730,
     successfulOperations: 12,
     onTimePaymentsPercentage: 98,
+    wallet: {
+        balance: 8500.00,
+        transactions: [
+            { id: 'txn-1', date: '15/07/2024', type: 'Depósito', amount: 10000, description: 'Depósito inicial' },
+            { id: 'txn-2', date: '16/07/2024', type: 'Pago de Cuota', amount: -525.50, description: 'Cuota #3 Grupo 2025052200001' },
+            { id: 'txn-3', date: '20/07/2024', type: 'Retiro', amount: -1000, description: 'Retiro a cuenta bancaria' },
+             { id: 'txn-4', date: '25/07/2024', type: 'Comisión', amount: -25.00, description: 'Comisión por subasta de plan' },
+        ],
+        autoDebit: {
+            enabled: true,
+            paymentMethod: 'wallet',
+        }
+    }
 };
 
 export const users: User[] = [
@@ -22,6 +35,14 @@ export const users: User[] = [
         platformAgeDays: 540,
         successfulOperations: 8,
         onTimePaymentsPercentage: 100,
+        wallet: {
+            balance: 12345.67,
+            transactions: [],
+            autoDebit: {
+                enabled: true,
+                paymentMethod: 'bank',
+            }
+        }
     },
     {
         id: 'user-3',
@@ -32,6 +53,14 @@ export const users: User[] = [
         platformAgeDays: 365,
         successfulOperations: 5,
         onTimePaymentsPercentage: 95,
+        wallet: {
+            balance: 500.00,
+            transactions: [],
+            autoDebit: {
+                enabled: false,
+                paymentMethod: 'wallet',
+            }
+        }
     },
 ];
 
@@ -282,4 +311,8 @@ export const getGroupById = (id: string): Group | undefined => {
 
 export const getPlanDetails = (groupId: string): UserPlan | undefined => {
     return userPlans.find(p => p.groupId === groupId && p.userId === currentUser.id);
+}
+
+export const getCurrentUser = (): User => {
+    return currentUser;
 }
