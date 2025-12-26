@@ -20,20 +20,15 @@ export default function SubastasPage() {
       return "Cerrada";
     }
 
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const hours = Math.floor(distance / (1000 * 60 * 60));
     
-    if (days > 0) {
-      return `${days} día${days > 1 ? 's' : ''}`;
-    }
-    
-    return `${hours} hora${hours > 1 ? 's' : ''}`;
+    return `${hours} hora${hours !== 1 ? 's' : ''}`;
   }
 
   return (
     <div className="container mx-auto px-0">
       <PageHeader
-        title="Subasta de Planes"
+        title="Subastas"
         description="Mercado secundario para comprar y vender planes de inversión activos."
       />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
