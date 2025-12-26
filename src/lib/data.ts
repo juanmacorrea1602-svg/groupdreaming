@@ -42,8 +42,8 @@ export const groups: Group[] = [
     term: 60,
     status: 'Activo',
     statusDate: '20/05/2024',
-    members: 60,
-    totalMembers: 60,
+    members: 120, // Corregido: Ya completo
+    totalMembers: 120, // 60 cuotas * 2 adjudicaciones/mes
     averageFee: 985,
   },
   {
@@ -52,8 +52,8 @@ export const groups: Group[] = [
     term: 48,
     status: 'Pendiente',
     statusDate: '15/06/2024',
-    members: 48,
-    totalMembers: 48,
+    members: 96, // Corregido: Ya completo
+    totalMembers: 96, // 48 cuotas * 2 adjudicaciones/mes
     averageFee: 620,
   },
   {
@@ -63,7 +63,7 @@ export const groups: Group[] = [
     status: 'Abierto',
     statusDate: '01/07/2024',
     members: 85,
-    totalMembers: 120,
+    totalMembers: 240, // 120 cuotas * 2 adjudicaciones/mes
     averageFee: 998,
   },
   {
@@ -73,7 +73,7 @@ export const groups: Group[] = [
     status: 'Abierto',
     statusDate: '10/07/2024',
     members: 1,
-    totalMembers: 24,
+    totalMembers: 48, // 24 cuotas * 2 adjudicaciones/mes
     averageFee: 490,
   },
 ];
