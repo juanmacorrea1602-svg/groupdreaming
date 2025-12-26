@@ -96,37 +96,54 @@ const createGroup = (id: string, capital: number, term: number, status: Group['s
   get averageFee() { return this.capital / this.term; }
 });
 
-export const groups: Group[] = [
+const existingGroups: Group[] = [
   createGroup('2025052200001', 50000, 60, 'Activo', 5, '20/05/2024'),
-  createGroup('2025052200002', 25000, 48, 'Pendiente', 48, '15/06/2024'),
+  createGroup('2025052200002', 25000, 48, 'Pendiente', 96, '15/06/2024'),
   createGroup('2025052200003', 100000, 120, 'Activo', 1, '01/07/2024'),
-  createGroup('2025052200004', 10000, 24, 'Abierto', 20, '10/07/2024'),
   createGroup('2025052200005', 75000, 84, 'Activo', 12, '01/01/2023'),
   createGroup('2025052200006', 15000, 36, 'Cerrado', 72, '01/01/2020'),
-  createGroup('2025052200007', 50000, 60, 'Abierto', 110, '10/07/2024'),
-  createGroup('2025052200008', 50000, 84, 'Abierto', 80, '11/07/2024'),
-  createGroup('2025052200009', 25000, 48, 'Abierto', 5, '12/07/2024'),
-  createGroup('2025052200010', 10000, 36, 'Abierto', 30, '13/07/2024'),
-  createGroup('2025052200011', 10000, 24, 'Abierto', 40, '14/07/2024'),
-  createGroup('2025052200012', 75000, 84, 'Abierto', 150, '15/07/2024'),
-  createGroup('2025052200013', 15000, 36, 'Activo', 72, '01/02/2022'),
-  createGroup('2025052200014', 5000, 12, 'Abierto', 10, '16/07/2024'),
-  createGroup('2025052200015', 5000, 24, 'Abierto', 5, '17/07/2024'),
 ];
 
+const generatedGroups: Group[] = [];
+const capitals = Array.from({ length: 20 }, (_, i) => (i + 1) * 5000);
+const terms = Array.from({ length: 10 }, (_, i) => (i + 1) * 12);
+let groupCounter = 100;
+
+capitals.forEach(capital => {
+    terms.forEach(term => {
+        const id = `G-${capital}-${term}`;
+        const existing = existingGroups.find(g => g.capital === capital && g.term === term);
+        if (!existing) {
+            generatedGroups.push(
+                createGroup(
+                    `gen-${groupCounter++}`,
+                    capital,
+                    term,
+                    'Abierto',
+                    Math.floor(Math.random() * (term * 2)), // Random members for variety
+                    '20/07/2024'
+                )
+            );
+        }
+    });
+});
+
+
+export const groups: Group[] = [...existingGroups, ...generatedGroups];
+
 export const userPlans: UserPlan[] = [
-    { orderId: 1, groupId: '2025052200001', userId: 'user-1', payments: generatePayments(groups[0]) },
-    { orderId: 2, groupId: '2025052200002', userId: 'user-1', payments: generatePayments(groups[1]) },
-    { orderId: 3, groupId: '2025052200003', userId: 'user-1', payments: generatePayments(groups[2]) },
-    { orderId: 4, groupId: '2025052200005', userId: 'user-1', payments: generatePayments(groups[4]) },
-    { orderId: 5, groupId: '2025052200006', userId: 'user-1', payments: generatePayments(groups[5]) },
+    { orderId: 1, groupId: '2025052200001', userId: 'user-1', payments: generatePayments(existingGroups.find(g => g.id === '2025052200001')!) },
+    { orderId: 2, groupId: '2025052200002', userId: 'user-1', payments: generatePayments(existingGroups.find(g => g.id === '2025052200002')!) },
+    { orderId: 3, groupId: '2025052200003', userId: 'user-1', payments: generatePayments(existingGroups.find(g => g.id === '2025052200003')!) },
+    { orderId: 4, groupId: '2025052200005', userId: 'user-1', payments: generatePayments(existingGroups.find(g => g.id === '2025052200005')!) },
+    { orderId: 5, groupId: '2025052200006', userId: 'user-1', payments: generatePayments(existingGroups.find(g => g.id === '2025052200006')!) },
 ];
 
 export const auctionPlans: AuctionPlan[] = [
     {
         id: 'auc-1',
         plan: { orderId: 6, groupId: '2025052200001', userId: 'user-2', payments: generatePayments(groups[0]) },
-        group: groups[0],
+        group: groups.find(g => g.id === '2025052200001')!,
         sellerId: 'user-2',
         minPrice: 42000,
         maxPrice: 48000,
@@ -137,7 +154,7 @@ export const auctionPlans: AuctionPlan[] = [
     {
         id: 'auc-2',
         plan: { orderId: 7, groupId: '2025052200003', userId: 'user-3', payments: generatePayments(groups[2]) },
-        group: groups[2],
+        group: groups.find(g => g.id === '2025052200003')!,
         sellerId: 'user-3',
         minPrice: 15000,
         maxPrice: 18000,
