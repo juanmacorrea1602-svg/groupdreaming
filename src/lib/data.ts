@@ -66,18 +66,22 @@ const generatePayments = (group: Group): FeePayment[] => {
         };
 
         // Add special conditions for mock data
-        if (group.id === '2025052200001' && i === 0) { // Bid on first payment
-            payment.licitacion = 5000;
-            payment.total += 5000;
-        }
         if (group.id === '2025052200001' && i === 1) { // Late fee
             payment.mora = 150.50;
             payment.status = 'Pagado'; // Was late, but now paid
             payment.total += 150.50;
         }
-        if (group.id === '2025052200001' && i > 1 && i < 5) { // Surety insurance
+        if (group.id === '2025052200001' && i > 1 && i < 5) { // Surety insurance, applied after winning a bid (for example)
             payment.seguroCaucion = 250;
             payment.total += 250;
+        }
+        // A won bid would be a separate transaction, not part of a regular fee.
+        // It's a promise to pay if you win.
+        if (group.id === '2025052200001' && i === 0) {
+             // Example: User won the bid in month 0 and paid it. 
+             // We can represent this in the receipt if needed, but it's not part of the standard fee total.
+             payment.licitacion = 5000;
+             // The `total` of the fee itself doesn't change, but a receipt might show this extra payment.
         }
 
         payments.push(payment);
@@ -112,17 +116,13 @@ let groupCounter = 100;
 capitals.forEach(capital => {
     let availableTerms = allTerms;
 
-    // Rule: if capital >= 50000, only allow terms >= 60
     if (capital >= 50000) {
-        availableTerms = allTerms.filter(t => t >= 60);
-    } 
-    // Rule: if capital >= 30000, exclude terms 12, 24, 36
-    else if (capital >= 30000) {
+        availableTerms = allTerms.filter(t => [60,72,84,96,108,120].includes(t));
+    } else if (capital >= 30000) {
         availableTerms = allTerms.filter(t => ![12, 24, 36].includes(t));
     }
     
     availableTerms.forEach(term => {
-        // Rule: average fee must not exceed 1500
         if ((capital / term) > 1500) {
             return;
         }
@@ -130,7 +130,6 @@ capitals.forEach(capital => {
         const id = `G-${capital}-${term}`;
         const existing = existingGroups.find(g => g.capital === capital && g.term === term);
         if (!existing) {
-            // Deterministic member count based on capital and term to avoid hydration errors
             const deterministicValue = (capital / 1000 + term) % (term * 2);
             generatedGroups.push(
                 createGroup(
@@ -138,7 +137,7 @@ capitals.forEach(capital => {
                     capital,
                     term,
                     'Abierto',
-                    Math.floor(deterministicValue), // Use a deterministic value
+                    Math.floor(deterministicValue), 
                     '20/07/2024'
                 )
             );

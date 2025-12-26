@@ -9,6 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { DollarSign, HandCoins, Landmark, Eye } from "lucide-react";
 import { FeeReceiptDialog } from './fee-receipt-dialog';
 import { Badge } from '@/components/ui/badge';
+import { differenceInMonths, isValid, parse } from 'date-fns';
 
 export function GroupDetailClient({ group, plan }: { group: Group, plan: UserPlan | undefined }) {
   const [showAllFees, setShowAllFees] = useState(false);
@@ -23,6 +24,42 @@ export function GroupDetailClient({ group, plan }: { group: Group, plan: UserPla
     'Pendiente': 'bg-yellow-100 text-yellow-800',
     'Vencido': 'bg-red-100 text-red-800',
   };
+
+  const getAdjudicationHistory = () => {
+    if (group.status !== 'Activo' || !group.statusDate) {
+      return [];
+    }
+
+    const startDate = parse(group.statusDate, 'dd/MM/yyyy', new Date());
+    if (!isValid(startDate)) return [];
+    
+    const now = new Date();
+    const monthsElapsed = differenceInMonths(now, startDate);
+
+    if (monthsElapsed < 0) return [];
+    
+    // For demonstration, we'll generate some deterministic winners.
+    const history = [];
+    // We assume 2 adjudications per month: 1 by raffle, 1 by bid.
+    for (let i = 0; i < monthsElapsed; i++) {
+        const monthNumber = i + 1;
+        
+        // Raffle Winner (deterministic based on month)
+        const raffleWinnerOrderId = (monthNumber * 3) % group.totalMembers + 1;
+        history.push(`Mes ${monthNumber}: ORDEN ID: ${raffleWinnerOrderId} (Sorteo)`);
+        
+        // Bid Winner (deterministic based on month)
+        const bidWinnerOrderId = (monthNumber * 5) % group.totalMembers + 1;
+        if (bidWinnerOrderId !== raffleWinnerOrderId) {
+             history.push(`Mes ${monthNumber}: ORDEN ID: ${bidWinnerOrderId} (Licitación)`);
+        }
+    }
+    // Sort chronologically by month
+    return history.sort((a,b) => parseInt(a.split(':')[0].replace('Mes ', '')) - parseInt(b.split(':')[0].replace('Mes ', '')));
+  };
+
+  const adjudicationHistory = getAdjudicationHistory();
+
 
   return (
     <div className="container mx-auto px-0">
@@ -84,14 +121,17 @@ export function GroupDetailClient({ group, plan }: { group: Group, plan: UserPla
                       <CardTitle className="font-headline">Historial de Adjudicaciones</CardTitle>
                   </CardHeader>
                   <CardContent>
-                      <div className="space-y-4">
-                          { group.id === '2025052200001' && 
-                            <>
-                                <div className="flex justify-between items-center"><div>Mes 1: <Badge variant="outline">ORDEN ID: 3 (Licitación)</Badge></div><span className="text-sm text-muted-foreground">15/06/2024</span></div>
-                                <div className="flex justify-between items-center"><div>Mes 2: <Badge variant="outline">ORDEN ID: 9 (Sorteo)</Badge></div><span className="text-sm text-muted-foreground">15/07/2024</span></div>
-                            </>
-                          }
-                          { group.id !== '2025052200001' && <p className="text-sm text-muted-foreground">Aún no hay adjudicaciones en este grupo.</p>}
+                      <div className="space-y-2 text-sm">
+                          {adjudicationHistory.length > 0 ? (
+                              adjudicationHistory.map((entry, index) => (
+                                  <div key={index} className="flex justify-between items-center">
+                                      <Badge variant="outline">{entry.split(':')[1].trim()}</Badge>
+                                      <span className="text-muted-foreground">{entry.split(':')[0]}</span>
+                                  </div>
+                              ))
+                          ) : (
+                              <p className="text-muted-foreground">Aún no hay adjudicaciones en este grupo.</p>
+                          )}
                       </div>
                   </CardContent>
               </Card>
