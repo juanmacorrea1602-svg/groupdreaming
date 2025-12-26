@@ -35,7 +35,22 @@ export const users: User[] = [
     },
 ];
 
-const generatePayments = (group: Group): FeePayment[] => {
+const generateBasePayment = (group: Group, feeNumber: number): Omit<FeePayment, 'feeNumber' | 'date' | 'status' | 'total'> => {
+    const alicuota = group.capital / group.term;
+    const gastosAdmin = alicuota * 0.10 * 1.21;
+    const seguroVida = (group.capital * (1 - (feeNumber / group.term))) * 0.0009;
+    const suscripcion = feeNumber <= group.term * 0.25 ? ((group.capital * 0.03 * 1.21) / (group.term * 0.25)) : 0;
+
+    return {
+        alicuota,
+        gastosAdmin,
+        seguroVida,
+        suscripcion,
+    };
+};
+
+
+export const generatePaymentsForPlan = (group: Group): FeePayment[] => {
     const payments: FeePayment[] = [];
     const startDate = new Date(); // Mock start date
     if (group.status === 'Activo' && group.statusDate) {
@@ -47,21 +62,14 @@ const generatePayments = (group: Group): FeePayment[] => {
         const paymentDate = new Date(startDate);
         paymentDate.setMonth(startDate.getMonth() + i);
 
-        const alicuota = group.capital / group.term;
-        const gastosAdmin = alicuota * 0.10 * 1.21;
-        const seguroVida = (group.capital * (1 - (i/group.term))) * 0.0009;
-        const suscripcion = i < group.term * 0.25 ? ((group.capital * 0.03 * 1.21) / (group.term * 0.25)) : 0;
-        
-        let total = alicuota + gastosAdmin + seguroVida + suscripcion;
+        const basePayment = generateBasePayment(group, i + 1);
+        let total = basePayment.alicuota + basePayment.gastosAdmin + basePayment.seguroVida + basePayment.suscripcion;
         
         let payment: FeePayment = {
+            ...basePayment,
             feeNumber: i + 1,
             date: paymentDate.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'}),
             status: paymentDate < new Date() ? 'Pagado' : 'Pendiente',
-            alicuota,
-            gastosAdmin,
-            seguroVida,
-            suscripcion,
             total,
         };
 
@@ -72,8 +80,6 @@ const generatePayments = (group: Group): FeePayment[] => {
             payment.total += 150.50;
         }
         
-        // Winning a bid is a separate event, not part of the monthly fee.
-        // It would be an upfront payment. We can add a licitation field for example data.
         if (i === 5 && group.id === '2025052200002') {
             payment.licitacion = 5000;
         }
@@ -83,6 +89,29 @@ const generatePayments = (group: Group): FeePayment[] => {
     }
     return payments;
 }
+
+export const generateGenericPayments = (group: Group): FeePayment[] => {
+    const payments: FeePayment[] = [];
+    const today = new Date();
+
+    for (let i = 0; i < group.term; i++) {
+        const paymentDate = new Date(today);
+        paymentDate.setMonth(today.getMonth() + i);
+
+        const basePayment = generateBasePayment(group, i + 1);
+        const total = basePayment.alicuota + basePayment.gastosAdmin + basePayment.seguroVida + basePayment.suscripcion;
+        
+        const payment: FeePayment = {
+            ...basePayment,
+            feeNumber: i + 1,
+            date: `Mes ${i + 1}`,
+            status: 'Pendiente',
+            total,
+        };
+        payments.push(payment);
+    }
+    return payments;
+};
 
 const createGroup = (id: string, capital: number, term: number, status: Group['status'], members: number, statusDate: string): Group => ({
   id,
@@ -195,22 +224,21 @@ export const userPlans: UserPlan[] = existingGroups.map((group, index) => {
         orderId: getUniqueRandomOrderId(group),
         groupId: group.id,
         userId: 'user-1',
-        payments: generatePayments(group)
+        payments: generatePaymentsForPlan(group)
     };
     
-    // Make one plan adjudicated for mock data
-    if (index === 0) { // Adjudicate the first plan
+    if (index === 0) {
         plan.adjudicationStatus = 'Pendiente de Garantía';
         plan.adjudicationMethod = 'Sorteo';
         const today = new Date();
-        today.setDate(today.getDate() - 1); // Adjudicated yesterday
+        today.setDate(today.getDate() - 1);
         plan.adjudicationDate = today.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'});
     }
     if (index === 2) {
          plan.adjudicationStatus = 'Adjudicado';
         plan.adjudicationMethod = 'Licitación';
         const today = new Date();
-        today.setDate(today.getDate() - 30); // Adjudicated a month ago
+        today.setDate(today.getDate() - 30);
         plan.adjudicationDate = today.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'});
     }
 
@@ -219,7 +247,6 @@ export const userPlans: UserPlan[] = existingGroups.map((group, index) => {
 });
 
 
-// Function to calculate min price based on new business rules
 const calculateMinPrice = (plan: UserPlan): number => {
     const totalMora = plan.payments.reduce((acc, p) => acc + (p.mora || 0), 0);
     const paidAlicuotasTotal = plan.payments
@@ -233,7 +260,7 @@ const planForAuction1: UserPlan = {
     orderId: getUniqueRandomOrderId(groups[0]), 
     groupId: '2025052200001', 
     userId: 'user-2', 
-    payments: generatePayments(groups[0]),
+    payments: generatePaymentsForPlan(groups[0]),
     adjudicationStatus: 'Pendiente de Garantía',
     adjudicationMethod: 'Sorteo',
     adjudicationDate: new Date(new Date().setDate(new Date().getDate() - 1)).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'})
@@ -247,21 +274,21 @@ export const auctionPlans: AuctionPlan[] = [
         group: groups.find(g => g.id === planForAuction1.groupId)!,
         sellerId: 'user-2',
         get minPrice() { return calculateMinPrice(this.plan); },
-        maxPrice: 0, // No max price
+        maxPrice: 0,
         get currentBid() { return Math.round(this.minPrice); },
         bidders: 0,
-        endDate: new Date(new Date().getTime() + 48 * 60 * 60 * 1000), // 48 hours from now
+        endDate: new Date(new Date().getTime() + 48 * 60 * 60 * 1000), 
     },
     {
         id: 'auc-2',
-        plan: { orderId: getUniqueRandomOrderId(groups[2]), groupId: '2025052200003', userId: 'user-3', payments: generatePayments(groups[2]) },
+        plan: { orderId: getUniqueRandomOrderId(groups[2]), groupId: '2025052200003', userId: 'user-3', payments: generatePaymentsForPlan(groups[2]) },
         group: groups.find(g => g.id === '2025052200003')!,
         sellerId: 'user-3',
         get minPrice() { return calculateMinPrice(this.plan); },
-        maxPrice: 0, // No max price
+        maxPrice: 0, 
         get currentBid() { return Math.round(this.minPrice); },
         bidders: 0,
-        endDate: new Date(new Date().getTime() + 48 * 60 * 60 * 1000), // 48 hours from now
+        endDate: new Date(new Date().getTime() + 48 * 60 * 60 * 1000), 
     }
 ];
 

@@ -1,24 +1,30 @@
 'use client';
 
-import { useParams } from 'next/navigation';
-import { getGroupById, getPlanDetails } from '@/lib/data';
+import { useParams, useRouter } from 'next/navigation';
+import { getGroupById, getPlanDetails, getMyGroups, generateGenericPayments } from '@/lib/data';
 import { PageHeader } from '@/components/shared/page-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { HandCoins, Landmark, MinusCircle, DollarSign, Download, PlayCircle, Clock, CheckCircle, CircleSlash, Users, Calendar, Target, Award, Ticket, UserCheck, ShieldQuestion } from 'lucide-react';
-import type { FeePayment } from '@/lib/definitions';
+import type { FeePayment, Group } from '@/lib/definitions';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { eachMonthOfInterval, format, isValid, parse } from 'date-fns';
 import { es } from 'date-fns/locale';
-
-const statusConfig = {
-    'Abierto': { color: 'bg-blue-100 text-blue-800 border-blue-200', icon: PlayCircle },
-    'Pendiente': { color: 'bg-yellow-100 text-yellow-800 border-yellow-200', icon: Clock },
-    'Activo': { color: 'bg-green-100 text-green-800 border-green-200', icon: CheckCircle },
-    'Cerrado': { color: 'bg-gray-100 text-gray-800 border-gray-200', icon: CircleSlash },
-};
+import { statusConfig } from '@/lib/config';
+import { useToast } from '@/hooks/use-toast';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 const formatCurrency = (value: number) => {
     return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -27,12 +33,15 @@ const formatCurrency = (value: number) => {
 
 export default function GroupDetailPage() {
   const params = useParams();
+  const router = useRouter();
+  const { toast } = useToast();
   const id = params.id as string;
 
   const group = getGroupById(id);
-  const plan = getPlanDetails(id);
+  const plan = getPlanDetails(id); // This will be undefined if user is not a member
+  const myGroups = getMyGroups();
 
-  if (!group || !plan) {
+  if (!group) {
     return (
         <div className="container mx-auto px-0">
             <PageHeader title="Grupo no encontrado" description="No pudimos encontrar los detalles para este grupo." />
@@ -43,8 +52,8 @@ export default function GroupDetailPage() {
   const currentStatus = statusConfig[group.status];
   const StatusIcon = currentStatus.icon;
 
-  const paidFees = plan.payments.filter(p => p.status === 'Pagado');
-  const capitalPaid = paidFees.reduce((sum, p) => sum + p.alicuota, 0);
+  const paidFees = plan?.payments.filter(p => p.status === 'Pagado');
+  const capitalPaid = paidFees?.reduce((sum, p) => sum + p.alicuota, 0);
 
   const handleDownloadReceipt = (fee: FeePayment) => {
     alert(`Descargando recibo para la cuota #${fee.feeNumber}... (funcionalidad simulada)`);
@@ -58,7 +67,6 @@ export default function GroupDetailPage() {
     
     const now = new Date();
     
-    // Ensure start date is not in the future
     if (startDate > now) return [];
 
     const interval = { start: startDate, end: now };
@@ -66,6 +74,43 @@ export default function GroupDetailPage() {
   };
 
   const adjudicationMonths = getAdjudicationMonths();
+  const genericPayments = !plan ? generateGenericPayments(group) : [];
+
+  const handleJoin = () => {
+    const activeGroups = myGroups.filter(g => g.status !== 'Cerrado');
+    const activeGroupsCount = activeGroups.length;
+
+    if (activeGroupsCount >= 5) {
+      toast({
+        variant: "destructive",
+        title: "Límite de grupos alcanzado",
+        description: "Ya eres miembro de 5 grupos activos o pendientes. Los grupos cerrados no cuentan para el límite.",
+      });
+      return false;
+    }
+
+    const totalCapital = activeGroups.reduce((sum, g) => sum + g.capital, 0);
+    const newTotalCapital = totalCapital + group.capital;
+
+    if (newTotalCapital > 150000) {
+        toast({
+            variant: "destructive",
+            title: "Límite de capital excedido",
+            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString()}) más este grupo (USD ${group.capital.toLocaleString()}) excede el límite de USD 150,000.`,
+        });
+        return false;
+    }
+    
+    // Here you would add logic to add the user to the group.
+    // For now, we just simulate success and navigate.
+    toast({
+        title: "¡Suscripción confirmada!",
+        description: `Te has unido al grupo ${group.id}. La primera cuota se debitará cuando el grupo se active.`,
+    });
+    router.push('/?newGroupId=' + group.id); // A real app would update state, not just navigate
+    
+    return true;
+  };
 
   return (
     <div className="container mx-auto px-0 space-y-8">
@@ -81,53 +126,82 @@ export default function GroupDetailPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl">Mi Plan</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                        <div className="space-y-1">
-                            <div className="text-muted-foreground">N° de Orden</div>
-                            <div className="font-semibold text-base">{plan.orderId}</div>
-                        </div>
-                        <div className="space-y-1">
-                            <div className="text-muted-foreground">Cuotas Pagadas</div>
-                            <div className="font-semibold text-base">{paidFees.length} / {group.term}</div>
-                        </div>
-                        <div className="space-y-1">
-                            <div className="text-muted-foreground">Capital Aportado</div>
-                            <div className="font-semibold text-base">USD {formatCurrency(capitalPaid)}</div>
-                        </div>
-                        <div className="space-y-1">
-                            <div className="text-muted-foreground">Adjudicación</div>
-                            <div className="font-semibold text-base flex items-center">
-                                {plan.adjudicationStatus ? (
-                                    <>
-                                     <Award className="h-4 w-4 mr-2 text-green-600" />
-                                     <span>{plan.adjudicationMethod}</span>
-                                    </>
-                                ) : (
-                                    <>
-                                        <ShieldQuestion className="h-4 w-4 mr-2 text-yellow-600" />
-                                        <span>Pendiente</span>
-                                    </>
-                                )}
+            {plan ? (
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-xl">Mi Plan</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                            <div className="space-y-1">
+                                <div className="text-muted-foreground">N° de Orden</div>
+                                <div className="font-semibold text-base">{plan.orderId}</div>
+                            </div>
+                            <div className="space-y-1">
+                                <div className="text-muted-foreground">Cuotas Pagadas</div>
+                                <div className="font-semibold text-base">{paidFees?.length} / {group.term}</div>
+                            </div>
+                            <div className="space-y-1">
+                                <div className="text-muted-foreground">Capital Aportado</div>
+                                <div className="font-semibold text-base">USD {formatCurrency(capitalPaid || 0)}</div>
+                            </div>
+                            <div className="space-y-1">
+                                <div className="text-muted-foreground">Adjudicación</div>
+                                <div className="font-semibold text-base flex items-center">
+                                    {plan.adjudicationStatus ? (
+                                        <>
+                                        <Award className="h-4 w-4 mr-2 text-green-600" />
+                                        <span>{plan.adjudicationMethod}</span>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <ShieldQuestion className="h-4 w-4 mr-2 text-yellow-600" />
+                                            <span>Pendiente</span>
+                                        </>
+                                    )}
+                                </div>
                             </div>
                         </div>
-                     </div>
-                     <div className="border-t pt-4 flex gap-2">
-                        <Button disabled={group.status !== 'Activo'}><HandCoins className="mr-2 h-4 w-4" /> Licitar</Button>
-                        <Button disabled={group.status !== 'Activo'} variant="outline"><DollarSign className="mr-2 h-4 w-4" /> Adelantar Cuotas</Button>
-                        <Button disabled={group.status === 'Pendiente'} variant="outline"><Landmark className="mr-2 h-4 w-4" /> Subastar Plan</Button>
-                        <Button variant="destructive" className="ml-auto"><MinusCircle className="mr-2 h-4 w-4" /> Dar de Baja</Button>
-                     </div>
-                </CardContent>
-            </Card>
+                        <div className="border-t pt-4 flex gap-2">
+                            <Button disabled={group.status !== 'Activo'}><HandCoins className="mr-2 h-4 w-4" /> Licitar</Button>
+                            <Button disabled={group.status !== 'Activo'} variant="outline"><DollarSign className="mr-2 h-4 w-4" /> Adelantar Cuotas</Button>
+                            <Button disabled={group.status === 'Pendiente'} variant="outline"><Landmark className="mr-2 h-4 w-4" /> Subastar Plan</Button>
+                            <Button variant="destructive" className="ml-auto"><MinusCircle className="mr-2 h-4 w-4" /> Dar de Baja</Button>
+                        </div>
+                    </CardContent>
+                </Card>
+            ) : (
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-xl">¿Listo para unirte?</CardTitle>
+                        <CardDescription>Confirma tu suscripción para asegurar tu lugar en este grupo.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                       <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button size="lg" className="w-full">Unirme al Grupo</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                            <AlertDialogTitle>Confirmar Suscripción</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                Para unirte, debes tener el monto de la primera cuota (aprox. USD {formatCurrency(genericPayments[0]?.total || 0)}) disponible en tu wallet o un método de pago válido configurado. Una vez que el grupo se complete, el débito se realizará automáticamente.
+                            </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                            <AlertDialogAction onClick={handleJoin}>Confirmar y Unirme</AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                        </AlertDialog>
+                    </CardContent>
+                </Card>
+            )}
 
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline text-xl">Plan de Cuotas</CardTitle>
+                    <CardTitle className="font-headline text-xl">{plan ? "Mi Plan de Cuotas" : "Plan de Cuotas General"}</CardTitle>
+                    {!plan && <CardDescription>Este es un ejemplo de cómo sería tu plan de cuotas en este grupo.</CardDescription>}
                 </CardHeader>
                 <CardContent>
                     <div className="border rounded-lg max-h-[500px] overflow-auto">
@@ -147,7 +221,7 @@ export default function GroupDetailPage() {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {plan.payments.map(fee => (
+                                {(plan?.payments || genericPayments).map(fee => (
                                     <TableRow key={fee.feeNumber}>
                                         <TableCell className="font-medium">{fee.feeNumber}</TableCell>
                                         <TableCell>{fee.date}</TableCell>
