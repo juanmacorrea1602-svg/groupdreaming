@@ -10,11 +10,6 @@ import { CheckCircle, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { cn } from '@/lib/utils';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { LoginForm } from '@/components/features/login-form';
-import { RegisterForm } from '@/components/features/register-form';
-
 
 export default function SobreNosotrosPage() {
   return (
@@ -35,39 +30,6 @@ export default function SobreNosotrosPage() {
            />
         </div>
       </section>
-
-      {/* Auth Section */}
-       <section id="acceder" className="max-w-4xl mx-auto scroll-mt-20">
-        <Card>
-          <CardContent className="p-0">
-            <Tabs defaultValue="login" className="w-full">
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="login">Iniciar Sesión</TabsTrigger>
-                <TabsTrigger value="register">Crear Cuenta</TabsTrigger>
-              </TabsList>
-              <TabsContent value="login">
-                <CardHeader>
-                    <CardTitle>Bienvenido de nuevo</CardTitle>
-                    <CardDescription>Ingresa a tu cuenta para ver tus grupos y progreso.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <LoginForm />
-                </CardContent>
-              </TabsContent>
-              <TabsContent value="register">
-                 <CardHeader>
-                    <CardTitle>Crea tu cuenta</CardTitle>
-                    <CardDescription>Completa el registro para empezar a cumplir tus metas.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <RegisterForm />
-                </CardContent>
-              </TabsContent>
-            </Tabs>
-          </CardContent>
-        </Card>
-      </section>
-
 
       {/* Paradigm Shift Section */}
       <section className="max-w-6xl mx-auto text-center">

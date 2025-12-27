@@ -59,7 +59,7 @@ export default function Header() {
             <Link href="/reglas">Reglas</Link>
           </Button>
           <Button asChild>
-            <Link href="/sobre-nosotros#acceder">Acceder</Link>
+            <Link href="/login">Acceder</Link>
           </Button>
         </nav>
       )}
