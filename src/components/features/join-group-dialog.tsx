@@ -16,7 +16,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { allGroups } from '@/lib/data';
+import { allGroups, allPlans } from '@/lib/data';
 
 interface JoinGroupDialogProps {
     group: Group;
@@ -31,10 +31,11 @@ export function JoinGroupDialog({ group, children, onJoinSuccess }: JoinGroupDia
 
     const handleJoinAttempt = () => {
         // In a real app, this would come from an API
-        const myGroups = allGroups.filter(g => ['Activo', 'Pendiente'].includes(g.status) && ['GR-001', 'GR-002', 'GR-004'].includes(g.id));
-        const activeGroupsCount = myGroups.length;
-
-        if (activeGroupsCount >= 5) {
+        const myGroupIds = Object.keys(allPlans);
+        const myGroups = allGroups.filter(g => myGroupIds.includes(g.id));
+        const activeAndPendingGroups = myGroups.filter(g => g.status !== 'Cerrado');
+        
+        if (activeAndPendingGroups.length >= 5) {
             toast({
                 variant: 'destructive',
                 title: 'Límite de grupos alcanzado',
@@ -43,7 +44,7 @@ export function JoinGroupDialog({ group, children, onJoinSuccess }: JoinGroupDia
             return;
         }
 
-        const totalCapital = myGroups.reduce((sum, g) => sum + g.capital, 0);
+        const totalCapital = activeAndPendingGroups.reduce((sum, g) => sum + g.capital, 0);
         const newTotalCapital = totalCapital + group.capital;
 
         if (newTotalCapital > 150000) {

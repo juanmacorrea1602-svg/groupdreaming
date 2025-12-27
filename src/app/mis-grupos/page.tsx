@@ -9,12 +9,13 @@ import { formatCurrency } from "@/lib/utils";
 import { allGroups, allPlans } from "@/lib/data";
 
 export default function MisGruposPage() {
-    const myGroups = allGroups; // In a real app, this would be filtered by user
-    const myPlans = allPlans;
+    const myGroupIds = Object.keys(allPlans);
+    const myGroups = allGroups.filter(g => myGroupIds.includes(g.id));
+    const myPlansValues = Object.values(allPlans);
 
-    const activeGroups = myGroups.filter(g => g.status !== 'Cerrado');
-    const totalCapital = activeGroups.reduce((sum, g) => sum + g.capital, 0);
-    const adjudications = Object.values(myPlans).filter(p => p.adjudicationStatus === 'Adjudicado').length;
+    const relevantGroups = myGroups.filter(g => g.status !== 'Cerrado');
+    const totalCapital = relevantGroups.reduce((sum, g) => sum + g.capital, 0);
+    const adjudications = myPlansValues.filter(p => p.adjudicationStatus === 'Adjudicado').length;
 
     return (
     <div className="container mx-auto px-0">
@@ -37,7 +38,7 @@ export default function MisGruposPage() {
                     <Users className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">{activeGroups.length}</div>
+                    <div className="text-2xl font-bold">{relevantGroups.length}</div>
                     <p className="text-xs text-muted-foreground">de un máximo de 5</p>
                 </CardContent>
             </Card>
@@ -57,4 +58,3 @@ export default function MisGruposPage() {
     </div>
     );
 }
-
