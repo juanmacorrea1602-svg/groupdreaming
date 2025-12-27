@@ -48,7 +48,11 @@ const group8StartDate = format(firstOfCurrentMonth, 'dd/MM/yyyy');
 
 const monthsSinceGroup1Start = differenceInMonths(now, parse(group1StartDate, 'dd/MM/yyyy', new Date())) + 1;
 const monthsSinceGroup4Start = differenceInMonths(now, parse(group4StartDate, 'dd/MM/yyyy', new Date())) + 1;
-const monthsSinceGroup8Start = differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date())) + 1;
+let monthsSinceGroup8Start = differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date())) + 1;
+if (monthsSinceGroup8Start <= 0) monthsSinceGroup8Start = 1;
+
+const group8Payments = generatePayments(30, 30000, monthsSinceGroup8Start);
+const group8LastPaidFee = group8Payments.find(p => p.feeNumber === monthsSinceGroup8Start);
 
 
 export const allGroups: Group[] = [
@@ -66,7 +70,15 @@ export const allPlans: { [key: string]: UserPlan } = {
     'GR-002': { orderId: 15, groupId: 'GR-002', userId: 'user-123', payments: generatePayments(48, 20000, 0) },
     'GR-006': { orderId: 21, groupId: 'GR-006', userId: 'user-123', payments: generatePayments(36, 10000, 0) },
     'GR-007': { orderId: 7, groupId: 'GR-007', userId: 'user-123', payments: generatePayments(40, 25000, 0) },
-    'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, monthsSinceGroup8Start > 0 ? monthsSinceGroup8Start : 1) },
+    'GR-008': { 
+        orderId: 5, 
+        groupId: 'GR-008', 
+        userId: 'user-123', 
+        payments: group8Payments,
+        adjudicationStatus: 'Pendiente de Garantía',
+        adjudicationMethod: 'Licitación',
+        adjudicationDate: group8LastPaidFee?.date
+    },
 };
 
 
