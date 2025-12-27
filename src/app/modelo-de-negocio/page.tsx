@@ -8,7 +8,7 @@ const financialPoints = [
     {
         icon: DollarSign,
         title: "Estructura de Costos y Rentabilidad",
-        content: "La sostenibilidad de Group Dreaming no se basa en un futuro incierto, sino en un modelo de negocio operativo. No buscamos financiamiento inicial de los usuarios; la plataforma es un producto funcional. Nuestros ingresos provienen de comisiones transparentes detalladas en la página de Reglas: Gastos Administrativos (10% + IVA sobre la alícuota), Derecho de Suscripción (3% + IVA), y Comisiones de Subasta (2% + IVA por lado). Este flujo de ingresos cubre el desarrollo, mantenimiento, marketing y la operación diaria."
+        content: "La sostenibilidad de Group Dreaming no se basa en un futuro incierto, sino en un modelo de negocio operativo. No buscamos financiamiento inicial de los usuarios; la plataforma es un producto funcional. Nuestros ingresos provienen de comisiones transparentes detalladas en la página de Reglas: Gastos Administrativos, Derecho de Suscripción, y Comisiones de Subasta. Este flujo de ingresos cubre el desarrollo, mantenimiento, marketing y la operación diaria."
     },
     {
         icon: Landmark,
