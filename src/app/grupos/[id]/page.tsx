@@ -415,14 +415,14 @@ export default function GroupDetailPage() {
                             <TableHeader className="sticky top-0 bg-muted/95 backdrop-blur-sm">
                                 <TableRow>
                                     <TableHead className="w-[80px]">Cuota</TableHead>
-                                    {plan && <TableHead>Vencimiento</TableHead>}
-                                    <TableHead>Estado</TableHead>
-                                    <TableHead className="text-right">Alícuota</TableHead>
-                                    <TableHead className="text-right">G. Admin</TableHead>
-                                    <TableHead className="text-right">Seguro</TableHead>
-                                    <TableHead className="text-right">Suscripción</TableHead>
-                                    {plan && <TableHead className="text-right">Mora</TableHead>}
-                                    <TableHead className="text-right font-bold">Total</TableHead>
+                                    {plan && <TableHead className="min-w-[100px]">Vencimiento</TableHead>}
+                                    <TableHead className="min-w-[100px]">Estado</TableHead>
+                                    <TableHead className="text-right min-w-[110px]">Alícuota</TableHead>
+                                    <TableHead className="text-right min-w-[110px]">G. Admin</TableHead>
+                                    <TableHead className="text-right min-w-[90px]">Seguro</TableHead>
+                                    <TableHead className="text-right min-w-[110px]">Suscrip.</TableHead>
+                                    {plan && <TableHead className="text-right min-w-[90px]">Mora</TableHead>}
+                                    <TableHead className="text-right font-bold min-w-[120px]">Total</TableHead>
                                     {plan && <TableHead className="text-center">Recibo</TableHead>}
                                 </TableRow>
                             </TableHeader>
