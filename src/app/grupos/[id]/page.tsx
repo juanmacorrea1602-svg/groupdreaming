@@ -107,11 +107,11 @@ export default function GroupDetailPage() {
     const totalCapital = activeGroups.reduce((sum, g) => sum + g.capital, 0);
     const newTotalCapital = totalCapital + group.capital;
 
-    if (newTotalCapital > 150000) {
+    if (newTotalCapital > 200000) {
         toast({
             variant: "destructive",
             title: "Límite de capital excedido",
-            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR')}) más este grupo (USD ${group.capital.toLocaleString('es-AR')}) excede el límite de USD 150.000.`,
+            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR')}) más este grupo (USD ${group.capital.toLocaleString('es-AR')}) excede el límite de USD 200.000.`,
         });
         return false;
     }
