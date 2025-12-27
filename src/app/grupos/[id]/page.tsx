@@ -38,7 +38,7 @@ import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 
 const formatCurrency = (value: number) => {
-    return value.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return value.toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }
 
 
@@ -297,10 +297,10 @@ export default function GroupDetailPage() {
         <AlertDialogContent className="max-w-lg">
             <AlertDialogHeader>
                 <AlertDialogTitle className="flex items-center gap-2"><AlertTriangle className="text-destructive" /> ¿Estás seguro de que quieres dar de baja tu plan?</AlertDialogTitle>
-                <AlertDialogDescription>
-                    Esta acción es irreversible. El capital que aportaste en <strong>alícuotas puras</strong> será retenido y se te devolverá al finalizar el plazo original del grupo, con los descuentos correspondientes.
-                </AlertDialogDescription>
             </AlertDialogHeader>
+            <div>
+                Esta acción es irreversible. El capital que aportaste en <strong>alícuotas puras</strong> será retenido y se te devolverá al finalizar el plazo original del grupo, con los descuentos correspondientes.
+            </div>
             <div className="text-sm space-y-3 rounded-lg border bg-background p-4 mt-4">
                 <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Final (Estimado):</h4>
                 <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
@@ -339,7 +339,7 @@ export default function GroupDetailPage() {
     <div className="container mx-auto px-0 space-y-8">
         <div className="flex justify-between items-start">
             <div>
-                 <PageHeader title={`Grupo USD ${group.capital.toLocaleString('es-AR')}`} />
+                 <PageHeader title={`Grupo USD ${group.capital.toLocaleString('es-AR', {minimumFractionDigits: 0, maximumFractionDigits: 0})}`} />
                  <span className="font-mono text-xs -mt-8 block text-muted-foreground">ID: {group.id}</span>
             </div>
             <Badge variant="outline" className={`font-semibold text-base mt-4 ${currentStatus.color}`}>
@@ -596,6 +596,7 @@ export default function GroupDetailPage() {
                                         <TableHead className="min-w-[100px]">Estado</TableHead>
                                         <TableHead className="text-right font-bold min-w-[120px]">Total</TableHead>
                                         <TableHead className="text-center w-[250px]">Info Adjudicación</TableHead>
+                                        {plan && <TableHead className="text-center">Acciones</TableHead>}
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
