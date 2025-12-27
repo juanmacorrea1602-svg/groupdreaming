@@ -6,10 +6,7 @@ import { MisGruposDashboard } from "@/components/pages/dashboard/mis-grupos-dash
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DollarSign, Users, Award } from "lucide-react";
 import { getMyGroups, getPlanDetails } from "@/lib/data";
-
-const formatCurrency = (value: number) => {
-    return value.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
+import { formatCurrency } from "@/lib/utils";
 
 
 export default function MisGruposPage() {

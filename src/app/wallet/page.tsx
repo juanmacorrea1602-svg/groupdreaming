@@ -13,10 +13,8 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from '@/lib/utils';
 import type { Transaction } from '@/lib/definitions';
+import { formatCurrency } from '@/lib/utils';
 
-const formatCurrency = (value: number) => {
-    return value.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
 
 export default function WalletPage() {
     const user = getCurrentUser();

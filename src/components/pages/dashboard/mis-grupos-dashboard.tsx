@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import { Users, Calendar, Target, MoreVertical, HandCoins, Landmark, Hourglass, Ticket, DollarSign, Award } from 'lucide-react';
+import { Users, Calendar, Target, MoreVertical, HandCoins, Landmark, Hourglass, Ticket, DollarSign, Award, PlayCircle, Clock, CheckCircle, CircleSlash } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,7 +19,14 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { isValid, parse, differenceInMonths } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { statusConfig } from '@/lib/config';
+
+const statusConfig: Record<string, { color: string; icon: React.ElementType }> = {
+    'Abierto': { color: 'text-blue-600 bg-blue-50', icon: PlayCircle },
+    'Pendiente': { color: 'text-amber-600 bg-amber-50', icon: Clock },
+    'Activo': { color: 'text-green-600 bg-green-50', icon: CheckCircle },
+    'Cerrado': { color: 'text-gray-600 bg-gray-50', icon: CircleSlash },
+};
+
 
 export function MisGruposDashboard() {
   const [showClosed, setShowClosed] = useState(true);

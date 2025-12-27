@@ -20,11 +20,8 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import type { AuctionPlan } from "@/lib/definitions";
+import { formatCurrency } from "@/lib/utils";
 
-
-const formatCurrency = (value: number) => {
-    return value.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
 
 
 export default function SubastasPage() {
@@ -198,7 +195,7 @@ export default function SubastasPage() {
                       <div className={cn("grid grid-cols-2 md:grid-cols-3 gap-4 text-sm", plan.plan.adjudicationStatus && "pt-4")}>
                           <div className="flex items-center gap-2"><Hourglass className="h-4 w-4 text-muted-foreground" /> <span>Progreso: {monthsElapsed} / {plan.group.term} meses</span></div>
                           <div className="flex items-center gap-2"><FileText className="h-4 w-4 text-muted-foreground" /> <span>{issuedFees} cuotas emitidas</span></div>
-                          <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${formatCurrency(Math.round(alicuota))}</span></div>
+                          <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${Math.round(alicuota)}</span></div>
                           <TooltipProvider>
                             <Tooltip>
                                 <TooltipTrigger asChild>

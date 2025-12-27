@@ -8,12 +8,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Clock, CheckCircle, Users, Calendar, Target, Award, Ticket, ShieldQuestion, CircleSlash, Eye, Bot, AlertTriangle } from 'lucide-react';
+import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Clock, CheckCircle, Users, Calendar, Target, Award, Ticket, ShieldQuestion, CircleSlash, Eye, Bot, AlertTriangle, PlayCircle } from 'lucide-react';
 import type { FeePayment } from '@/lib/definitions';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { format, isValid, parse } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { statusConfig } from '@/lib/config';
 import { useToast } from '@/hooks/use-toast';
 import {
   AlertDialog,
@@ -35,11 +34,15 @@ import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { JoinGroupDialog } from '@/components/features/join-group-dialog';
+import { formatCurrency } from '@/lib/utils';
 
 
-const formatCurrency = (value: number) => {
-    return value.toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-}
+const statusConfig: Record<string, { color: string; icon: React.ElementType }> = {
+    'Abierto': { color: 'text-blue-600 bg-blue-50', icon: PlayCircle },
+    'Pendiente': { color: 'text-amber-600 bg-amber-50', icon: Clock },
+    'Activo': { color: 'text-green-600 bg-green-50', icon: CheckCircle },
+    'Cerrado': { color: 'text-gray-600 bg-gray-50', icon: CircleSlash },
+};
 
 
 export default function GroupDetailPage() {
