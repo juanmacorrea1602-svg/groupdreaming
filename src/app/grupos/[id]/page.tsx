@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -414,22 +415,22 @@ export default function GroupDetailPage() {
                             <TableHeader className="sticky top-0 bg-muted/95 backdrop-blur-sm">
                                 <TableRow>
                                     <TableHead className="w-[80px]">Cuota</TableHead>
-                                    <TableHead>Vencimiento</TableHead>
+                                    {plan && <TableHead>Vencimiento</TableHead>}
                                     <TableHead>Estado</TableHead>
                                     <TableHead className="text-right">Alícuota</TableHead>
                                     <TableHead className="text-right">G. Admin</TableHead>
                                     <TableHead className="text-right">Seguro</TableHead>
                                     <TableHead className="text-right">Suscripción</TableHead>
-                                    <TableHead className="text-right">Mora</TableHead>
+                                    {plan && <TableHead className="text-right">Mora</TableHead>}
                                     <TableHead className="text-right font-bold">Total</TableHead>
-                                    <TableHead className="text-center">Recibo</TableHead>
+                                    {plan && <TableHead className="text-center">Recibo</TableHead>}
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {(plan?.payments || genericPayments).map(fee => (
                                     <TableRow key={fee.feeNumber}>
                                         <TableCell className="font-medium">{fee.feeNumber}</TableCell>
-                                        <TableCell>{fee.date}</TableCell>
+                                        {plan && <TableCell>{fee.date}</TableCell>}
                                         <TableCell>
                                             <Badge variant={fee.status === 'Pagado' ? 'secondary' : fee.status === 'Pendiente' ? 'outline' : 'destructive'}>{fee.status}</Badge>
                                         </TableCell>
@@ -437,13 +438,15 @@ export default function GroupDetailPage() {
                                         <TableCell className="text-right">{formatCurrency(fee.gastosAdmin)}</TableCell>
                                         <TableCell className="text-right">{formatCurrency(fee.seguroVida)}</TableCell>
                                         <TableCell className="text-right">{formatCurrency(fee.suscripcion)}</TableCell>
-                                        <TableCell className="text-right text-destructive">{fee.mora ? formatCurrency(fee.mora) : '-'}</TableCell>
+                                        {plan && <TableCell className="text-right text-destructive">{fee.mora ? formatCurrency(fee.mora) : '-'}</TableCell>}
                                         <TableCell className="text-right font-bold">{formatCurrency(fee.total)}</TableCell>
-                                        <TableCell className="text-center">
-                                            <Button variant="ghost" size="icon" disabled={fee.status !== 'Pagado'} onClick={() => handleDownloadReceipt(fee)}>
-                                                <Download className="h-4 w-4" />
-                                            </Button>
-                                        </TableCell>
+                                        {plan && (
+                                            <TableCell className="text-center">
+                                                <Button variant="ghost" size="icon" disabled={fee.status !== 'Pagado'} onClick={() => handleDownloadReceipt(fee)}>
+                                                    <Download className="h-4 w-4" />
+                                                </Button>
+                                            </TableCell>
+                                        )}
                                     </TableRow>
                                 ))}
                             </TableBody>
