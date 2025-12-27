@@ -1,12 +1,13 @@
 'use client';
 
-import { redirect, useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useUser } from '@/firebase/auth/use-user';
 import { useEffect } from 'react';
 
 export default function Home() {
   const { isAuthenticated, isAuthInitialized } = useUser();
   const searchParams = useSearchParams();
+  const router = useRouter();
 
   useEffect(() => {
     if (!isAuthInitialized) {
@@ -16,13 +17,13 @@ export default function Home() {
 
     const newGroupId = searchParams.get('newGroupId');
     if (newGroupId) {
-      redirect(`/grupos/${newGroupId}`);
+      router.replace(`/grupos/${newGroupId}`);
     } else if (isAuthenticated) {
-      redirect('/mis-grupos');
+      router.replace('/mis-grupos');
     } else {
-      redirect('/sobre-nosotros');
+      router.replace('/sobre-nosotros');
     }
-  }, [isAuthenticated, isAuthInitialized, searchParams]);
+  }, [isAuthenticated, isAuthInitialized, searchParams, router]);
 
   // Render a loading state or nothing while redirecting
   return null;
