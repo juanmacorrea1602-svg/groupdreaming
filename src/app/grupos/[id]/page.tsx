@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Clock, CheckCircle, Users, Calendar, Target, Award, Ticket, ShieldQuestion, CircleSlash, Eye } from 'lucide-react';
+import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Clock, CheckCircle, Users, Calendar, Target, Award, Ticket, ShieldQuestion, CircleSlash, Eye, Bot } from 'lucide-react';
 import type { FeePayment } from '@/lib/definitions';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { eachMonthOfInterval, format, isValid, parse } from 'date-fns';
@@ -35,6 +35,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { UserCheck } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
+import { Input } from '@/components/ui/input';
 
 const formatCurrency = (value: number) => {
     return value.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -50,6 +52,9 @@ export default function GroupDetailPage() {
   const [bidInstallments, setBidInstallments] = useState([1]);
   const [selectedFees, setSelectedFees] = useState<number[]>([]);
   const [selectedFeeDetail, setSelectedFeeDetail] = useState<FeePayment | null>(null);
+  const [isAutoBid, setIsAutoBid] = useState(false);
+  const [maxBidInstallments, setMaxBidInstallments] = useState(1);
+
 
   const group = getGroupById(id);
   const plan = getPlanDetails(id); // This will be undefined if user is not a member
@@ -136,10 +141,25 @@ export default function GroupDetailPage() {
   };
   
   const handleConfirmBid = () => {
-    toast({
-        title: "Oferta de licitación enviada",
-        description: `Has ofertado ${bidInstallments[0]} cuotas por un total de USD ${formatCurrency(bidAmount)}. ¡Mucha suerte!`,
-    });
+    if (isAutoBid) {
+        if (maxBidInstallments < 1 || maxBidInstallments > remainingInstallments) {
+            toast({
+                variant: 'destructive',
+                title: "Valor inválido",
+                description: `El número máximo de cuotas debe estar entre 1 y ${remainingInstallments}.`,
+            });
+            return;
+        }
+         toast({
+            title: "Licitación Automática configurada",
+            description: `El sistema ofertará por ti hasta un máximo de ${maxBidInstallments} cuotas. ¡Mucha suerte!`,
+        });
+    } else {
+        toast({
+            title: "Oferta de licitación enviada",
+            description: `Has ofertado ${bidInstallments[0]} cuotas por un total de USD ${formatCurrency(bidAmount)}. ¡Mucha suerte!`,
+        });
+    }
   }
   
   const handleFeeSelection = (feeNumber: number, checked: boolean | 'indeterminate') => {
@@ -264,24 +284,53 @@ export default function GroupDetailPage() {
                                     <AlertDialogHeader>
                                     <AlertDialogTitle>Licitar para Adjudicación</AlertDialogTitle>
                                     <AlertDialogDescription>
-                                        Selecciona la cantidad de cuotas que deseas adelantar para realizar tu oferta. La oferta más alta del mes gana la adjudicación.
+                                        {isAutoBid
+                                            ? 'Configura tu oferta máxima y el sistema pujará por ti automáticamente, una cuota a la vez, hasta alcanzar tu límite.'
+                                            : 'Selecciona la cantidad de cuotas que deseas adelantar para realizar tu oferta. La oferta más alta del mes gana.'
+                                        }
                                     </AlertDialogDescription>
                                     </AlertDialogHeader>
+                                    
                                     <div className="py-4 space-y-6">
-                                        <div className="text-center">
-                                            <div className="text-sm text-muted-foreground">Oferta Total</div>
-                                            <div className="text-3xl font-bold">USD {formatCurrency(bidAmount)}</div>
-                                            <div className="text-xs text-muted-foreground">({bidInstallments[0]} cuotas de USD {formatCurrency(pureInstallment)})</div>
+                                        <div className="flex items-center justify-center space-x-2">
+                                            <Switch id="autobid-switch" checked={isAutoBid} onCheckedChange={setIsAutoBid} />
+                                            <Label htmlFor="autobid-switch" className='flex items-center gap-2'><Bot className="h-5 w-5" /> Licitación Automática</Label>
                                         </div>
-                                        <Slider
-                                            defaultValue={[1]}
-                                            value={bidInstallments}
-                                            onValueChange={setBidInstallments}
-                                            min={1}
-                                            max={remainingInstallments}
-                                            step={1}
-                                        />
+
+                                        {isAutoBid ? (
+                                             <div className="text-center space-y-2">
+                                                <Label htmlFor="max-bid" className="text-sm text-muted-foreground">N° máximo de cuotas a ofertar</Label>
+                                                <Input 
+                                                    id="max-bid"
+                                                    type="number"
+                                                    value={maxBidInstallments}
+                                                    onChange={(e) => setMaxBidInstallments(parseInt(e.target.value, 10))}
+                                                    min={1}
+                                                    max={remainingInstallments}
+                                                    className="w-40 mx-auto text-center text-xl font-bold"
+                                                />
+                                                <div className="text-xs text-muted-foreground">Tu oferta máxima será de USD {formatCurrency(maxBidInstallments * pureInstallment)}</div>
+                                            </div>
+                                        ) : (
+                                            <div className="text-center">
+                                                <div className="text-sm text-muted-foreground">Oferta Total</div>
+                                                <div className="text-3xl font-bold">USD {formatCurrency(bidAmount)}</div>
+                                                <div className="text-xs text-muted-foreground">({bidInstallments[0]} cuotas de USD {formatCurrency(pureInstallment)})</div>
+                                            </div>
+                                        )}
+
+                                        {!isAutoBid && (
+                                            <Slider
+                                                defaultValue={[1]}
+                                                value={bidInstallments}
+                                                onValueChange={setBidInstallments}
+                                                min={1}
+                                                max={remainingInstallments}
+                                                step={1}
+                                            />
+                                        )}
                                     </div>
+                                    
                                     <AlertDialogFooter>
                                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
                                     <AlertDialogAction onClick={handleConfirmBid}>Confirmar Oferta</AlertDialogAction>
@@ -624,3 +673,5 @@ export default function GroupDetailPage() {
     </div>
   );
 }
+
+    
