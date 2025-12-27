@@ -1,3 +1,4 @@
+
 'use client';
 
 import { PageHeader } from "@/components/shared/page-header";
@@ -157,9 +158,6 @@ export default function ContratoDeAdhesionPage() {
             </p>
             <p>
                 Este Contrato de Adhesión (en adelante, el "Contrato") se celebra entre el usuario (en adelante, el "USUARIO") y GROUP DREAMING S.A.S. (en adelante, la "ADMINISTRADORA"), sociedad que administra la plataforma Group Dreaming 1.0 (en adelante, la "PLATAFORMA"). Al registrarse y utilizar los servicios de la PLATAFORMA, el USUARIO acepta y se obliga a cumplir los siguientes términos y condiciones.
-            </p>
-            <p className="border-l-4 border-amber-400 bg-amber-50 p-4 rounded-md text-amber-900">
-                <strong>AVISO IMPORTANTE:</strong> Este documento es un modelo generado por una IA y no constituye asesoramiento legal. Se recomienda encarecidamente que sea revisado por un profesional del derecho para garantizar su validez y adecuación a la legislación vigente.
             </p>
 
             <div className="space-y-2">
