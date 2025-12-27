@@ -46,9 +46,9 @@ const group1StartDate = '01/01/2024';
 const group4StartDate = '15/03/2024';
 const group8StartDate = format(firstOfCurrentMonth, 'dd/MM/yyyy');
 
-const monthsSinceGroup1Start = differenceInMonths(now, parse(group1StartDate, 'dd/MM/yyyy', new Date()));
-const monthsSinceGroup4Start = differenceInMonths(now, parse(group4StartDate, 'dd/MM/yyyy', new Date()));
-const monthsSinceGroup8Start = differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date()));
+const monthsSinceGroup1Start = differenceInMonths(now, parse(group1StartDate, 'dd/MM/yyyy', new Date())) + 1;
+const monthsSinceGroup4Start = differenceInMonths(now, parse(group4StartDate, 'dd/MM/yyyy', new Date())) + 1;
+const monthsSinceGroup8Start = differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date())) + 1;
 
 
 export const allGroups: Group[] = [
@@ -65,9 +65,8 @@ export const allGroups: Group[] = [
 export const allPlans: { [key: string]: UserPlan } = {
     'GR-001': { orderId: 42, groupId: 'GR-001', userId: 'user-123', payments: generatePayments(60, 50000, monthsSinceGroup1Start), adjudicationStatus: 'Adjudicado', adjudicationMethod: 'Sorteo', adjudicationDate: '15/05/2024' },
     'GR-002': { orderId: 15, groupId: 'GR-002', userId: 'user-123', payments: generatePayments(48, 20000, 0) },
-    'GR-004': { orderId: 88, groupId: 'GR-004', userId: 'user-123', payments: generatePayments(50, 75000, monthsSinceGroup4Start), adjudicationStatus: 'Pendiente de Garantía', adjudicationMethod: 'Licitación', adjudicationDate: format(addMonths(parse(group4StartDate, 'dd/MM/yyyy', new Date()), monthsSinceGroup4Start-1), 'dd/MM/yyyy') },
     'GR-006': { orderId: 21, groupId: 'GR-006', userId: 'user-123', payments: generatePayments(36, 10000, 0) },
-    'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, monthsSinceGroup8Start) },
+    'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, monthsSinceGroup8Start), adjudicationStatus: 'Pendiente de Garantía', adjudicationMethod: 'Licitación', adjudicationDate: format(addMonths(parse(group8StartDate, 'dd/MM/yyyy', new Date()), monthsSinceGroup8Start-1), 'dd/MM/yyyy') },
 };
 
 
