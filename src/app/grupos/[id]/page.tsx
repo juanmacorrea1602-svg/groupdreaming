@@ -537,35 +537,40 @@ export default function GroupDetailPage() {
                                 <TableBody>
                                     {(plan?.payments || genericPayments).map(fee => {
                                         let adjudicationInfo = null;
-                                        if (plan && group.status === 'Activo' && group.adjudicationHistory) {
-                                            const feeDate = parse(fee.date, 'dd/MM/yyyy', new Date());
-                                            if (isValid(feeDate)) {
-                                                const monthString = format(feeDate, 'MMMM yyyy', { locale: es }).toLowerCase();
-                                                const historyItem = group.adjudicationHistory.find(item => item.month.toLowerCase() === monthString);
-                                                if (historyItem) {
-                                                    adjudicationInfo = (
-                                                        <div className="flex items-center justify-center gap-4">
-                                                            <div className="flex items-center gap-1">
-                                                                <TooltipProvider>
-                                                                    <Tooltip>
-                                                                        <TooltipTrigger><Ticket className="h-4 w-4 text-blue-500" /></TooltipTrigger>
-                                                                        <TooltipContent><p>Sorteo</p></TooltipContent>
-                                                                    </Tooltip>
-                                                                </TooltipProvider>
-                                                                <Badge variant="secondary">#{historyItem.lotteryWinner}</Badge>
-                                                            </div>
-                                                            <div className="flex items-center gap-1">
-                                                                <TooltipProvider>
-                                                                    <Tooltip>
-                                                                        <TooltipTrigger><HandCoins className="h-4 w-4 text-green-500" /></TooltipTrigger>
-                                                                        <TooltipContent><p>Licitación</p></TooltipContent>
-                                                                    </Tooltip>
-                                                                </TooltipProvider>
-                                                                <Badge variant="secondary">#{historyItem.bidWinner}</Badge>
-                                                            </div>
+                                        const feeDate = parse(fee.date, 'dd/MM/yyyy', new Date());
+
+                                        if (plan?.adjudicationDate && isValid(feeDate) && format(feeDate, 'yyyy-MM') === format(parse(plan.adjudicationDate, 'dd/MM/yyyy', new Date()), 'yyyy-MM')) {
+                                            adjudicationInfo = (
+                                                <Badge variant="secondary" className="bg-green-100 text-green-800">
+                                                    Adjudicado por {plan.adjudicationMethod}
+                                                </Badge>
+                                            );
+                                        } else if (group.status === 'Activo' && group.adjudicationHistory && isValid(feeDate)) {
+                                            const monthString = format(feeDate, 'MMMM yyyy', { locale: es }).toLowerCase();
+                                            const historyItem = group.adjudicationHistory.find(item => item.month.toLowerCase() === monthString);
+                                            if (historyItem) {
+                                                adjudicationInfo = (
+                                                    <div className="flex items-center justify-center gap-4">
+                                                        <div className="flex items-center gap-1">
+                                                            <TooltipProvider>
+                                                                <Tooltip>
+                                                                    <TooltipTrigger><Ticket className="h-4 w-4 text-blue-500" /></TooltipTrigger>
+                                                                    <TooltipContent><p>Sorteo</p></TooltipContent>
+                                                                </Tooltip>
+                                                            </TooltipProvider>
+                                                            <Badge variant="secondary">#{historyItem.lotteryWinner}</Badge>
                                                         </div>
-                                                    );
-                                                }
+                                                        <div className="flex items-center gap-1">
+                                                            <TooltipProvider>
+                                                                <Tooltip>
+                                                                    <TooltipTrigger><HandCoins className="h-4 w-4 text-green-500" /></TooltipTrigger>
+                                                                    <TooltipContent><p>Licitación</p></TooltipContent>
+                                                                </Tooltip>
+                                                            </TooltipProvider>
+                                                            <Badge variant="secondary">#{historyItem.bidWinner}</Badge>
+                                                        </div>
+                                                    </div>
+                                                );
                                             }
                                         }
 

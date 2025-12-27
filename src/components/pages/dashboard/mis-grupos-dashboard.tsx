@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import { Users, Calendar, Target, MoreVertical, HandCoins, Landmark, Hourglass, Ticket, DollarSign, Award } from 'lucide-react';
+import { Users, Calendar, Target, HandCoins, Hourglass, Ticket, Award } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -164,24 +164,9 @@ export function MisGruposDashboard() {
                         </div>
                     </CardContent>
                     <CardFooter>
-                        <div className="flex items-center gap-2 w-full">
-                            <Button asChild variant="outline" className="flex-1">
-                            <Link href={`/grupos/${id}`}>Ver Detalle</Link>
-                            </Button>
-                            <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon">
-                                <MoreVertical className="h-4 w-4" />
-                                <span className="sr-only">Más acciones</span>
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                                <DropdownMenuItem disabled={status !== 'Activo' || !!plan?.adjudicationStatus}><HandCoins className="mr-2 h-4 w-4" />Licitar</DropdownMenuItem>
-                                <DropdownMenuItem disabled={status !== 'Activo'}><DollarSign className="mr-2 h-4 w-4" />Adelantar Cuotas</DropdownMenuItem>
-                                <DropdownMenuItem disabled={status === 'Pendiente' || plan?.acquiredViaAuction || !!plan?.adjudicationStatus}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
-                            </DropdownMenuContent>
-                            </DropdownMenu>
-                        </div>
+                        <Button asChild className="w-full">
+                           <Link href={`/grupos/${id}`}>Ver Detalle del Plan</Link>
+                        </Button>
                     </CardFooter>
                 </Card>
             )
