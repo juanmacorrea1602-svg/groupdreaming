@@ -66,7 +66,7 @@ export const allPlans: { [key: string]: UserPlan } = {
     'GR-002': { orderId: 15, groupId: 'GR-002', userId: 'user-123', payments: generatePayments(48, 20000, 0) },
     'GR-006': { orderId: 21, groupId: 'GR-006', userId: 'user-123', payments: generatePayments(36, 10000, 0) },
     'GR-007': { orderId: 7, groupId: 'GR-007', userId: 'user-123', payments: generatePayments(40, 25000, 0) },
-    'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, monthsSinceGroup8Start > 0 ? monthsSinceGroup8Start : 0), adjudicationStatus: 'Pendiente de Garantía', adjudicationMethod: 'Licitación', adjudicationDate: monthsSinceGroup8Start > 0 ? format(addMonths(parse(group8StartDate, 'dd/MM/yyyy', new Date()), monthsSinceGroup8Start-1), 'dd/MM/yyyy') : format(parse(group8StartDate, 'dd/MM/yyyy', new Date()), 'dd/MM/yyyy') },
+    'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, monthsSinceGroup8Start > 0 ? monthsSinceGroup8Start : 0)},
 };
 
 
