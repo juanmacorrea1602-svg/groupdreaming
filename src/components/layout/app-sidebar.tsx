@@ -9,7 +9,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { Home, Users, BarChart, Handshake, UserCircle, LogOut, Rocket, LucideProps, Wallet, Briefcase, Gavel } from 'lucide-react';
+import { Home, Users, BarChart, Handshake, UserCircle, LogOut, LucideProps, Wallet, Briefcase, Gavel } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLogout } from '@/hooks/use-auth-actions';
@@ -45,7 +45,6 @@ const bottomMenuItems = [
     { href: '/reglas', label: 'Reglas', icon: Handshake },
     { href: '/modelo-de-negocio', label: 'Modelo de Negocio', icon: Briefcase },
     { href: '/marco-legal', label: 'Marco Legal', icon: Gavel },
-    { href: '/sobre-nosotros', label: 'Sobre Nosotros', icon: Rocket },
 ]
 
 export default function AppSidebar() {

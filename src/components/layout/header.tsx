@@ -25,7 +25,7 @@ export default function Header() {
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
       <div className="flex items-center gap-2">
         {isAuthenticated && <SidebarTrigger className="md:hidden" />}
-        <Link href={isAuthenticated ? '/mis-grupos' : '/sobre-nosotros'} className="flex items-center gap-2">
+        <Link href={isAuthenticated ? '/mis-grupos' : '/login'} className="flex items-center gap-2">
           <DreamingIcon className="h-8 w-8 text-primary" />
           <h1 className="text-xl font-headline font-bold text-foreground">
             Group Dreaming
