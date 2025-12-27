@@ -255,29 +255,27 @@ export default function GroupDetailPage() {
         <AlertDialogContent className="max-w-lg">
             <AlertDialogHeader>
                 <AlertDialogTitle>¿Estás seguro de que quieres subastar tu plan?</AlertDialogTitle>
-                <AlertDialogDescription className="space-y-4 pt-2">
-                   <div>
-                        Tu plan se publicará en el mercado secundario. Para garantizar una venta transparente, la plataforma calcula un <strong>Precio Base</strong>. Este es el punto de partida para las ofertas.
-                   </div>
-                    <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
-                        <h4 className="font-semibold text-foreground">Ejemplo de Cálculo del Precio Base:</h4>
-                        <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
-                        <div className="flex justify-between"><span>Cuotas Vencidas:</span> <span className="font-medium">- USD {formatCurrency(cuotasVencidasEjemplo)}</span></div>
-                        <div className="flex justify-between"><span>Intereses por Mora:</span> <span className="font-medium">- USD {formatCurrency(moraEjemplo)}</span></div>
-                        <Separator />
-                        <div className="flex justify-between font-bold text-foreground"><span>Precio Base (Punto de partida):</span> <span>USD {formatCurrency(precioBaseEjemplo)}</span></div>
-                    </div>
-                    <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
-                        <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Mínima (si se vende al Precio Base):</h4>
-                        <div className="flex justify-between"><span>Precio Base de Venta:</span> <span className="font-medium">+ USD {formatCurrency(precioBaseEjemplo)}</span></div>
-                        <div className="flex justify-between"><span>Comisión por Venta (2% + IVA):</span> <span className="font-medium">- USD {formatCurrency(comisionVentaEjemplo)}</span></div>
-                        <Separator />
-                        <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (Estimado):</span> <span>USD {formatCurrency(liquidacionMinimaEjemplo)}</span></div>
-                    </div>
-                   <div>
-                        Los compradores ofertarán a partir del Precio Base. Esta acción es irreversible una vez que se confirma la subasta.
-                   </div>
+                <AlertDialogDescription>
+                   Tu plan se publicará en el mercado secundario. Para garantizar una venta transparente, la plataforma calcula un <strong>Precio Base</strong>. Este es el punto de partida para las ofertas.
                 </AlertDialogDescription>
+                <div className="text-sm space-y-3 rounded-lg border bg-background p-4 mt-4">
+                    <h4 className="font-semibold text-foreground">Ejemplo de Cálculo del Precio Base:</h4>
+                    <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
+                    <div className="flex justify-between"><span>Cuotas Vencidas:</span> <span className="font-medium">- USD {formatCurrency(cuotasVencidasEjemplo)}</span></div>
+                    <div className="flex justify-between"><span>Intereses por Mora:</span> <span className="font-medium">- USD {formatCurrency(moraEjemplo)}</span></div>
+                    <Separator />
+                    <div className="flex justify-between font-bold text-foreground"><span>Precio Base (Punto de partida):</span> <span>USD {formatCurrency(precioBaseEjemplo)}</span></div>
+                </div>
+                <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
+                    <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Mínima (si se vende al Precio Base):</h4>
+                    <div className="flex justify-between"><span>Precio Base de Venta:</span> <span className="font-medium">+ USD {formatCurrency(precioBaseEjemplo)}</span></div>
+                    <div className="flex justify-between"><span>Comisión por Venta (2% + IVA):</span> <span className="font-medium">- USD {formatCurrency(comisionVentaEjemplo)}</span></div>
+                    <Separator />
+                    <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (Estimado):</span> <span>USD {formatCurrency(liquidacionMinimaEjemplo)}</span></div>
+                </div>
+                <div className="text-sm text-muted-foreground pt-2">
+                    Los compradores ofertarán a partir del Precio Base. Esta acción es irreversible una vez que se confirma la subasta.
+                </div>
             </AlertDialogHeader>
             <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
@@ -310,24 +308,22 @@ export default function GroupDetailPage() {
         <AlertDialogContent className="max-w-lg">
             <AlertDialogHeader>
                 <AlertDialogTitle className="flex items-center gap-2"><AlertTriangle className="text-destructive" /> ¿Estás seguro de que quieres dar de baja tu plan?</AlertDialogTitle>
-                <AlertDialogDescription className="space-y-4 pt-2">
-                    <div>
-                        Esta acción es irreversible. El capital que aportaste en <strong>alícuotas puras</strong> será retenido y se te devolverá al finalizar el plazo original del grupo, con los descuentos correspondientes.
-                    </div>
-                     <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
-                        <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Final (Estimado):</h4>
-                        <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
-                        <div className="flex justify-between"><span>Penalidad por Rescisión (5% + IVA):</span> <span className="font-medium">- USD {formatCurrency(penalidadRescisionEjemplo)}</span></div>
-                        {plan?.acquiredViaAuction && (
-                            <div className="flex justify-between"><span>Comisión de Compra Pendiente:</span> <span className="font-medium">- USD {formatCurrency(comisionCompraPendienteEjemplo)}</span></div>
-                        )}
-                        <Separator />
-                        <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (al final del plazo):</span> <span>USD {formatCurrency(montoARecibirEjemplo)}</span></div>
-                    </div>
-                    <div>
-                       Recibirás la liquidación final en tu wallet una vez que el grupo haya finalizado.
-                    </div>
+                <AlertDialogDescription>
+                    Esta acción es irreversible. El capital que aportaste en <strong>alícuotas puras</strong> será retenido y se te devolverá al finalizar el plazo original del grupo, con los descuentos correspondientes.
                 </AlertDialogDescription>
+                <div className="text-sm space-y-3 rounded-lg border bg-background p-4 mt-4">
+                    <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Final (Estimado):</h4>
+                    <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
+                    <div className="flex justify-between"><span>Penalidad por Rescisión (5% + IVA):</span> <span className="font-medium">- USD {formatCurrency(penalidadRescisionEjemplo)}</span></div>
+                    {plan?.acquiredViaAuction && (
+                        <div className="flex justify-between"><span>Comisión de Compra Pendiente:</span> <span className="font-medium">- USD {formatCurrency(comisionCompraPendienteEjemplo)}</span></div>
+                    )}
+                    <Separator />
+                    <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (al final del plazo):</span> <span>USD {formatCurrency(montoARecibirEjemplo)}</span></div>
+                </div>
+                <div className="text-sm text-muted-foreground pt-2">
+                   Recibirás la liquidación final en tu wallet una vez que el grupo haya finalizado.
+                </div>
             </AlertDialogHeader>
             <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
@@ -789,6 +785,8 @@ export default function GroupDetailPage() {
     </div>
   );
 }
+
+    
 
     
 
