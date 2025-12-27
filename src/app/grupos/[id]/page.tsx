@@ -167,7 +167,7 @@ export default function GroupDetailPage() {
       setSelectedFees([]);
   }
 
-  const isAuctionDisabled = group.status === 'Pendiente' || plan?.acquiredViaAuction;
+  const isAuctionDisabled = group.status === 'Pendiente' || plan?.acquiredViaAuction || !!plan?.adjudicationStatus;
 
   const auctionButton = (
     <Button disabled={isAuctionDisabled} variant="outline"><Landmark className="mr-2 h-4 w-4" /> Subastar Plan</Button>
@@ -364,9 +364,11 @@ export default function GroupDetailPage() {
                                     </TooltipTrigger>
                                     {isAuctionDisabled && (
                                         <TooltipContent>
-                                            {plan?.acquiredViaAuction 
-                                                ? <p>Los planes adquiridos en subasta no pueden ser revendidos.</p>
-                                                : <p>Las subastas solo están disponibles en grupos activos.</p>
+                                            {plan?.adjudicationStatus 
+                                                ? <p>Un plan adjudicado no puede ser subastado.</p>
+                                                : plan?.acquiredViaAuction 
+                                                    ? <p>Los planes adquiridos en subasta no pueden ser revendidos.</p>
+                                                    : <p>Las subastas solo están disponibles en grupos activos.</p>
                                             }
                                         </TooltipContent>
                                     )}

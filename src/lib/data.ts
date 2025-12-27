@@ -9,6 +9,7 @@ export const currentUser: User = {
         transactions: [
             { id: 'txn-1', date: '15/07/2024', type: 'Depósito', amount: 10000, description: 'Depósito inicial' },
             { id: 'txn-5', date: '24/07/2024', type: 'Adjudicación', amount: 48000.00, description: 'Adjudicación Grupo 2025052200001 (Sorteo)' },
+            { id: 'txn-6', date: '25/07/2024', type: 'Seguro de Caución', amount: -2400.00, description: 'Pago seguro de caución Grupo 2025052200001' },
             { id: 'txn-2', date: '16/07/2024', type: 'Pago de Cuota', amount: -525.50, description: 'Cuota #3 Grupo 2025052200001' },
             { id: 'txn-3', date: '20/07/2024', type: 'Retiro', amount: -1000, description: 'Retiro a cuenta bancaria' },
              { id: 'txn-4', date: '25/07/2024', type: 'Comisión', amount: -290.00, description: 'Comisión por subasta de plan' },
@@ -233,7 +234,7 @@ export const userPlans: UserPlan[] = [
         groupId: '2025052200001',
         userId: 'user-1',
         payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200001')!),
-        adjudicationStatus: 'Pendiente de Garantía',
+        adjudicationStatus: 'Adjudicado',
         adjudicationMethod: 'Sorteo',
         adjudicationDate: new Date(new Date().setDate(new Date().getDate() - 1)).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'}),
         acquiredViaAuction: true,

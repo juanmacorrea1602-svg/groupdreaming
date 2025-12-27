@@ -62,7 +62,7 @@ export type AuctionPlan = {
 export type Transaction = {
   id: string;
   date: string;
-  type: 'Depósito' | 'Retiro' | 'Pago de Cuota' | 'Comisión' | 'Adjudicación';
+  type: 'Depósito' | 'Retiro' | 'Pago de Cuota' | 'Comisión' | 'Adjudicación' | 'Seguro de Caución';
   amount: number;
   description: string;
 };

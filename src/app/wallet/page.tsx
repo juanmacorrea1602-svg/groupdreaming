@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { DollarSign, ArrowDown, ArrowUp, Banknote, CreditCard, Settings, Wallet as WalletIcon, ArrowRight } from "lucide-react";
+import { DollarSign, ArrowDown, ArrowUp, Banknote, CreditCard, Settings, Wallet as WalletIcon, ArrowRight, Shield } from "lucide-react";
 import { getCurrentUser } from "@/lib/data";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -30,6 +30,7 @@ export default function WalletPage() {
             case 'Pago de Cuota': return <CreditCard className="h-4 w-4 text-blue-500" />;
             case 'Comisión': return <DollarSign className="h-4 w-4 text-gray-500" />;
             case 'Adjudicación': return <Banknote className="h-4 w-4 text-purple-500" />;
+            case 'Seguro de Caución': return <Shield className="h-4 w-4 text-orange-500" />;
             default: return <DollarSign className="h-4 w-4 text-gray-500" />;
         }
     }

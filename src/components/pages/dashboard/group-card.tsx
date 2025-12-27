@@ -60,7 +60,7 @@ export function GroupCard({ group }: GroupCardProps) {
           <DropdownMenuContent align="end">
             <DropdownMenuItem disabled={status !== 'Activo' || !!plan?.adjudicationStatus}><HandCoins className="mr-2 h-4 w-4" />Licitar</DropdownMenuItem>
             <DropdownMenuItem disabled={status !== 'Activo'}><DollarSign className="mr-2 h-4 w-4" />Adelantar Cuotas</DropdownMenuItem>
-            <DropdownMenuItem disabled={status === 'Pendiente' || plan?.acquiredViaAuction}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
+            <DropdownMenuItem disabled={status === 'Pendiente' || plan?.acquiredViaAuction || !!plan?.adjudicationStatus}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
