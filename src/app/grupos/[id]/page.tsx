@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Clock, CheckCircle, Users, Calendar, Target, Award, Ticket, ShieldQuestion, CircleSlash, Eye, Bot } from 'lucide-react';
+import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Clock, CheckCircle, Users, Calendar, Target, Award, Ticket, ShieldQuestion, CircleSlash, Eye, Bot, AlertTriangle } from 'lucide-react';
 import type { FeePayment } from '@/lib/definitions';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { eachMonthOfInterval, format, isValid, parse } from 'date-fns';
@@ -126,7 +126,7 @@ export default function GroupDetailPage() {
         toast({
             variant: "destructive",
             title: "Límite de capital excedido",
-            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) más este grupo (USD ${group.capital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) excede el límite de USD 150.000.`,
+            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR')}) más este grupo (USD ${group.capital.toLocaleString('es-AR')}) excede el límite de USD 150.000.`,
         });
         return false;
     }
@@ -196,21 +196,97 @@ export default function GroupDetailPage() {
       });
       setSelectedFees([]);
   }
+  
+  const handleConfirmAuction = () => {
+    toast({
+        title: "Plan listado para subasta",
+        description: `Tu plan en el Grupo ${group.id} ha sido publicado en el mercado secundario.`
+    });
+  }
+  
+  const handleConfirmCancellation = () => {
+    toast({
+        title: "Baja de plan procesada",
+        description: `Has solicitado la baja de tu plan en el Grupo ${group.id}.`
+    });
+  }
 
   const isAuctionDisabled = group.status === 'Pendiente' || plan?.acquiredViaAuction || !!plan?.adjudicationStatus;
 
   const auctionButton = (
-    <Button disabled={isAuctionDisabled} variant="outline"><Landmark className="mr-2 h-4 w-4" /> Subastar Plan</Button>
+    <AlertDialog>
+        <TooltipProvider>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <div className="inline-block">
+                       <AlertDialogTrigger asChild>
+                            <Button variant="outline" disabled={isAuctionDisabled}>
+                                <Landmark className="mr-2 h-4 w-4" /> Subastar Plan
+                            </Button>
+                        </AlertDialogTrigger>
+                    </div>
+                </TooltipTrigger>
+                {isAuctionDisabled && (
+                    <TooltipContent>
+                        {plan?.adjudicationStatus 
+                            ? <p>Un plan adjudicado no puede ser subastado.</p>
+                            : plan?.acquiredViaAuction 
+                                ? <p>Los planes adquiridos en subasta no pueden ser revendidos.</p>
+                                : <p>Las subastas solo están disponibles en grupos activos.</p>
+                        }
+                    </TooltipContent>
+                )}
+            </Tooltip>
+        </TooltipProvider>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+                <AlertDialogTitle>¿Estás seguro de que quieres subastar tu plan?</AlertDialogTitle>
+                <AlertDialogDescription>
+                    Una vez confirmado, tu plan se publicará en el mercado secundario. Otros inversores podrán ofertar por él. 
+                    Recibirás una notificación cuando la subasta finalice o se concrete una venta.
+                </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={handleConfirmAuction}>Confirmar y Subastar</AlertDialogAction>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
   );
   
   const cancellationButton = (
-    <Button 
-        variant="destructive" 
-        className="ml-auto"
-        disabled={!!plan?.adjudicationStatus}
-    >
-        <MinusCircle className="mr-2 h-4 w-4" /> Dar de Baja
-    </Button>
+    <AlertDialog>
+        <TooltipProvider>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <div className="ml-auto">
+                        <AlertDialogTrigger asChild>
+                            <Button variant="destructive" disabled={!!plan?.adjudicationStatus}>
+                                <MinusCircle className="mr-2 h-4 w-4" /> Dar de Baja
+                            </Button>
+                        </AlertDialogTrigger>
+                    </div>
+                </TooltipTrigger>
+                {plan?.adjudicationStatus && (
+                    <TooltipContent>
+                        <p>Un plan que ya ha sido adjudicado no puede darse de baja.</p>
+                    </TooltipContent>
+                )}
+            </Tooltip>
+        </TooltipProvider>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+                <AlertDialogTitle className="flex items-center gap-2"><AlertTriangle className="text-destructive" /> ¿Estás seguro de que quieres dar de baja tu plan?</AlertDialogTitle>
+                <AlertDialogDescription>
+                    Esta acción es irreversible. El capital aportado en alícuotas puras será retenido hasta la finalización del plazo original del grupo y se aplicará una penalidad por rescisión.
+                </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={handleConfirmCancellation} className="bg-destructive hover:bg-destructive/90">Confirmar Baja</AlertDialogAction>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
   );
 
   const isBidDisabled = group.status !== 'Activo' || !!plan?.adjudicationStatus;
@@ -276,7 +352,7 @@ export default function GroupDetailPage() {
                                 </div>
                             </div>
                         </div>
-                        <div className="border-t pt-4 flex gap-2">
+                        <div className="border-t pt-4 flex items-center gap-2">
                              <AlertDialog>
                                 <TooltipProvider>
                                     <Tooltip>
@@ -422,37 +498,9 @@ export default function GroupDetailPage() {
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
                             </AlertDialog>
-                             <TooltipProvider>
-                                <Tooltip>
-                                    <TooltipTrigger asChild>
-                                        {/* This div is necessary to make the tooltip work on a disabled button */}
-                                        <div className="inline-block">{auctionButton}</div>
-                                    </TooltipTrigger>
-                                    {isAuctionDisabled && (
-                                        <TooltipContent>
-                                            {plan?.adjudicationStatus 
-                                                ? <p>Un plan adjudicado no puede ser subastado.</p>
-                                                : plan?.acquiredViaAuction 
-                                                    ? <p>Los planes adquiridos en subasta no pueden ser revendidos.</p>
-                                                    : <p>Las subastas solo están disponibles en grupos activos.</p>
-                                            }
-                                        </TooltipContent>
-                                    )}
-                                </Tooltip>
-                                <Tooltip>
-                                     <TooltipTrigger asChild>
-                                        <div className="ml-auto">
-                                           {cancellationButton}
-                                        </div>
-                                    </TooltipTrigger>
-                                    {plan?.adjudicationStatus && (
-                                        <TooltipContent>
-                                            <p>Un plan que ya ha sido adjudicado no puede darse de baja.</p>
-                                        </TooltipContent>
-                                    )}
-                                </Tooltip>
-                            </TooltipProvider>
-                             {plan?.adjudicationStatus === 'Pendiente de Garantía' && (
+                            {auctionButton}
+                            {cancellationButton}
+                            {plan?.adjudicationStatus === 'Pendiente de Garantía' && (
                                 <Button onClick={handleApproveGuarantee} className="bg-green-600 hover:bg-green-700">Aprobar Garantía (Sim)</Button>
                             )}
                         </div>
@@ -693,3 +741,5 @@ export default function GroupDetailPage() {
     </div>
   );
 }
+
+    
