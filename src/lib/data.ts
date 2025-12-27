@@ -66,7 +66,7 @@ export const allPlans: { [key: string]: UserPlan } = {
     'GR-002': { orderId: 15, groupId: 'GR-002', userId: 'user-123', payments: generatePayments(48, 20000, 0) },
     'GR-006': { orderId: 21, groupId: 'GR-006', userId: 'user-123', payments: generatePayments(36, 10000, 0) },
     'GR-007': { orderId: 7, groupId: 'GR-007', userId: 'user-123', payments: generatePayments(40, 25000, 0) },
-    'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, monthsSinceGroup8Start) },
+    'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, monthsSinceGroup8Start > 0 ? monthsSinceGroup8Start : 1) },
 };
 
 
@@ -78,7 +78,7 @@ export const mockUsers: User[] = [
 
 const mockPlansForAuction: UserPlan[] = [
      // Plan Adjudicado en un grupo Activo
-    { orderId: 42, groupId: 'GR-001', userId: 'user-abc', payments: generatePayments(60, 50000, monthsSinceGroup1Start), adjudicationStatus: 'Adjudicado', adjudicationMethod: 'Sorteo', adjudicationDate: '15/05/2024' },
+    { orderId: 42, groupId: 'GR-001', userId: 'user-abc', payments: generatePayments(60, 50000, monthsSinceGroup1Start), adjudicationStatus: 'Adjudicado', adjudicationMethod: 'Sorteo', adjudicationDate: '15/02/2024' },
     // Plan NO adjudicado en un grupo Activo
     { orderId: 88, groupId: 'GR-004', userId: 'user-def', payments: generatePayments(50, 75000, monthsSinceGroup4Start) },
     // Plan NO adjudicado en un grupo Activo
