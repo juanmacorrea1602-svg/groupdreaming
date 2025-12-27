@@ -41,6 +41,7 @@ export type UserPlan = {
   adjudicationStatus?: 'Pendiente de Garantía' | 'Adjudicado';
   adjudicationMethod?: 'Sorteo' | 'Licitación';
   adjudicationDate?: string; // "dd/MM/yyyy"
+  buyerCommissionOnAdjudication?: number;
 };
 
 export type AuctionPlan = {

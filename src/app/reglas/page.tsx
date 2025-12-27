@@ -12,7 +12,7 @@ const rules = [
         id: 'fees',
         title: "2. Desglose de Comisiones y Gastos",
         content: `<p>La plataforma es transparente en sus costos. Para asegurar la claridad, aquí tienes un desglose detallado:</p>
-                  <ul class='list-disc pl-5 space-y-3 mt-4'>
+                  <ul class='list-disc pl-6 space-y-3 mt-4'>
                     <li><b>Cuota de Suscripción:</b> Se cobra una única vez y corresponde al 3% + IVA sobre el valor total del capital al que suscribes. Este monto se prorratea (divide) en las primeras cuotas de tu plan para facilitar el pago.</li>
                     <li><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li>
                     <li><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de deuda que te queda en el plan. Este seguro protege a tu familia y al grupo en caso de fallecimiento.</li>
@@ -23,7 +23,7 @@ const rules = [
         id: 'adjudication',
         title: "3. Adjudicación y Presentación de Garantías",
         content: `<p>El sorteo se realiza en vivo y es transmitido a todos los miembros del grupo. El proceso post-adjudicación es el siguiente:</p>
-                  <ul class='list-disc pl-5 space-y-3 mt-4'>
+                  <ul class='list-disc pl-6 space-y-3 mt-4'>
                     <li><b>Aceptación:</b> Tras resultar adjudicado (por sorteo o licitación), el miembro tiene <b>48 horas corridas</b> para aceptar la adjudicación a través de la plataforma.</li>
                     <li><b>Presentación de Garantías:</b> Una vez aceptada, dispone de <b>72 horas hábiles</b> para presentar las garantías solicitadas (ej. recibo de sueldo, garantía propietaria o seguro de caución).</li>
                     <li><b>Integración de Capital (Licitación):</b> En caso de una adjudicación por licitación, una vez aprobadas las garantías, el miembro dispone de <b>24 horas</b> para la integración del capital licitado.</li>
@@ -52,16 +52,14 @@ const rules = [
                    <div class='mt-4 space-y-4'>
                      <div class='space-y-2'>
                        <b>Para el vendedor:</b>
-                       <ul class='list-disc pl-5 mt-2'>
+                       <ul class='list-disc pl-6 mt-2'>
                          <li>La comisión se descuenta automáticamente del monto que recibe por la venta de su plan.</li>
                        </ul>
                      </div>
                      <div class='space-y-2'>
                        <b>Para el comprador:</b>
-                       <p>La comisión se puede abonar de dos formas:</p>
-                       <ol class='list-decimal pl-5 mt-2 space-y-1'>
-                         <li><b>De contado:</b> Se debita de su Sinergia Wallet junto con el monto de la oferta ganadora.</li>
-                         <li><b>Financiada:</b> Se prorratea (divide) en las cuotas restantes del plan que ha adquirido.</li>
+                       <ul class='list-disc pl-6 mt-2 space-y-1'>
+                         <li>La comisión se descontará del capital que reciba al momento de resultar adjudicado en el futuro.</li>
                        </ol>
                      </div>
                    </div>
@@ -88,7 +86,7 @@ export default function ReglasPage() {
                     <AccordionItem value={`item-${index}`} key={rule.id}>
                         <AccordionTrigger className="font-headline text-lg text-left">{rule.title}</AccordionTrigger>
                         <AccordionContent>
-                           <div className="text-base text-muted-foreground leading-relaxed prose" dangerouslySetInnerHTML={{ __html: rule.content }} />
+                           <div className="prose prose-sm max-w-none text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: rule.content }} />
                         </AccordionContent>
                     </AccordionItem>
                 ))}

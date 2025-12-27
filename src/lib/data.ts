@@ -269,7 +269,8 @@ const planForAuction1: UserPlan = {
     payments: generatePaymentsForPlan(groups[0]),
     adjudicationStatus: 'Pendiente de Garantía',
     adjudicationMethod: 'Sorteo',
-    adjudicationDate: new Date(new Date().setDate(new Date().getDate() - 1)).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'})
+    adjudicationDate: new Date(new Date().setDate(new Date().getDate() - 1)).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'}),
+    buyerCommissionOnAdjudication: 150.50 // Example of a pending commission
 };
 
 
