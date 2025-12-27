@@ -59,13 +59,12 @@ const generateBasePayment = (group: Group, feeNumber: number): Omit<FeePayment, 
     const alicuota = group.capital / group.term;
     const gastosAdmin = alicuota * 0.10 * IVA;
     
-    // El seguro de vida se calcula sobre el saldo de deuda de alícuotas puras.
     const saldoDeuda = group.capital - (alicuota * (feeNumber - 1));
     const seguroVida = saldoDeuda * 0.0009;
 
     const suscripcionFeeTotal = group.capital * 0.03 * IVA;
-    // La comisión de suscripción se prorratea en las primeras 6 cuotas.
-    const suscripcion = feeNumber <= 6 ? (suscripcionFeeTotal / 6) : 0;
+    const financingTerm = Math.floor(group.term * 0.25);
+    const suscripcion = feeNumber <= financingTerm ? (suscripcionFeeTotal / financingTerm) : 0;
 
     return {
         alicuota,
@@ -239,12 +238,14 @@ export const userPlans: UserPlan[] = [
         adjudicationDate: new Date(new Date().setDate(new Date().getDate() - 1)).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'}),
         acquiredViaAuction: true,
         buyerCommissionOnAdjudication: 62.00,
+        pendingSubscriptionFee: 0,
     },
     {
         orderId: 23,
         groupId: '2025052200006',
         userId: 'user-1',
-        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200006')!)
+        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200006')!),
+        pendingSubscriptionFee: 0,
     }
 ];
 
@@ -274,7 +275,8 @@ const planForAuction1: UserPlan = {
     adjudicationStatus: 'Pendiente de Garantía',
     adjudicationMethod: 'Sorteo',
     adjudicationDate: new Date(new Date().setDate(new Date().getDate() - 1)).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'}),
-    buyerCommissionOnAdjudication: 150.50 // Example of a pending commission
+    buyerCommissionOnAdjudication: 150.50, // Example of a pending commission
+    pendingSubscriptionFee: 0, // Assume it was paid off or deducted
 };
 
 // Simulate a plan with 3 overdue payments to trigger forced auction
@@ -285,7 +287,8 @@ const planForForcedAuction = {
     payments: generatePaymentsForPlan(groups.find(g => g.id === '2025052200005')!).map((p, i) => {
         if (i > 2 && i < 6) return { ...p, status: 'Vencido' as 'Vencido' };
         return p;
-    })
+    }),
+    pendingSubscriptionFee: 550, // Example of pending fee
 };
 userPlans.push(planForForcedAuction);
 const unpaidCount = planForForcedAuction.payments.filter(p => p.status === 'Vencido').length;
@@ -311,7 +314,7 @@ export const auctionPlans: AuctionPlan[] = [
     },
     {
         id: 'auc-2',
-        plan: { orderId: 88, groupId: '2025052200003', userId: 'user-3', payments: generatePaymentsForPlan(groups[2]) },
+        plan: { orderId: 88, groupId: '2025052200003', userId: 'user-3', payments: generatePaymentsForPlan(groups[2]), pendingSubscriptionFee: 0 },
         group: groups.find(g => g.id === '2025052200003')!,
         sellerId: 'user-3',
         get minPrice() { 

@@ -44,6 +44,7 @@ export type UserPlan = {
   buyerCommissionOnAdjudication?: number;
   acquiredViaAuction?: boolean;
   forcedAuction?: boolean;
+  pendingSubscriptionFee: number;
 };
 
 export type AuctionPlan = {

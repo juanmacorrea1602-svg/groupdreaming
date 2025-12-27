@@ -16,16 +16,16 @@ const rules = [
                     <div class='space-y-2'>
                        <b>Costos de Ingreso y Mantenimiento:</b>
                        <ul class='list-disc pl-6 mt-2 space-y-2'>
-                         <li><b>Cuota de Suscripción:</b> Se cobra una única vez y corresponde al 3% + IVA sobre el valor total del capital. Este monto se prorratea (divide) en las primeras cuotas para facilitar el pago.</li>
-                         <li><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li>
-                         <li><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de deuda que te queda en el plan, protegiendo a tu familia y al grupo.</li>
+                         <li><b>Derecho de Suscripción:</b> Corresponde al 3% + IVA (21%) sobre el valor total del capital. Este monto se financia en las cuotas correspondientes al primer 25% del plazo del plan (ej. en 15 cuotas para un plan de 60 meses).</li>
+                         <li><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA (21%) sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li>
+                         <li><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de capital pendiente de pago. Por lo tanto, el monto del seguro disminuirá a medida que avanzas en el plan.</li>
                        </ul>
                     </div>
                     <div class='space-y-2'>
                        <b>Costos de Transacciones Específicas:</b>
                        <ul class='list-disc pl-6 mt-2 space-y-2'>
-                          <li><b>Comisión de Subasta (Vendedor):</b> Al vender un plan, se descuenta una comisión del 2% + IVA sobre el valor de la transacción del monto que recibe.</li>
-                          <li><b>Comisión de Subasta (Comprador):</b> Al comprar un plan, la comisión del 2% + IVA se descontará del capital que recibas cuando resultes adjudicado.</li>
+                          <li><b>Comisión de Subasta (Vendedor):</b> Al vender un plan, se descuenta una comisión del 2% + IVA (21%) sobre el valor de la transacción del monto que recibe.</li>
+                          <li><b>Comisión de Subasta (Comprador):</b> La comisión del 2% + IVA (21%) se descontará del capital que recibas cuando resultes adjudicado.</li>
                        </ul>
                     </div>
                   </div>`
@@ -38,6 +38,7 @@ const rules = [
                     <li><b>Aceptación (48hs):</b> Tras resultar adjudicado (por sorteo o licitación), el miembro tiene <b>48 horas corridas</b> para aceptar la adjudicación a través de la plataforma.</li>
                     <li><b>Presentación de Garantías (72hs hábiles):</b> Una vez aceptada, dispone de <b>72 horas hábiles</b> para presentar las garantías solicitadas (ej. recibo de sueldo, garantía propietaria o seguro de caución).</li>
                     <li><b>Integración de Capital por Licitación (24hs):</b> En caso de una adjudicación por licitación, una vez aprobadas las garantías, el miembro dispone de <b>24 horas</b> para la integración del capital licitado.</li>
+                    <li><b>Liquidación de Capital:</b> Una vez cumplidos los pasos anteriores, se te liquidará el capital. <b>Nota:</b> Si al momento de la adjudicación existe un saldo pendiente del "Derecho de Suscripción", este será descontado del capital a recibir.</li>
                   </ul>
                   <p class='mt-4'>El incumplimiento de estos plazos puede resultar en la pérdida del derecho de adjudicación para el mes en curso.</p>`
     },
@@ -66,30 +67,24 @@ const rules = [
         content: `<p>Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas, garantizando una salida flexible y segura. El funcionamiento es el siguiente:</p>
                    <div class='mt-4 space-y-4'>
                      <div class='space-y-2'>
-                       <b>Publicación y Precio Mínimo:</b>
+                       <h4 class='font-semibold text-foreground'>Publicación y Precio Mínimo</h4>
                        <ul class='list-disc pl-6 mt-2 space-y-2'>
                          <li>El vendedor publica su plan en subasta. Se establece un <b>precio mínimo</b> de forma automática, calculado para cubrir cualquier deuda pendiente del vendedor (cuotas vencidas, mora, etc.), asegurando que el comprador adquiera el plan <b>libre de deudas</b>.</li>
                          <li>La comisión del vendedor (2% + IVA) se descuenta del monto final de la venta.</li>
                        </ul>
                      </div>
                      <div class='space-y-2'>
-                       <b>Proceso de Oferta:</b>
+                       <h4 class='font-semibold text-foreground'>Proceso de Oferta y Garantía de Venta</h4>
                        <ul class='list-disc pl-6 mt-2 space-y-2'>
-                         <li>Los compradores interesados realizan ofertas por el plan. El plazo de la subasta es de 48 horas.</li>
+                         <li>Los compradores interesados realizan ofertas por el plan durante un plazo de 48 horas.</li>
                          <li>Al ganar una subasta, el comprador tiene 24 horas para integrar el capital ofertado en su wallet.</li>
-                         <li>La plataforma actúa como intermediario seguro, validando las identidades y garantizando la transparencia de la transacción.</li>
+                         <li>Si un plan no recibe ninguna oferta al finalizar el plazo, <b>la plataforma absorberá el plan</b>, abonando al vendedor el precio mínimo de subasta. Esto garantiza una liquidación segura para el vendedor.</li>
                        </ul>
                      </div>
                      <div class='space-y-2'>
-                       <b>Garantía de Venta: ¿Qué pasa si nadie oferta?</b>
-                       <ul class='list-disc pl-6 mt-2'>
-                         <li>Si un plan no recibe ninguna oferta al finalizar el plazo de 48 horas, <b>la plataforma absorberá el plan</b>, abonando al vendedor el precio mínimo de subasta. Esto garantiza una liquidación segura para el vendedor.</li>
-                       </ul>
-                     </div>
-                     <div class='space-y-2'>
-                       <b>Para el Comprador:</b>
+                       <h4 class='font-semibold text-foreground'>Para el Comprador</h4>
                        <ul class='list-disc pl-6 mt-2 space-y-2'>
-                         <li>La comisión del comprador (2% + IVA) se descontará del capital que reciba al momento de resultar adjudicado en el futuro.</li>
+                         <li>La comisión de compra (2% + IVA) se descontará del capital que reciba al momento de resultar adjudicado en el futuro.</li>
                          <li>Un plan adquirido en subasta <b>no puede volver a subastarse</b>. La única opción de salida para el comprador es el modelo de baja del plan.</li>
                          <li>En caso de solicitar la baja, en la liquidación final se descontará tanto la comisión de compra pendiente como la multa por rescisión de contrato.</li>
                        </ul>
@@ -113,7 +108,7 @@ export default function ReglasPage() {
       />
       <Card>
         <CardContent className="p-6">
-            <Accordion type="single" collapsible className="w-full" defaultValue="item-0">
+            <Accordion type="single" collapsible className="w-full" defaultValue="item-1">
                 {rules.map((rule, index) => (
                     <AccordionItem value={`item-${index}`} key={rule.id}>
                         <AccordionTrigger className="font-headline text-lg text-left">{rule.title}</AccordionTrigger>
