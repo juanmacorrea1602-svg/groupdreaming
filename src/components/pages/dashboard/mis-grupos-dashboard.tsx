@@ -63,7 +63,7 @@ export function MisGruposDashboard() {
                 const startDate = parse(statusDate, 'dd/MM/yyyy', new Date());
                 if(isValid(startDate)) {
                     const now = new Date();
-                    monthsElapsed = differenceInMonths(now, startDate);
+                    monthsElapsed = differenceInMonths(now, startDate) + 1; // +1 to include the current month
                     if (monthsElapsed < 0) monthsElapsed = 0;
                     if (monthsElapsed > term) monthsElapsed = term;
                     termProgress = (monthsElapsed / term) * 100;
@@ -189,4 +189,5 @@ export function MisGruposDashboard() {
     </>
   );
 }
+
 
