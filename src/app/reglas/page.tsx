@@ -21,7 +21,7 @@ const rules = [
     {
         id: 'bid-failure',
         title: "4. Incumplimiento de Licitación Ganadora",
-        content: "Si un miembro gana una licitación pero no integra el monto ofertado en el plazo estipulado tras la aprobación de garantías, se aplicará una multa del 2% + IVA sobre el valor total de la oferta. Además, el miembro quedará inhabilitado para participar en licitaciones por los siguientes 5 meses."
+        content: "Si un miembro gana una licitación pero no integra el monto ofertado en el plazo estipulado, se aplicará una multa del 2% + IVA sobre el valor de la oferta. Esta multa se descontará del capital que el miembro reciba en el momento de una futura adjudicación. Adicionalmente, quedará inhabilitado para participar en licitaciones por los siguientes 5 meses."
     },
     {
         id: 'late-payment',
