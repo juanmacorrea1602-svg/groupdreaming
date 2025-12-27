@@ -58,7 +58,7 @@ export default function AppSidebar() {
         <Link href="/mis-grupos" className="flex items-center gap-2">
           <DreamingIcon className="h-8 w-8 text-primary" />
           <h1 className="text-xl font-headline font-bold text-foreground group-data-[collapsible=icon]:hidden">
-            Sinergia Capital
+            Group Dreaming
           </h1>
         </Link>
       </SidebarHeader>

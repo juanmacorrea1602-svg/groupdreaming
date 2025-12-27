@@ -58,7 +58,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
-        <title>Sinergia Capital</title>
+        <title>Group Dreaming</title>
       </head>
       <body className="font-body antialiased bg-background">
         {!isClient ? (

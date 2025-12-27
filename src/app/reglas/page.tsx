@@ -1,3 +1,4 @@
+
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -105,7 +106,7 @@ const rules = [
     {
         id: 'privacy',
         title: "8. Política de Privacidad y Uso de Datos",
-        content: "Sinergia Capital se compromete a proteger tu privacidad. Los datos personales recopilados se utilizan exclusivamente para la gestión de la plataforma, verificación de identidad y comunicación. No compartimos tu información con terceros para fines comerciales. Puedes consultar nuestra política de privacidad completa para obtener más detalles sobre cómo manejamos tus datos."
+        content: "Group Dreaming se compromete a proteger tu privacidad. Los datos personales recopilados se utilizan exclusivamente para la gestión de la plataforma, verificación de identidad y comunicación. No compartimos tu información con terceros para fines comerciales. Puedes consultar nuestra política de privacidad completa para obtener más detalles sobre cómo manejamos tus datos."
     }
 ];
 
@@ -115,7 +116,7 @@ const faqs = [
         title: '¿Qué diferencia hay con un crédito bancario?',
         content: `
             <ul class='list-disc pl-6 space-y-2 text-muted-foreground'>
-                <li><b>Costo Financiero:</b> Sinergia Capital opera con una <strong>tasa 0% real</strong>. No hay intereses. En un crédito bancario, el Costo Financiero Total (CFT) puede duplicar o triplicar el monto que solicitaste.</li>
+                <li><b>Costo Financiero:</b> Group Dreaming opera con una <strong>tasa 0% real</strong>. No hay intereses. En un crédito bancario, el Costo Financiero Total (CFT) puede duplicar o triplicar el monto que solicitaste.</li>
                 <li><b>Flexibilidad de Uso:</b> Te entregamos el capital en tu wallet para que lo uses con total libertad. Un banco suele atar el préstamo a un fin específico (ej. comprar un auto determinado) y audita el gasto.</li>
                 <li><b>Requisitos de Acceso:</b> Nuestro sistema es más accesible. Aunque verificamos la solvencia para proteger al grupo, las barreras de entrada son menores que las de los bancos tradicionales.</li>
             </ul>
@@ -127,7 +128,7 @@ const faqs = [
         content: `
             <ul class='list-disc pl-6 space-y-2 text-muted-foreground'>
                 <li><b>Naturaleza del Activo:</b> La diferencia fundamental es que nosotros te damos <strong>capital líquido (dinero)</strong>. Un plan de ahorro te entrega un bien (ej. un auto), limitando tu poder de negociación y libertad de elección.</li>
-                <li><b>Costos Ocultos:</b> Los planes tradicionales suelen incluir un "derecho de adjudicación" y gastos de sellado que no son transparentes. En Sinergia Capital, esos costos no existen.</li>
+                <li><b>Costos Ocultos:</b> Los planes tradicionales suelen incluir un "derecho de adjudicación" y gastos de sellado que no son transparentes. En Group Dreaming, esos costos no existen.</li>
                 <li><b>Flexibilidad de Salida:</b> Si tus planes cambian, puedes vender tu participación en nuestro <strong>mercado secundario (subastas)</strong>. En un plan tradicional, salir anticipadamente suele implicar una gran pérdida de dinero.</li>
             </ul>
         `
@@ -165,7 +166,7 @@ export default function ReglasPage() {
     <div className="container mx-auto px-0 max-w-4xl">
       <PageHeader
         title="Reglas y Políticas"
-        description="Entender cómo funciona Sinergia Capital es clave para tu éxito financiero."
+        description="Entender cómo funciona Group Dreaming es clave para tu éxito financiero."
       />
       <Card>
         <CardContent className="p-6">

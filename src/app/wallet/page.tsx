@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -133,7 +134,7 @@ export default function WalletPage() {
                                     <div className={cn("flex items-center space-x-2 rounded-md border p-3", !autoDebitEnabled && "opacity-50")}>
                                         <RadioGroupItem value="wallet" id="r-wallet" />
                                         <Label htmlFor="r-wallet" className="flex-1 cursor-pointer">
-                                            Sinergia Wallet
+                                            Group Dreaming Wallet
                                             <span className="block text-xs text-muted-foreground">Usar saldo disponible</span>
                                         </Label>
                                     </div>

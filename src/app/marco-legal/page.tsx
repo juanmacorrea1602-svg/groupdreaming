@@ -8,7 +8,7 @@ const legalPoints = [
     {
         icon: FileText,
         title: "Encuadre Legal y Contrato de Adhesión",
-        content: "Sinergia Capital opera bajo una estructura legal clara. La relación con cada usuario está regida por un Contrato de Adhesión, accesible para todos en la plataforma. Este documento detalla los derechos, obligaciones y las reglas del sistema, asegurando que todas las partes actúen bajo un marco de total transparencia y previsibilidad. No somos una entidad de inversión de capital de riesgo, sino una plataforma de administración de fondos de terceros con un fin específico."
+        content: "Group Dreaming opera bajo una estructura legal clara. La relación con cada usuario está regida por un Contrato de Adhesión, accesible para todos en la plataforma. Este documento detalla los derechos, obligaciones y las reglas del sistema, asegurando que todas las partes actúen bajo un marco de total transparencia y previsibilidad. No somos una entidad de inversión de capital de riesgo, sino una plataforma de administración de fondos de terceros con un fin específico."
     },
     {
         icon: Shield,
@@ -18,7 +18,7 @@ const legalPoints = [
     {
         icon: Gavel,
         title: "Propiedad Intelectual y Términos de Salida",
-        content: "El código fuente, la marca y todo el contenido de la plataforma son propiedad intelectual de Sinergia Capital S.A.S., la entidad administradora. Los términos y condiciones, incluyendo los escenarios de salida como la baja voluntaria de un plan o la subasta en el mercado secundario, están claramente estipulados en el Contrato de Adhesión. Esto protege tanto al usuario como a la plataforma, definiendo las reglas para cada posible escenario."
+        content: "El código fuente, la marca y todo el contenido de la plataforma son propiedad intelectual de Group Dreaming S.A.S., la entidad administradora. Los términos y condiciones, incluyendo los escenarios de salida como la baja voluntaria de un plan o la subasta en el mercado secundario, están claramente estipulados en el Contrato de Adhesión. Esto protege tanto al usuario como a la plataforma, definiendo las reglas para cada posible escenario."
     }
 ];
 

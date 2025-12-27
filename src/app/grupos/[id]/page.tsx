@@ -556,7 +556,7 @@ export default function GroupDetailPage() {
                                     <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
                                         <div className="flex items-center space-x-2">
                                             <RadioGroupItem value="wallet" id="r-wallet" />
-                                            <Label htmlFor="r-wallet">Sinergia Wallet (Saldo disponible: USD 8.500,00)</Label>
+                                            <Label htmlFor="r-wallet">Group Dreaming Wallet (Saldo disponible: USD 8.500,00)</Label>
                                         </div>
                                         <div className="flex items-center space-x-2">
                                             <RadioGroupItem value="bank" id="r-bank" />

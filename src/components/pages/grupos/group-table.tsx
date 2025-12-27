@@ -78,7 +78,7 @@ export function GroupTable({ groups }: GroupTableProps) {
 
     toast({
         title: "¡Suscripción confirmada!",
-        description: `Te has unido al grupo ${selectedGroup.id}. La primera cuota se debitará cuando el grupo se active desde ${paymentMethod === 'wallet' ? 'tu Sinergia Wallet' : 'tu cuenta bancaria'}.`,
+        description: `Te has unido al grupo ${selectedGroup.id}. La primera cuota se debitará cuando el grupo se active desde ${paymentMethod === 'wallet' ? 'tu Group Dreaming Wallet' : 'tu cuenta bancaria'}.`,
     });
     router.push(`/mis-grupos`);
   }
@@ -143,7 +143,7 @@ export function GroupTable({ groups }: GroupTableProps) {
                     <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
                         <div className="flex items-center space-x-2">
                             <RadioGroupItem value="wallet" id={`r-wallet-table`} />
-                            <Label htmlFor={`r-wallet-table`}>Sinergia Wallet (Saldo disponible: USD 8.500,00)</Label>
+                            <Label htmlFor={`r-wallet-table`}>Group Dreaming Wallet (Saldo disponible: USD 8.500,00)</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                             <RadioGroupItem value="bank" id={`r-bank-table`} />

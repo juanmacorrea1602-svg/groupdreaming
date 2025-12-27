@@ -8,12 +8,12 @@ const financialPoints = [
     {
         icon: DollarSign,
         title: "Estructura de Costos y Rentabilidad",
-        content: "La sostenibilidad de Sinergia Capital no se basa en un futuro incierto, sino en un modelo de negocio operativo. No buscamos financiamiento inicial de los usuarios; la plataforma es un producto funcional. Nuestros ingresos provienen de comisiones transparentes detalladas en la página de Reglas: Gastos Administrativos (10% + IVA sobre la alícuota), Derecho de Suscripción (3% + IVA), y Comisiones de Subasta (2% + IVA por lado). Este flujo de ingresos cubre el desarrollo, mantenimiento, marketing y la operación diaria."
+        content: "La sostenibilidad de Group Dreaming no se basa en un futuro incierto, sino en un modelo de negocio operativo. No buscamos financiamiento inicial de los usuarios; la plataforma es un producto funcional. Nuestros ingresos provienen de comisiones transparentes detalladas en la página de Reglas: Gastos Administrativos (10% + IVA sobre la alícuota), Derecho de Suscripción (3% + IVA), y Comisiones de Subasta (2% + IVA por lado). Este flujo de ingresos cubre el desarrollo, mantenimiento, marketing y la operación diaria."
     },
     {
         icon: Landmark,
         title: "Modelo de Recaudación y Beneficios",
-        content: "No seguimos un modelo de 'Todo o nada' o 'Todo cuenta' porque no somos una campaña de crowdfunding. Somos una plataforma de servicios financieros. El beneficio para nuestros 'ahorristas' (usuarios) no es equity ni un revenue share de Sinergia Capital. El beneficio es el producto en sí: acceso a capital en dólares a tasa 0% para cumplir sus propias metas. Es una herramienta, no una inversión en nuestra empresa."
+        content: "No seguimos un modelo de 'Todo o nada' o 'Todo cuenta' porque no somos una campaña de crowdfunding. Somos una plataforma de servicios financieros. El beneficio para nuestros 'ahorristas' (usuarios) no es equity ni un revenue share de Group Dreaming. El beneficio es el producto en sí: acceso a capital en dólares a tasa 0% para cumplir sus propias metas. Es una herramienta, no una inversión en nuestra empresa."
     },
     {
         icon: ShieldCheck,
@@ -26,7 +26,7 @@ const technicalPoints = [
     {
         icon: Milestone,
         title: "Roadmap y Estado Actual del Producto",
-        content: "Lo que estás viendo es la Versión 1.0 de Sinergia Capital. Hemos superado las fases de MVP y Beta. Las funcionalidades clave como la creación y exploración de grupos, el dashboard de usuario, el sistema de licitaciones, las subastas y la wallet personal ya están implementadas y son operativas (actualmente con datos de prueba)."
+        content: "Lo que estás viendo es la Versión 1.0 de Group Dreaming. Hemos superado las fases de MVP y Beta. Las funcionalidades clave como la creación y exploración de grupos, el dashboard de usuario, el sistema de licitaciones, las subastas y la wallet personal ya están implementadas y son operativas (actualmente con datos de prueba)."
     },
     {
         icon: Code,
@@ -58,7 +58,7 @@ export default function ModeloDeNegocioPage() {
     <div className="container mx-auto px-0 max-w-4xl">
       <PageHeader
         title="Modelo de Negocio"
-        description="La arquitectura de confianza y viabilidad detrás de Sinergia Capital."
+        description="La arquitectura de confianza y viabilidad detrás de Group Dreaming."
       />
       <div className="space-y-12">
         <section>

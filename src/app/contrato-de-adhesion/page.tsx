@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 const definitions = [
     {
         term: "ADMINISTRADORA",
-        definition: "Refiere a Sinergia Capital S.A.S., sociedad que gestiona y administra la PLATAFORMA."
+        definition: "Refiere a Group Dreaming S.A.S., sociedad que gestiona y administra la PLATAFORMA."
     },
     {
         term: "USUARIO",
@@ -16,7 +16,7 @@ const definitions = [
     },
     {
         term: "PLATAFORMA",
-        definition: "El sitio web y la aplicación móvil de Sinergia Capital, a través de la cual se instrumenta el presente Contrato."
+        definition: "El sitio web y la aplicación móvil de Group Dreaming, a través de la cual se instrumenta el presente Contrato."
     },
     {
         term: "Capital Suscripto",
@@ -71,7 +71,7 @@ const definitions = [
 const contractClauses = [
     {
         title: "PRIMERA: OBJETO Y ACEPTACIÓN",
-        content: "El presente Contrato de Adhesión (en adelante, el 'Contrato') regula los términos y condiciones bajo los cuales el USUARIO participa en los grupos de financiamiento colectivo administrados por Sinergia Capital S.A.S., a través de la plataforma digital Sinergia Capital. La aceptación de este Contrato, mediante el marcado de la casilla 'Acepto los Términos y Condiciones' y la creación de una cuenta en la PLATAFORMA, constituye una firma electrónica y una manifestación de voluntad inequívoca, vinculante y ejecutable."
+        content: "El presente Contrato de Adhesión (en adelante, el 'Contrato') regula los términos y condiciones bajo los cuales el USUARIO participa en los grupos de financiamiento colectivo administrados por Group Dreaming S.A.S., a través de la plataforma digital Group Dreaming. La aceptación de este Contrato, mediante el marcado de la casilla 'Acepto los Términos y Condiciones' y la creación de una cuenta en la PLATAFORMA, constituye una firma electrónica y una manifestación de voluntad inequívoca, vinculante y ejecutable."
     },
     {
         title: "SEGUNDA: VERIFICACIÓN DE IDENTIDAD (KYC/AML)",
@@ -155,7 +155,7 @@ const contractClauses = [
     },
     {
         title: "UNDÉCIMA: NOTIFICACIONES",
-        content: "Todas las notificaciones se considerarán válidas si se realizan a través de la PLATAFORMA, al correo electrónico registrado por el USUARIO, o al domicilio físico denunciado. Es responsabilidad del USUARIO mantener sus datos de contacto actualizados. Para notificaciones a la ADMINISTRADORA, deberán dirigirse a [DOMICILIO LEGAL Y CUIT DE SINERGIA CAPITAL S.A.S.]."
+        content: "Todas las notificaciones se considerarán válidas si se realizan a través de la PLATAFORMA, al correo electrónico registrado por el USUARIO, o al domicilio físico denunciado. Es responsabilidad del USUARIO mantener sus datos de contacto actualizados. Para notificaciones a la ADMINISTRADORA, deberán dirigirse a [DOMICILIO LEGAL Y CUIT DE Group Dreaming S.A.S.]."
     },
     {
         title: "DUODÉCIMA: LEY APLICABLE Y JURISDICCIÓN",
@@ -168,7 +168,7 @@ export default function ContratoDeAdhesionPage() {
     <div className="container mx-auto px-0 max-w-4xl">
       <PageHeader
         title="Contrato de Adhesión"
-        description="Términos y condiciones para el uso de la plataforma Sinergia Capital."
+        description="Términos y condiciones para el uso de la plataforma Group Dreaming."
       />
       <Card>
         <CardContent className="p-6 md:p-10">
@@ -177,7 +177,7 @@ export default function ContratoDeAdhesionPage() {
                 <strong>Fecha de última actualización:</strong> {new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
             <p>
-                Este Contrato de Adhesión se celebra entre el usuario (en adelante, el "USUARIO") y Sinergia Capital S.A.S. (en adelante, la "ADMINISTRADORA"). Al registrarse y utilizar los servicios de la PLATAFORMA, el USUARIO acepta y se obliga a cumplir los siguientes términos y condiciones.
+                Este Contrato de Adhesión se celebra entre el usuario (en adelante, el "USUARIO") y Group Dreaming S.A.S. (en adelante, la "ADMINISTRADORA"). Al registrarse y utilizar los servicios de la PLATAFORMA, el USUARIO acepta y se obliga a cumplir los siguientes términos y condiciones.
             </p>
 
             <div className="space-y-2">

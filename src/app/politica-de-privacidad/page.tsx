@@ -1,3 +1,4 @@
+
 'use client';
 
 import { PageHeader } from "@/components/shared/page-header";
@@ -64,7 +65,7 @@ const privacySections = [
     {
         title: "3. ¿Con Quién Compartimos Sus Datos?",
         content: `
-            <p>Sinergia Capital no vende ni alquila sus datos personales. Solo compartimos su información con terceros (cesionarios) cuando es estrictamente necesario para la prestación del servicio y en cumplimiento de la ley:</p>
+            <p>Group Dreaming no vende ni alquila sus datos personales. Solo compartimos su información con terceros (cesionarios) cuando es estrictamente necesario para la prestación del servicio y en cumplimiento de la ley:</p>
             <ul class='list-disc pl-6 mt-4 space-y-2'>
                 <li><b>Proveedores de Servicios Tecnológicos:</b> Empresas que nos asisten en la verificación de identidad (KYC), procesamiento de pagos, y gestión de comunicaciones y notificaciones.</li>
                 <li><b>Compañías de Seguros:</b> Para la emisión y gestión de la póliza del seguro de vida obligatorio.</li>
@@ -83,13 +84,13 @@ const privacySections = [
                 <li><b>Rectificación:</b> Solicitar la corrección de sus datos si son inexactos, incompletos o están desactualizados.</li>
                 <li><b>Supresión:</b> Solicitar la eliminación de sus datos cuando ya no sean necesarios para los fines para los que fueron recogidos, sujeto a nuestras obligaciones legales de retención.</li>
             </ul>
-            <p class="mt-2">Para ejercer estos derechos, puede enviar una solicitud fehaciente a nuestro Delegado de Protección de Datos a través del correo electrónico: <a href="mailto:privacidad@sinergiacapital.com" class="text-primary hover:underline">privacidad@sinergiacapital.com</a>, acreditando su identidad. Responderemos a su solicitud dentro de los plazos legales (10 días corridos para el derecho de acceso, 5 días hábiles para rectificación o supresión).</p>
+            <p class="mt-2">Para ejercer estos derechos, puede enviar una solicitud fehaciente a nuestro Delegado de Protección de Datos a través del correo electrónico: <a href="mailto:privacidad@groupdreaming.com" class="text-primary hover:underline">privacidad@groupdreaming.com</a>, acreditando su identidad. Responderemos a su solicitud dentro de los plazos legales (10 días corridos para el derecho de acceso, 5 días hábiles para rectificación o supresión).</p>
             <p class="mt-2">"LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales".</p>
         `
     },
     {
         title: "5. Período de Retención de Datos",
-        content: "<p>Conservaremos sus datos personales durante toda la vigencia de su relación contractual con Sinergia Capital. Una vez finalizado el contrato (por cumplimiento del plazo, baja o subasta), sus datos serán bloqueados y mantenidos únicamente por el período legal obligatorio (generalmente, 10 años según el Código Civil y Comercial) para la atención de posibles responsabilidades legales o requerimientos de autoridades, y posteriormente serán eliminados de forma segura.</p>"
+        content: "<p>Conservaremos sus datos personales durante toda la vigencia de su relación contractual con Group Dreaming. Una vez finalizado el contrato (por cumplimiento del plazo, baja o subasta), sus datos serán bloqueados y mantenidos únicamente por el período legal obligatorio (generalmente, 10 años según el Código Civil y Comercial) para la atención de posibles responsabilidades legales o requerimientos de autoridades, y posteriormente serán eliminados de forma segura.</p>"
     },
     {
         title: "6. Seguridad de los Datos",
@@ -105,7 +106,7 @@ const privacySections = [
     },
     {
         title: "9. Aceptación y Modificaciones",
-        content: "<p>La participación en cualquier grupo implica la aceptación de esta Política de Privacidad. Sinergia Capital se reserva el derecho de modificar esta política. Cualquier cambio sustancial será notificado a través de la plataforma o por correo electrónico con una antelación razonable a su entrada en vigor.</p>"
+        content: "<p>La participación en cualquier grupo implica la aceptación de esta Política de Privacidad. Group Dreaming se reserva el derecho de modificar esta política. Cualquier cambio sustancial será notificado a través de la plataforma o por correo electrónico con una antelación razonable a su entrada en vigor.</p>"
     }
 ];
 
@@ -124,7 +125,7 @@ export default function PoliticaDePrivacidadPage() {
                 <strong>Fecha de última actualización:</strong> {new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
             <p>
-                Bienvenido a la Política de Privacidad de Sinergia Capital S.A.S. (en adelante, "la ADMINISTRADORA"). Este documento describe cómo recopilamos, usamos, protegemos y compartimos su información personal cuando utiliza la plataforma Sinergia Capital (en adelante, la "PLATAFORMA"). Al registrarse, usted presta su consentimiento informado para el tratamiento de sus datos conforme a las prácticas descritas en esta política y en cumplimiento de la Ley de Protección de Datos Personales N.º 25.326.
+                Bienvenido a la Política de Privacidad de Group Dreaming S.A.S. (en adelante, "la ADMINISTRADORA"). Este documento describe cómo recopilamos, usamos, protegemos y compartimos su información personal cuando utiliza la plataforma Group Dreaming (en adelante, la "PLATAFORMA"). Al registrarse, usted presta su consentimiento informado para el tratamiento de sus datos conforme a las prácticas descritas en esta política y en cumplimiento de la Ley de Protección de Datos Personales N.º 25.326.
             </p>
             
             {privacySections.map((section, index) => (
@@ -135,7 +136,7 @@ export default function PoliticaDePrivacidadPage() {
             ))}
             
             <div className="border-t pt-6 mt-6 text-center">
-                 <p className="text-xs text-muted-foreground">Si tienes alguna pregunta sobre esta política, no dudes en contactarnos en <a href="mailto:privacidad@sinergiacapital.com" className="text-primary hover:underline">privacidad@sinergiacapital.com</a>.</p>
+                 <p className="text-xs text-muted-foreground">Si tienes alguna pregunta sobre esta política, no dudes en contactarnos en <a href="mailto:privacidad@groupdreaming.com" className="text-primary hover:underline">privacidad@groupdreaming.com</a>.</p>
             </div>
           </div>
         </CardContent>
