@@ -11,17 +11,29 @@ const rules = [
     {
         id: 'fees',
         title: "2. Desglose de Comisiones y Gastos",
-        content: "<p>La plataforma es transparente en sus costos. Para asegurar la claridad, aquí tienes un desglose detallado:</p><ul class='list-disc pl-5 space-y-3 mt-4'><li><b>Cuota de Suscripción:</b> Se cobra una única vez y corresponde al 3% + IVA sobre el valor total del capital al que suscribes. Este monto se prorratea (divide) en las primeras cuotas de tu plan para facilitar el pago.</li><li><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li><li><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de deuda que te queda en el plan. Este seguro protege a tu familia y al grupo en caso de fallecimiento.</li><li><b>Comisión de Subasta (Mercado Secundario):</b> Si decides vender o comprar un plan en la subasta, se aplica una comisión del 2% + IVA sobre el valor de la transacción, tanto para el vendedor como para el comprador.</li></ul>"
+        content: `<p>La plataforma es transparente en sus costos. Para asegurar la claridad, aquí tienes un desglose detallado:</p>
+                  <ul class='list-disc pl-5 space-y-3 mt-4'>
+                    <li><b>Cuota de Suscripción:</b> Se cobra una única vez y corresponde al 3% + IVA sobre el valor total del capital al que suscribes. Este monto se prorratea (divide) en las primeras cuotas de tu plan para facilitar el pago.</li>
+                    <li><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li>
+                    <li><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de deuda que te queda en el plan. Este seguro protege a tu familia y al grupo en caso de fallecimiento.</li>
+                    <li><b>Comisión de Subasta (Mercado Secundario):</b> Si decides vender o comprar un plan en la subasta, se aplica una comisión del 2% + IVA sobre el valor de la transacción, tanto para el vendedor como para el comprador.</li>
+                  </ul>`
     },
     {
         id: 'adjudication',
         title: "3. Adjudicación y Presentación de Garantías",
-        content: "<p>El sorteo se realiza en vivo y es transmitido a todos los miembros del grupo. El proceso post-adjudicación es el siguiente:</p><ul class='list-disc pl-5 space-y-3 mt-4'><li><b>Aceptación:</b> Tras resultar adjudicado (por sorteo o licitación), el miembro tiene <b>48 horas corridas</b> para aceptar la adjudicación a través de la plataforma.</li><li><b>Presentación de Garantías:</b> Una vez aceptada, dispone de <b>72 horas hábiles</b> para presentar las garantías solicitadas (ej. recibo de sueldo, garantía propietaria o seguro de caución).</li><li><b>Integración de Capital (Licitación):</b> En caso de una adjudicación por licitación, una vez aprobadas las garantías, el miembro dispone de <b>24 horas</b> para la integración del capital licitado.</li></ul><p class='mt-4'>El incumplimiento de estos plazos puede resultar en la pérdida del derecho de adjudicación para el mes en curso.</p>"
+        content: `<p>El sorteo se realiza en vivo y es transmitido a todos los miembros del grupo. El proceso post-adjudicación es el siguiente:</p>
+                  <ul class='list-disc pl-5 space-y-3 mt-4'>
+                    <li><b>Aceptación:</b> Tras resultar adjudicado (por sorteo o licitación), el miembro tiene <b>48 horas corridas</b> para aceptar la adjudicación a través de la plataforma.</li>
+                    <li><b>Presentación de Garantías:</b> Una vez aceptada, dispone de <b>72 horas hábiles</b> para presentar las garantías solicitadas (ej. recibo de sueldo, garantía propietaria o seguro de caución).</li>
+                    <li><b>Integración de Capital (Licitación):</b> En caso de una adjudicación por licitación, una vez aprobadas las garantías, el miembro dispone de <b>24 horas</b> para la integración del capital licitado.</li>
+                  </ul>
+                  <p class='mt-4'>El incumplimiento de estos plazos puede resultar en la pérdida del derecho de adjudicación para el mes en curso.</p>`
     },
     {
         id: 'bid-failure',
         title: "4. Incumplimiento de Licitación Ganadora",
-        content: "Si un miembro gana una licitación pero no integra el monto ofertado en el plazo estipulado, se aplicará una multa del 2% + IVA sobre el valor de la oferta. Esta multa se descontará del capital que el miembro reciba en el momento de una futura adjudicación. Adicionalmente, quedará inhabilitado para participar en licitaciones por los siguientes 5 meses."
+        content: "Si un miembro gana una licitación pero no integra el monto ofertado en el plazo estipulado, se aplicará una multa del 2% + IVA sobre el valor de la oferta. Esta multa se descontará del capital que el miembro reciba en el momento de una futura adjudicación. En caso de que no adjudique a futuro, la multa se retendrá de su liquidación final al darse de baja o subastar su plan. Adicionalmente, quedará inhabilitado para participar en licitaciones por los siguientes 5 meses."
     },
     {
         id: 'late-payment',
@@ -36,7 +48,24 @@ const rules = [
     {
         id: 'auction',
         title: "7. Subasta de Planes (Mercado Secundario)",
-        content: "<p>Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. La comisión por esta operación es del 2% + IVA sobre el valor final de la transacción.</p><div class='mt-4 space-y-4'><div class='space-y-2'><b>Para el vendedor:</b><ul class='list-disc pl-5 mt-2'><li>La comisión se descuenta automáticamente del monto que recibe por la venta de su plan.</li></ul></div><div class='space-y-2'><b>Para el comprador:</b><p>La comisión se puede abonar de dos formas:</p><ol class='list-decimal pl-5 mt-2 space-y-1'><li><b>De contado:</b> Se debita de su Sinergia Wallet junto con el monto de la oferta ganadora.</li><li><b>Financiada:</b> Se prorratea (divide) en las cuotas restantes del plan que ha adquirido.</li></ol></div></div><p class='mt-4'>La plataforma actúa como intermediario para garantizar la seguridad y transparencia de la transacción.</p>"
+        content: `<p>Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. La comisión por esta operación es del 2% + IVA sobre el valor final de la transacción.</p>
+                   <div class='mt-4 space-y-4'>
+                     <div class='space-y-2'>
+                       <b>Para el vendedor:</b>
+                       <ul class='list-disc pl-5 mt-2'>
+                         <li>La comisión se descuenta automáticamente del monto que recibe por la venta de su plan.</li>
+                       </ul>
+                     </div>
+                     <div class='space-y-2'>
+                       <b>Para el comprador:</b>
+                       <p>La comisión se puede abonar de dos formas:</p>
+                       <ol class='list-decimal pl-5 mt-2 space-y-1'>
+                         <li><b>De contado:</b> Se debita de su Sinergia Wallet junto con el monto de la oferta ganadora.</li>
+                         <li><b>Financiada:</b> Se prorratea (divide) en las cuotas restantes del plan que ha adquirido.</li>
+                       </ol>
+                     </div>
+                   </div>
+                   <p class='mt-4'>La plataforma actúa como intermediario para garantizar la seguridad y transparencia de la transacción.</p>`
     },
     {
         id: 'privacy',
