@@ -3,7 +3,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { FileText } from "lucide-react";
+import { FileText, HelpCircle } from "lucide-react";
 
 const rules = [
     {
@@ -105,9 +105,46 @@ const rules = [
     {
         id: 'privacy',
         title: "8. Política de Privacidad y Uso de Datos",
-        content: "Group Dreaming 1.0 se compromete a proteger tu privacidad. Los datos personales recopilados se utilizan exclusivamente para la gestión de la plataforma, verificación de identidad y comunicación. No compartimos tu información con terceros para fines comerciales. Puedes consultar nuestra política de privacidad completa para obtener más detalles sobre cómo manejamos tus datos."
+        content: "Sinergia Capital se compromete a proteger tu privacidad. Los datos personales recopilados se utilizan exclusivamente para la gestión de la plataforma, verificación de identidad y comunicación. No compartimos tu información con terceros para fines comerciales. Puedes consultar nuestra política de privacidad completa para obtener más detalles sobre cómo manejamos tus datos."
     }
-]
+];
+
+const faqs = [
+    {
+        id: 'vs-banco',
+        title: '¿Qué diferencia hay con un crédito bancario?',
+        content: `
+            <ul class='list-disc pl-6 space-y-2 text-muted-foreground'>
+                <li><b>Costo Financiero:</b> Sinergia Capital opera con una <strong>tasa 0% real</strong>. No hay intereses. En un crédito bancario, el Costo Financiero Total (CFT) puede duplicar o triplicar el monto que solicitaste.</li>
+                <li><b>Flexibilidad de Uso:</b> Te entregamos el capital en tu wallet para que lo uses con total libertad. Un banco suele atar el préstamo a un fin específico (ej. comprar un auto determinado) y audita el gasto.</li>
+                <li><b>Requisitos de Acceso:</b> Nuestro sistema es más accesible. Aunque verificamos la solvencia para proteger al grupo, las barreras de entrada son menores que las de los bancos tradicionales.</li>
+            </ul>
+        `
+    },
+    {
+        id: 'vs-plan-ahorro',
+        title: '¿Y con un plan de ahorro tradicional (ej. automotriz)?',
+        content: `
+            <ul class='list-disc pl-6 space-y-2 text-muted-foreground'>
+                <li><b>Naturaleza del Activo:</b> La diferencia fundamental es que nosotros te damos <strong>capital líquido (dinero)</strong>. Un plan de ahorro te entrega un bien (ej. un auto), limitando tu poder de negociación y libertad de elección.</li>
+                <li><b>Costos Ocultos:</b> Los planes tradicionales suelen incluir un "derecho de adjudicación" y gastos de sellado que no son transparentes. En Sinergia Capital, esos costos no existen.</li>
+                <li><b>Flexibilidad de Salida:</b> Si tus planes cambian, puedes vender tu participación en nuestro <strong>mercado secundario (subastas)</strong>. En un plan tradicional, salir anticipadamente suele implicar una gran pérdida de dinero.</li>
+            </ul>
+        `
+    },
+    {
+        id: 'vs-informal',
+        title: '¿Por qué es más seguro que una "tanda" o círculo de ahorro informal?',
+        content: `
+            <ul class='list-disc pl-6 space-y-2 text-muted-foreground'>
+                <li><b>Seguridad Jurídica:</b> Operamos con un <strong>Contrato de Adhesión</strong> y reglas claras. Un círculo informal se basa solo en la confianza, sin respaldo legal si alguien falla.</li>
+                <li><b>Gestión de Incumplimiento:</b> Si un miembro deja de pagar, la plataforma gestiona la situación (ej. subasta forzosa) para asegurar que el grupo no se vea perjudicado. En una tanda, si alguien no paga, el sistema colapsa.</li>
+                <li><b>Garantía de Salida:</b> Nuestra <strong>garantía de venta</strong> en la subasta te asegura que puedes liquidar tu plan incluso si no hay compradores inmediatos. En un círculo informal, no tienes vías de salida seguras.</li>
+                <li><b>Transparencia Total:</b> Todo el proceso es digital y auditable. Los sorteos son transmitidos y los resultados de las licitaciones son públicos para los miembros, eliminando cualquier tipo de desconfianza.</li>
+            </ul>
+        `
+    }
+];
 
 export default function ReglasPage() {
   return (
@@ -148,6 +185,24 @@ export default function ReglasPage() {
             </div>
         </CardFooter>
       </Card>
+       <CardContent className="p-6 pt-10">
+          <div className="flex items-center gap-3 mb-6">
+            <HelpCircle className="h-8 w-8 text-primary" />
+            <h2 className="text-2xl font-headline font-bold text-foreground">Preguntas Frecuentes (FAQ)</h2>
+          </div>
+            <Accordion type="single" collapsible className="w-full">
+                {faqs.map((faq, index) => (
+                    <AccordionItem value={`faq-${index}`} key={faq.id}>
+                        <AccordionTrigger className="font-semibold text-base text-left">{faq.title}</AccordionTrigger>
+                        <AccordionContent>
+                           <div className="prose prose-sm max-w-none text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: faq.content }} />
+                        </AccordionContent>
+                    </AccordionItem>
+                ))}
+            </Accordion>
+        </CardContent>
     </div>
   );
 }
+
+    
