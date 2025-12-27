@@ -72,7 +72,7 @@ export function GroupCard({ group }: GroupCardProps) {
       <CardHeader>
         <div className="flex justify-between items-start">
             <div>
-                <CardTitle className="font-headline text-2xl">USD {capital.toLocaleString('en-US')}</CardTitle>
+                <CardTitle className="font-headline text-2xl">USD {capital.toLocaleString('es-AR')}</CardTitle>
                 <CardDescription className="font-mono text-xs pt-1">GRUPO ID {id}</CardDescription>
             </div>
             <div className="text-right">
@@ -118,7 +118,7 @@ export function GroupCard({ group }: GroupCardProps) {
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 text-muted-foreground" />
-            <span>Cuota promedio: <strong>USD {averageFee.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
+            <span>Cuota promedio: <strong>USD {averageFee.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-muted-foreground" />

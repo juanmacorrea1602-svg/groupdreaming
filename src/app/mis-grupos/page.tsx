@@ -5,7 +5,7 @@ import { DollarSign, Users, Award } from "lucide-react";
 import { getMyGroups } from "@/lib/data";
 
 const formatCurrency = (value: number) => {
-    return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return value.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 
@@ -28,7 +28,7 @@ export default function MisGruposPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">USD {formatCurrency(totalCapital)}</div>
-                    <p className="text-xs text-muted-foreground">de un máximo de USD 150,000</p>
+                    <p className="text-xs text-muted-foreground">de un máximo de USD 150.000</p>
                 </CardContent>
             </Card>
             <Card>

@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 import type { Transaction } from '@/lib/definitions';
 
 const formatCurrency = (value: number) => {
-    return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return value.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 export default function WalletPage() {

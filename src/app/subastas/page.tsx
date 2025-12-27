@@ -72,7 +72,7 @@ export default function SubastasPage() {
                     <div>
                       <Badge variant="secondary" className="mb-2">ID Plan: {plan.plan.orderId}</Badge>
                       <CardTitle className="font-headline text-2xl">
-                        USD {plan.group.capital.toLocaleString('en-US')}
+                        USD {plan.group.capital.toLocaleString('es-AR')}
                       </CardTitle>
                       <CardDescription>
                         Grupo ID {plan.group.id} - {plan.group.term} cuotas
@@ -80,7 +80,7 @@ export default function SubastasPage() {
                     </div>
                     <div className="text-right">
                        <div className="text-sm text-muted-foreground">Oferta actual</div>
-                       <div className="text-2xl font-bold text-primary">USD {plan.currentBid.toLocaleString('en-US')}</div>
+                       <div className="text-2xl font-bold text-primary">USD {plan.currentBid.toLocaleString('es-AR')}</div>
                        <div className="text-xs text-muted-foreground">{plan.bidders} ofertantes</div>
                     </div>
                   </div>
@@ -109,11 +109,11 @@ export default function SubastasPage() {
                   <div className={cn("grid grid-cols-2 md:grid-cols-3 gap-4 text-sm", plan.plan.adjudicationStatus && "pt-4")}>
                       <div className="flex items-center gap-2"><Hourglass className="h-4 w-4 text-muted-foreground" /> <span>Progreso: {monthsElapsed} / {plan.group.term} meses</span></div>
                       <div className="flex items-center gap-2"><FileText className="h-4 w-4 text-muted-foreground" /> <span>{issuedFees} cuotas emitidas</span></div>
-                      <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${Math.round(alicuota).toLocaleString('en-US')}</span></div>
+                      <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${Math.round(alicuota).toLocaleString('es-AR')}</span></div>
                       <TooltipProvider>
                         <Tooltip>
                             <TooltipTrigger asChild>
-                                <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${plan.minPrice.toLocaleString('en-US')}</span></div>
+                                <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${plan.minPrice.toLocaleString('es-AR')}</span></div>
                             </TooltipTrigger>
                             <TooltipContent>
                                 <p>El precio mínimo cubre las deudas pendientes del vendedor.</p>

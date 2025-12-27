@@ -37,7 +37,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { UserCheck } from 'lucide-react';
 
 const formatCurrency = (value: number) => {
-    return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return value.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 
@@ -119,7 +119,7 @@ export default function GroupDetailPage() {
         toast({
             variant: "destructive",
             title: "Límite de capital excedido",
-            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString()}) más este grupo (USD ${group.capital.toLocaleString()}) excede el límite de USD 150,000.`,
+            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR')}) más este grupo (USD ${group.capital.toLocaleString('es-AR')}) excede el límite de USD 150.000.`,
         });
         return false;
     }
@@ -193,7 +193,7 @@ export default function GroupDetailPage() {
     <div className="container mx-auto px-0 space-y-8">
         <div className="flex justify-between items-start">
             <div>
-                 <PageHeader title={`Grupo USD ${group.capital.toLocaleString('en-US')}`} />
+                 <PageHeader title={`Grupo USD ${group.capital.toLocaleString('es-AR')}`} />
                  <span className="font-mono text-xs -mt-8 block text-muted-foreground">ID: {group.id}</span>
             </div>
             <Badge variant="outline" className={`font-semibold text-base mt-4 ${currentStatus.color}`}>
@@ -410,7 +410,7 @@ export default function GroupDetailPage() {
                                     <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
                                         <div className="flex items-center space-x-2">
                                             <RadioGroupItem value="wallet" id="r-wallet" />
-                                            <Label htmlFor="r-wallet">Sinergia Wallet (Saldo disponible: USD 8,500.00)</Label>
+                                            <Label htmlFor="r-wallet">Sinergia Wallet (Saldo disponible: USD 8.500,00)</Label>
                                         </div>
                                         <div className="flex items-center space-x-2">
                                             <RadioGroupItem value="bank" id="r-bank" />

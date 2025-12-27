@@ -63,7 +63,7 @@ export function GroupTable({ groups }: GroupTableProps) {
         toast({
             variant: "destructive",
             title: "Límite de capital excedido",
-            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString()}) más este grupo (USD ${group.capital.toLocaleString()}) excede el límite de USD 150,000.`,
+            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR')}) más este grupo (USD ${group.capital.toLocaleString('es-AR')}) excede el límite de USD 150.000.`,
         });
         return false;
     }
@@ -103,11 +103,11 @@ export function GroupTable({ groups }: GroupTableProps) {
               return (
                 <TableRow key={group.id}>
                   <TableCell className="font-medium">
-                    {group.capital.toLocaleString('en-US')}
+                    {group.capital.toLocaleString('es-AR')}
                   </TableCell>
                   <TableCell>{group.term} cuotas</TableCell>
                   <TableCell>
-                    ${group.averageFee.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    ${group.averageFee.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
@@ -136,13 +136,13 @@ export function GroupTable({ groups }: GroupTableProps) {
             <AlertDialogHeader>
               <AlertDialogTitle>Confirmar Suscripción</AlertDialogTitle>
               <AlertDialogDescription className="space-y-4 pt-2">
-                <p>Para unirte a <strong>Grupo USD {selectedGroup.capital.toLocaleString('en-US')}</strong>, debes tener el monto de la primera cuota (aprox. USD {firstFee.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}) disponible. Una vez que el grupo se complete, el débito se realizará automáticamente.</p>
+                <p>Para unirte a <strong>Grupo USD {selectedGroup.capital.toLocaleString('es-AR')}</strong>, debes tener el monto de la primera cuota (aprox. USD {firstFee.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}) disponible. Una vez que el grupo se complete, el débito se realizará automáticamente.</p>
                 <div className='text-foreground text-left'>
                     <Label className='font-medium'>Seleccionar método de pago para débito automático:</Label>
                     <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
                         <div className="flex items-center space-x-2">
                             <RadioGroupItem value="wallet" id={`r-wallet-table`} />
-                            <Label htmlFor={`r-wallet-table`}>Sinergia Wallet (Saldo disponible: USD 8,500.00)</Label>
+                            <Label htmlFor={`r-wallet-table`}>Sinergia Wallet (Saldo disponible: USD 8.500,00)</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                             <RadioGroupItem value="bank" id={`r-bank-table`} />
