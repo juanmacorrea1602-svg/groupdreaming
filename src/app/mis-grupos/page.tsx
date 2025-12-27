@@ -28,7 +28,7 @@ export default function MisGruposPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">USD {formatCurrency(totalCapital)}</div>
-                    <p className="text-xs text-muted-foreground">de un máximo de USD 200.000</p>
+                    <p className="text-xs text-muted-foreground">de un máximo de USD 150.000</p>
                 </CardContent>
             </Card>
             <Card>
