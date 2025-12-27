@@ -2,7 +2,7 @@
 'use client';
 
 import * as React from 'react';
-import { useState, useEffect } from 'next';
+import { useState, useEffect } from 'react';
 import './globals.css';
 import AppSidebar from '@/components/layout/app-sidebar';
 import Header from '@/components/layout/header';
