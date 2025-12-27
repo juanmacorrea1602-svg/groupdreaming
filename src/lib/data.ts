@@ -100,6 +100,7 @@ const generateBasePayment = (group: Group, feeNumber: number): Omit<FeePayment, 
 
 
 export const generatePaymentsForPlan = (group: Group, plan: Partial<UserPlan> = {}): FeePayment[] => {
+    if (!group) return [];
     const payments: FeePayment[] = [];
     const startDate = new Date(); // Mock start date
     if (group.status === 'Activo' && group.statusDate) {
@@ -146,6 +147,7 @@ export const generatePaymentsForPlan = (group: Group, plan: Partial<UserPlan> = 
 }
 
 export const generateGenericPayments = (group: Group): FeePayment[] => {
+    if (!group) return [];
     const payments: FeePayment[] = [];
     const today = new Date();
 
@@ -185,7 +187,7 @@ const createGroup = (id: string, capital: number, term: number, status: Group['s
 const existingGroups: Group[] = [
   createGroup('2025052200001', 50000, 60, 'Activo', 120, '20/05/2024'),
   createGroup('2025052200002', 25000, 48, 'Abierto', 90, '15/06/2024'),
-  createGroup('2025052200003', 100000, 120, 'Activo', 240, '01/07/2024'),
+  createGroup('2025052200003', 100000, 120, 'Activo', 240, '01/01/2022'),
   createGroup('2025052200005', 75000, 84, 'Activo', 150, '01/01/2023'),
   createGroup('2025052200006', 15000, 36, 'Cerrado', 72, '01/01/2020'),
 ];
@@ -202,7 +204,37 @@ if (group1) {
 const group3 = existingGroups.find(g => g.id === '2025052200003');
 if (group3) {
     group3.adjudicationHistory = [
-        { month: 'Julio 2024', lotteryWinner: 12, bidWinner: 180 }
+        { month: 'enero 2022', lotteryWinner: 12, bidWinner: 180 },
+        { month: 'febrero 2022', lotteryWinner: 19, bidWinner: 201 },
+        { month: 'marzo 2022', lotteryWinner: 55, bidWinner: 3 },
+        { month: 'abril 2022', lotteryWinner: 143, bidWinner: 112 },
+        { month: 'mayo 2022', lotteryWinner: 87, bidWinner: 99 },
+        { month: 'junio 2022', lotteryWinner: 210, bidWinner: 41 },
+        { month: 'julio 2022', lotteryWinner: 6, bidWinner: 17 },
+        { month: 'agosto 2022', lotteryWinner: 93, bidWinner: 50 },
+        { month: 'septiembre 2022', lotteryWinner: 111, bidWinner: 134 },
+        { month: 'octubre 2022', lotteryWinner: 22, bidWinner: 88 },
+        { month: 'noviembre 2022', lotteryWinner: 178, bidWinner: 121 },
+        { month: 'diciembre 2022', lotteryWinner: 4, bidWinner: 230 },
+        { month: 'enero 2023', lotteryWinner: 123, bidWinner: 66 },
+        { month: 'febrero 2023', lotteryWinner: 77, bidWinner: 198 },
+        { month: 'marzo 2023', lotteryWinner: 10, bidWinner: 1 },
+        { month: 'abril 2023', lotteryWinner: 155, bidWinner: 11 },
+        { month: 'mayo 2023', lotteryWinner: 62, bidWinner: 79 },
+        { month: 'junio 2023', lotteryWinner: 199, bidWinner: 212 },
+        { month: 'julio 2023', lotteryWinner: 33, bidWinner: 147 },
+        { month: 'agosto 2023', lotteryWinner: 102, bidWinner: 2 },
+        { month: 'septiembre 2023', lotteryWinner: 8, bidWinner: 91 },
+        { month: 'octubre 2023', lotteryWinner: 136, bidWinner: 222 },
+        { month: 'noviembre 2023', lotteryWinner: 49, bidWinner: 168 },
+        { month: 'diciembre 2023', lotteryWinner: 182, bidWinner: 39 },
+        { month: 'enero 2024', lotteryWinner: 205, bidWinner: 117 },
+        { month: 'febrero 2024', lotteryWinner: 29, bidWinner: 81 },
+        { month: 'marzo 2024', lotteryWinner: 163, bidWinner: 53 },
+        { month: 'abril 2024', lotteryWinner: 9, bidWinner: 188 },
+        { month: 'mayo 2024', lotteryWinner: 115, bidWinner: 233 },
+        { month: 'junio 2024', lotteryWinner: 71, bidWinner: 95 },
+        { month: 'julio 2024', lotteryWinner: 13, bidWinner: 181 }
     ];
 }
 
