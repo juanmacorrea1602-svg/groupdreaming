@@ -396,5 +396,3 @@ export const getPlanDetails = (groupId: string): UserPlan | undefined => {
 export const getCurrentUser = (): User => {
     return currentUser;
 }
-
-    
