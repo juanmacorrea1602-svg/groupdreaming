@@ -11,9 +11,8 @@ import {
 } from '@/components/ui/sidebar';
 import { Home, Users, BarChart, Handshake, UserCircle, LogOut, Rocket, LucideProps, Wallet, Briefcase, Gavel } from 'lucide-react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { useToast } from '@/hooks/use-toast';
-import { signOutUser } from '@/firebase/auth/mutations';
+import { usePathname } from 'next/navigation';
+import { useLogout } from '@/hooks/use-auth-actions';
 
 
 export const DreamingIcon = (props: LucideProps) => (
@@ -51,26 +50,7 @@ const bottomMenuItems = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
-  const router = useRouter();
-  const { toast } = useToast();
-
-  const handleLogout = async () => {
-    try {
-      await signOutUser();
-      router.push('/sobre-nosotros');
-      router.refresh();
-      toast({
-        title: 'Has cerrado sesión',
-        description: 'Vuelve pronto.',
-      });
-    } catch (error) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'No se pudo cerrar la sesión. Inténtalo de nuevo.',
-      });
-    }
-  };
+  const { handleLogout } = useLogout();
 
   return (
     <Sidebar>

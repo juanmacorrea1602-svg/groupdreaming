@@ -15,33 +15,11 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator
 } from '../ui/dropdown-menu';
-import { useRouter } from 'next/navigation';
-import { useToast } from '@/hooks/use-toast';
-import { signOutUser } from '@/firebase/auth/mutations';
+import { useLogout } from '@/hooks/use-auth-actions';
 
 export default function Header() {
   const { isAuthenticated } = useUser();
-  const router = useRouter();
-  const { toast } = useToast();
-
-  const handleLogout = async () => {
-    try {
-      await signOutUser();
-      router.push('/sobre-nosotros');
-      router.refresh();
-      toast({
-        title: 'Has cerrado sesión',
-        description: 'Vuelve pronto.',
-      });
-    } catch (error) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'No se pudo cerrar la sesión. Inténtalo de nuevo.',
-      });
-    }
-  };
-
+  const { handleLogout } = useLogout();
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
