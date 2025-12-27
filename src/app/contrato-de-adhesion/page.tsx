@@ -4,6 +4,29 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
+const definitions = [
+    {
+        term: "Capital Suscripto",
+        definition: "Es el monto total en dólares del financiamiento al que el USUARIO adhiere."
+    },
+    {
+        term: "Plazo",
+        definition: "Es la cantidad total de cuotas mensuales en las que se divide el plan."
+    },
+    {
+        term: "Alícuota Pura",
+        definition: "Es el valor que resulta de dividir el Capital Suscripto por el Plazo. Representa la porción de capital puro dentro de cada cuota."
+    },
+    {
+        term: "Miembros",
+        definition: "Son todos los participantes que conforman un grupo de financiamiento."
+    },
+    {
+        term: "Seguro de Vida",
+        definition: "Es un seguro mensual que cubre el saldo de capital pendiente de pago en caso de fallecimiento del titular."
+    }
+];
+
 const contractClauses = [
     {
         title: "PRIMERA: OBJETO DEL CONTRATO",
@@ -111,6 +134,17 @@ export default function ContratoDeAdhesionPage() {
                 <strong>AVISO IMPORTANTE:</strong> Este documento es un modelo generado por una IA y no constituye asesoramiento legal. Se recomienda encarecidamente que sea revisado por un profesional del derecho para garantizar su validez y adecuación a la legislación vigente.
             </p>
 
+            <div className="space-y-2">
+                <h2 className="text-lg font-headline font-semibold text-foreground !mb-4">DEFINICIONES</h2>
+                <ul className="space-y-3">
+                    {definitions.map((def, index) => (
+                        <li key={index}>
+                            <strong>{def.term}:</strong> {def.definition}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
             {contractClauses.map((clause, index) => (
                 <div key={index} className="space-y-2">
                     <h2 className="text-lg font-headline font-semibold text-foreground !mb-2">{clause.title}</h2>
@@ -127,5 +161,3 @@ export default function ContratoDeAdhesionPage() {
     </div>
   );
 }
-
-    
