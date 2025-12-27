@@ -6,26 +6,34 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { Users, Calendar, Target, Hourglass, Ticket, HandCoins } from 'lucide-react';
+import { Users, Calendar, Target, MoreVertical, HandCoins, Landmark, Hourglass, Ticket, DollarSign, Award } from 'lucide-react';
 import Link from 'next/link';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { isValid, parse, differenceInMonths } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { getMyGroups } from '@/lib/data';
-import { useToast } from '@/hooks/use-toast';
 import { statusConfig } from '@/lib/config';
-
+import { getMyGroups, getPlanDetails } from '@/lib/data';
+import { useToast } from '@/hooks/use-toast';
 
 type GroupCardProps = {
   group: Group;
+  context: 'dashboard' | 'explore';
 };
 
-export function GroupCard({ group }: GroupCardProps) {
+export function GroupCard({ group, context }: GroupCardProps) {
   const { capital, id, status, term, members, totalMembers, statusDate } = group;
   const progress = (members / totalMembers) * 100;
   const currentStatus = statusConfig[status];
   const StatusIcon = currentStatus.icon;
   const myGroups = getMyGroups();
   const { toast } = useToast();
+  const plan = context === 'dashboard' ? getPlanDetails(group.id) : undefined;
+
 
   let termProgress = 0;
   let monthsElapsed = 0;
@@ -71,10 +79,34 @@ export function GroupCard({ group }: GroupCardProps) {
 
 
   const renderActionButtons = () => {
+    if (context === 'explore') {
+        return (
+          <Button asChild className="w-full">
+            <Link href={`/grupos/${id}`} onClick={handleJoinClick}>Ver Detalles y Unirme</Link>
+          </Button>
+        );
+    }
+    
+    // Dashboard context
     return (
-      <Button asChild className="w-full">
-        <Link href={`/grupos/${id}`} onClick={handleJoinClick}>Ver Detalles y Unirme</Link>
-      </Button>
+      <div className="flex items-center gap-2 w-full">
+         <Button asChild variant="outline" className="flex-1">
+          <Link href={`/grupos/${id}`}>Ver Detalle</Link>
+        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <MoreVertical className="h-4 w-4" />
+              <span className="sr-only">Más acciones</span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem disabled={status !== 'Activo' || !!plan?.adjudicationStatus}><HandCoins className="mr-2 h-4 w-4" />Licitar</DropdownMenuItem>
+            <DropdownMenuItem disabled={status !== 'Activo'}><DollarSign className="mr-2 h-4 w-4" />Adelantar Cuotas</DropdownMenuItem>
+            <DropdownMenuItem disabled={status === 'Pendiente' || plan?.acquiredViaAuction || !!plan?.adjudicationStatus}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
     );
   };
 
@@ -86,9 +118,25 @@ export function GroupCard({ group }: GroupCardProps) {
                 <CardTitle className="font-headline text-2xl">USD {capital.toLocaleString('es-AR')}</CardTitle>
                 <CardDescription className="font-mono text-xs pt-1">GRUPO ID {id}</CardDescription>
             </div>
-            <Badge variant="outline" className={`font-semibold ${currentStatus.color} border-current`}>
-                <StatusIcon className="mr-2 h-4 w-4" /> {status}
-            </Badge>
+            <div className="text-right">
+                <Badge variant="outline" className={`font-semibold ${currentStatus.color} border-current`}>
+                    <StatusIcon className="mr-2 h-4 w-4" /> {status}
+                </Badge>
+                {plan?.adjudicationStatus && (
+                     <TooltipProvider>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <div className="flex items-center justify-end mt-2 text-green-600">
+                                    <Award className="h-5 w-5" />
+                                </div>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>Adjudicado por {plan.adjudicationMethod}</p>
+                            </TooltipContent>
+                        </Tooltip>
+                    </TooltipProvider>
+                )}
+            </div>
         </div>
       </CardHeader>
       <CardContent className="flex-grow space-y-4">
