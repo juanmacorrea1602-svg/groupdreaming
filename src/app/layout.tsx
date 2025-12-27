@@ -7,7 +7,6 @@ import './globals.css';
 import AppSidebar from '@/components/layout/app-sidebar';
 import Header from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
-import SupportChatbot from '@/components/features/support-chatbot';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { useUser } from '@/hooks/use-user';
 
@@ -55,13 +54,3 @@ export default function RootLayout({
               <Header />
               <main className="flex-1 p-8">
                 {children}
-              </main>
-            </div>
-          </div>
-          <SupportChatbot />
-          <Toaster />
-        </SidebarProvider>
-      </body>
-    </html>
-  );
-}
