@@ -123,15 +123,22 @@ export default function ReglasPage() {
             </Accordion>
         </CardContent>
         <CardFooter className="flex-col items-start gap-4 p-6 bg-muted/50">
-            <h3 className="font-headline text-lg font-semibold">Contrato de Adhesión</h3>
+            <h3 className="font-headline text-lg font-semibold">Documentación Legal</h3>
             <p className="text-sm text-muted-foreground">
-                Al unirte a un grupo, aceptas los términos y condiciones completos de la plataforma. Te recomendamos leer el contrato de adhesión completo para entender tus derechos y obligaciones.
+                Al unirte a un grupo, aceptas los términos de la plataforma. Te recomendamos leer la documentación completa para entender tus derechos y obligaciones.
             </p>
-            <Button asChild>
-                <Link href="/contrato-de-adhesion">
-                    <FileText className="mr-2 h-4 w-4" /> Ver Contrato de Adhesión Completo
-                </Link>
-            </Button>
+            <div className="flex gap-4">
+                <Button asChild>
+                    <Link href="/contrato-de-adhesion">
+                        <FileText className="mr-2 h-4 w-4" /> Ver Contrato de Adhesión
+                    </Link>
+                </Button>
+                 <Button asChild variant="outline">
+                    <Link href="/politica-de-privacidad">
+                        <FileText className="mr-2 h-4 w-4" /> Ver Política de Privacidad
+                    </Link>
+                </Button>
+            </div>
         </CardFooter>
       </Card>
     </div>
