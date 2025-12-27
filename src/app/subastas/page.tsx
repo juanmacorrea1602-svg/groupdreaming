@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from "react";
@@ -100,6 +101,14 @@ export default function SubastasPage() {
             description: `Has ofertado USD ${formatCurrency(bidAmount)} por el plan ${selectedPlan.plan.orderId}.`,
         });
     }
+     // Simulate being outbid after a few seconds
+    setTimeout(() => {
+        toast({
+            variant: "destructive",
+            title: "¡Tu oferta ha sido superada!",
+            description: `Alguien ha ofertado más en la subasta del plan #${selectedPlan.plan.orderId}.`,
+        });
+    }, 10000);
     setSelectedPlan(null);
   }
 
@@ -318,3 +327,5 @@ export default function SubastasPage() {
     </div>
   );
 }
+
+    

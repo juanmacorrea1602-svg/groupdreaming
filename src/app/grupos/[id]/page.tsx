@@ -84,7 +84,10 @@ export default function GroupDetailPage() {
   const advancedFinalAmount = advancedTotalOriginal - advancedTotalDiscount;
 
   const handleDownloadReceipt = (fee: FeePayment) => {
-    alert(`Descargando recibo para la cuota #${fee.feeNumber}... (funcionalidad simulada)`);
+    toast({
+        title: 'Recibo generado',
+        description: `Se ha generado el recibo para la cuota #${fee.feeNumber}.`,
+    });
   };
 
   const getAdjudicationMonths = () => {
@@ -133,7 +136,7 @@ export default function GroupDetailPage() {
     // For now, we just simulate success and navigate.
     toast({
         title: "¡Suscripción confirmada!",
-        description: `Te has unido al grupo ${group.id}. La primera cuota se debitará cuando el grupo se active desde ${paymentMethod === 'wallet' ? 'tu Sinergia Wallet' : 'tu cuenta bancaria'}.`,
+        description: `Te has unido al grupo ${group.id}. Cuando el grupo se complete, recibirás una notificación.`,
     });
     router.push('/?newGroupId=' + group.id); // A real app would update state, not just navigate
     
@@ -160,6 +163,14 @@ export default function GroupDetailPage() {
             description: `Has ofertado ${bidInstallments[0]} cuotas por un total de USD ${formatCurrency(bidAmount)}. ¡Mucha suerte!`,
         });
     }
+    // Simulate being outbid after a few seconds
+    setTimeout(() => {
+        toast({
+            variant: "destructive",
+            title: "¡Tu oferta ha sido superada!",
+            description: `Alguien ha ofertado más de ${bidInstallments[0]} cuotas en el Grupo ${group.id}.`,
+        });
+    }, 8000);
   }
   
   const handleFeeSelection = (feeNumber: number, checked: boolean | 'indeterminate') => {
@@ -182,7 +193,7 @@ export default function GroupDetailPage() {
 
       toast({
           title: "Pago adelantado procesado",
-          description: `Se ha procesado el pago de ${selectedFees.length} cuota(s) por un total de USD ${formatCurrency(advancedFinalAmount)}.`,
+          description: `Se ha procesado el débito de ${selectedFees.length} cuota(s) por un total de USD ${formatCurrency(advancedFinalAmount)}.`,
       });
       setSelectedFees([]);
   }
@@ -208,6 +219,13 @@ export default function GroupDetailPage() {
   const bidButton = (
       <Button disabled={isBidDisabled}><HandCoins className="mr-2 h-4 w-4" /> Licitar</Button>
   );
+  
+  const handleApproveGuarantee = () => {
+    toast({
+        title: "¡Felicitaciones! Garantía Aprobada",
+        description: `Has sido adjudicado en el grupo ${group.id}. El capital está disponible en tu wallet.`
+    })
+  }
 
   return (
     <div className="container mx-auto px-0 space-y-8">
@@ -435,6 +453,9 @@ export default function GroupDetailPage() {
                                     )}
                                 </Tooltip>
                             </TooltipProvider>
+                             {plan?.adjudicationStatus === 'Pendiente de Garantía' && (
+                                <Button onClick={handleApproveGuarantee} className="bg-green-600 hover:bg-green-700">Aprobar Garantía (Sim)</Button>
+                            )}
                         </div>
                     </CardContent>
                 </Card>
@@ -673,5 +694,7 @@ export default function GroupDetailPage() {
     </div>
   );
 }
+
+    
 
     
