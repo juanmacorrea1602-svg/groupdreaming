@@ -143,6 +143,20 @@ const faqs = [
                 <li><b>Transparencia Total:</b> Todo el proceso es digital y auditable. Los sorteos son transmitidos y los resultados de las licitaciones son públicos para los miembros, eliminando cualquier tipo de desconfianza.</li>
             </ul>
         `
+    },
+    {
+        id: 'profitability',
+        title: '¿Cómo es rentable el sistema si no cobra intereses?',
+        content: `
+            <p class='text-muted-foreground'>El modelo de negocio es sostenible gracias a una estructura de comisiones transparente que cubre los costos operativos, el desarrollo de la plataforma y la gestión de riesgos. Las principales fuentes de ingresos son:</p>
+            <ul class='list-disc pl-6 space-y-2 text-muted-foreground mt-4'>
+                <li><strong>Gastos Administrativos Mensuales:</strong> Un 10% (+ IVA) sobre la alícuota pura de cada cuota. Es el ingreso principal que sostiene la operación diaria.</li>
+                <li><strong>Derecho de Suscripción:</strong> Un 3% (+ IVA) sobre el capital total, que cubre los costos iniciales de incorporación y estructuración del grupo.</li>
+                <li><strong>Comisiones del Mercado Secundario:</strong> Un 2% (+ IVA) para el comprador y un 2% (+ IVA) para el vendedor en cada transacción de subasta, incentivando un mercado líquido.</li>
+                <li><strong>Penalidades y Cargos por Gestión:</strong> Multas por incumplimiento de licitación o por la rescisión anticipada de un plan, que cubren los costos administrativos de dichas gestiones.</li>
+            </ul>
+            <p class="text-muted-foreground mt-4">Estos ingresos permiten que la plataforma ofrezca una tasa de interés 0% sobre el capital y financie servicios clave, como la <strong>garantía de venta</strong> en las subastas.</p>
+        `
     }
 ];
 
@@ -190,7 +204,7 @@ export default function ReglasPage() {
             <HelpCircle className="h-8 w-8 text-primary" />
             <h2 className="text-2xl font-headline font-bold text-foreground">Preguntas Frecuentes (FAQ)</h2>
           </div>
-            <Accordion type="single" collapsible className="w-full">
+            <Accordion type="single" collapsible className="w-full" defaultValue="faq-3">
                 {faqs.map((faq, index) => (
                     <AccordionItem value={`faq-${index}`} key={faq.id}>
                         <AccordionTrigger className="font-semibold text-base text-left">{faq.title}</AccordionTrigger>
@@ -204,5 +218,3 @@ export default function ReglasPage() {
     </div>
   );
 }
-
-    
