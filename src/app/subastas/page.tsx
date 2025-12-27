@@ -6,9 +6,8 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BarChart, Calendar, Tag, Users as UsersIcon, Hourglass, FileText, DollarSign, Trophy, ShieldCheck, CalendarClock, User, AlertTriangle, Bot } from "lucide-react";
-import Link from "next/link";
-import { differenceInMonths, parse, isValid, differenceInDays, addDays } from 'date-fns';
+import { ArrowRight, Calendar, Tag, Users as UsersIcon, Hourglass, FileText, DollarSign, Trophy, ShieldCheck, CalendarClock, User, AlertTriangle, Bot } from "lucide-react";
+import { differenceInMonths, parse, isValid, differenceInDays } from 'date-fns';
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -17,62 +16,9 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
-import type { AuctionPlan, User, Group, UserPlan, FeePayment } from "@/lib/definitions";
+import type { AuctionPlan } from "@/lib/definitions";
 import { formatCurrency } from "@/lib/utils";
-
-// Mock data generation
-const mockUsers: User[] = [
-    { id: 'user-abc', name: 'Vendedor Anónimo 1', avatarUrl: '', wallet: { balance: 0, transactions: [], autoDebit: { enabled: true, paymentMethod: 'wallet' } } },
-    { id: 'user-def', name: 'Vendedor Anónimo 2', avatarUrl: '', wallet: { balance: 0, transactions: [], autoDebit: { enabled: true, paymentMethod: 'wallet' } }, hasDefaultedOnBid: true },
-    { id: 'user-ghi', name: 'Vendedor Anónimo 3', avatarUrl: '', wallet: { balance: 0, transactions: [], autoDebit: { enabled: true, paymentMethod: 'wallet' } } },
-];
-
-const mockGroups: Group[] = [
-    { id: 'GR-001', capital: 50000, term: 60, status: 'Activo', statusDate: '01/01/2024', members: 120, totalMembers: 120, averageFee: 985.50 },
-    { id: 'GR-004', capital: 75000, term: 50, status: 'Activo', statusDate: '15/03/2024', members: 100, totalMembers: 100, averageFee: 1750.00 },
-];
-
-const mockPlans: UserPlan[] = [
-    { orderId: 42, groupId: 'GR-001', userId: 'user-abc', payments: Array(12).fill(0).map((_, i) => ({ feeNumber: i + 1, status: 'Pagado' } as FeePayment)), adjudicationStatus: 'Adjudicado', adjudicationMethod: 'Sorteo', adjudicationDate: '10/05/2024' },
-    { orderId: 88, groupId: 'GR-004', userId: 'user-def', payments: Array(5).fill(0).map((_, i) => ({ feeNumber: i + 1, status: 'Pagado' } as FeePayment)), adjudicationStatus: 'Pendiente de Garantía', adjudicationMethod: 'Licitación', adjudicationDate: '20/06/2024' },
-    { orderId: 23, groupId: 'GR-001', userId: 'user-ghi', payments: Array(8).fill(0).map((_, i) => ({ feeNumber: i + 1, status: 'Pagado' } as FeePayment)) },
-];
-
-const auctionPlans: AuctionPlan[] = [
-    {
-        id: 'AUC-001',
-        plan: mockPlans[0],
-        group: mockGroups[0],
-        sellerId: mockUsers[0].id,
-        minPrice: 12000,
-        maxPrice: 40000,
-        currentBid: 14500,
-        bidders: 8,
-        endDate: addDays(new Date(), 1)
-    },
-    {
-        id: 'AUC-002',
-        plan: mockPlans[1],
-        group: mockGroups[1],
-        sellerId: mockUsers[1].id,
-        minPrice: 8000,
-        maxPrice: 60000,
-        currentBid: 9200,
-        bidders: 5,
-        endDate: addDays(new Date(), 2)
-    },
-    {
-        id: 'AUC-003',
-        plan: mockPlans[2],
-        group: mockGroups[0],
-        sellerId: mockUsers[2].id,
-        minPrice: 7500,
-        maxPrice: 45000,
-        currentBid: 7500,
-        bidders: 0,
-        endDate: addDays(new Date(), 1)
-    }
-];
+import { auctionPlans, mockUsers } from "@/lib/data";
 
 export default function SubastasPage() {
   const { toast } = useToast();
@@ -374,3 +320,4 @@ export default function SubastasPage() {
     </div>
   );
 }
+

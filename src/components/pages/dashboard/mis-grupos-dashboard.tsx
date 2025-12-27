@@ -18,29 +18,13 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { isValid, parse, differenceInMonths } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import type { Group, UserPlan } from '@/lib/definitions';
+import type { Group } from '@/lib/definitions';
 import { statusConfig } from '@/lib/definitions';
-
-// Mock data generation - In a real app, this would come from an API
-const generateMockGroups = (): Group[] => [
-    { id: 'GR-001', capital: 50000, term: 60, status: 'Activo', statusDate: '01/01/2024', members: 120, totalMembers: 120, averageFee: 985.50 },
-    { id: 'GR-002', capital: 20000, term: 48, status: 'Pendiente', statusDate: '01/06/2024', members: 90, totalMembers: 96, averageFee: 490.25 },
-    { id: 'GR-003', capital: 100000, term: 60, status: 'Cerrado', statusDate: '01/12/2023', members: 120, totalMembers: 120, averageFee: 1950.00 },
-    { id: 'GR-004', capital: 75000, term: 50, status: 'Activo', statusDate: '15/03/2024', members: 100, totalMembers: 100, averageFee: 1750.00 },
-];
-
-const generateMockPlanDetails = (groupId: string): UserPlan | undefined => {
-    const plans: { [key: string]: UserPlan } = {
-        'GR-001': { orderId: 42, groupId: 'GR-001', userId: 'user-123', payments: [], adjudicationStatus: 'Adjudicado', adjudicationMethod: 'Sorteo' },
-        'GR-002': { orderId: 15, groupId: 'GR-002', userId: 'user-123', payments: [] },
-        'GR-004': { orderId: 88, groupId: 'GR-004', userId: 'user-123', payments: [] },
-    };
-    return plans[groupId];
-};
+import { allGroups, allPlans } from '@/lib/data';
 
 export function MisGruposDashboard() {
   const [showClosed, setShowClosed] = useState(true);
-  const myGroups = generateMockGroups();
+  const myGroups = allGroups; // In a real app, this would be filtered by user
 
   const filteredGroups = showClosed ? myGroups : myGroups.filter(g => g.status !== 'Cerrado');
 
@@ -67,7 +51,7 @@ export function MisGruposDashboard() {
       {filteredGroups.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredGroups.map(group => {
-            const plan = generateMockPlanDetails(group.id);
+            const plan = allPlans[group.id];
             const { capital, id, status, term, members, totalMembers, statusDate, averageFee } = group;
             const progress = (members / totalMembers) * 100;
             const currentStatus = statusConfig[status];
@@ -205,3 +189,4 @@ export function MisGruposDashboard() {
     </>
   );
 }
+

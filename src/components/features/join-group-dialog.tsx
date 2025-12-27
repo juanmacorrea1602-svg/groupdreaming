@@ -16,6 +16,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import { allGroups } from '@/lib/data';
 
 interface JoinGroupDialogProps {
     group: Group;
@@ -29,10 +30,9 @@ export function JoinGroupDialog({ group, children, onJoinSuccess }: JoinGroupDia
     const [paymentMethod, setPaymentMethod] = useState("wallet");
 
     const handleJoinAttempt = () => {
-        // Here you would fetch the user's current groups and capital
-        const myGroups: Group[] = []; // Mocked for now
-        const activeGroups = myGroups.filter(g => g.status !== 'Cerrado');
-        const activeGroupsCount = activeGroups.length;
+        // In a real app, this would come from an API
+        const myGroups = allGroups.filter(g => ['Activo', 'Pendiente'].includes(g.status) && ['GR-001', 'GR-002', 'GR-004'].includes(g.id));
+        const activeGroupsCount = myGroups.length;
 
         if (activeGroupsCount >= 5) {
             toast({
@@ -43,7 +43,7 @@ export function JoinGroupDialog({ group, children, onJoinSuccess }: JoinGroupDia
             return;
         }
 
-        const totalCapital = activeGroups.reduce((sum, g) => sum + g.capital, 0);
+        const totalCapital = myGroups.reduce((sum, g) => sum + g.capital, 0);
         const newTotalCapital = totalCapital + group.capital;
 
         if (newTotalCapital > 200000) {
@@ -100,3 +100,4 @@ export function JoinGroupDialog({ group, children, onJoinSuccess }: JoinGroupDia
         </AlertDialog>
     )
 }
+

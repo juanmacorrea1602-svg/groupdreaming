@@ -7,10 +7,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Clock, CheckCircle, Users, Calendar, Target, Award, Ticket, ShieldQuestion, CircleSlash, Eye, Bot, AlertTriangle, PlayCircle } from 'lucide-react';
-import type { FeePayment, Group, UserPlan, AdjudicationHistory } from '@/lib/definitions';
+import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Users, Calendar, Target, Award, Ticket, ShieldQuestion, Eye, Bot, AlertTriangle } from 'lucide-react';
+import type { FeePayment, Group, UserPlan } from '@/lib/definitions';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { format, isValid, parse, subMonths, addMonths } from 'date-fns';
+import { format, isValid, parse } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import {
@@ -35,54 +35,7 @@ import { Label } from '@/components/ui/label';
 import { JoinGroupDialog } from '@/components/features/join-group-dialog';
 import { formatCurrency } from '@/lib/utils';
 import { statusConfig } from '@/lib/definitions';
-
-// Mock data generation
-const allGroups: Group[] = [
-    { id: 'GR-001', capital: 50000, term: 60, status: 'Activo', statusDate: '01/01/2024', members: 120, totalMembers: 120, averageFee: 985.50, adjudicationHistory: generateAdjudicationHistory('01/01/2024', 6) },
-    { id: 'GR-002', capital: 20000, term: 48, status: 'Pendiente', statusDate: '01/06/2024', members: 90, totalMembers: 96, averageFee: 490.25 },
-    { id: 'GR-003', capital: 100000, term: 60, status: 'Cerrado', statusDate: '01/12/2023', members: 120, totalMembers: 120, averageFee: 1950.00 },
-    { id: 'GR-004', capital: 75000, term: 50, status: 'Activo', statusDate: '15/03/2024', members: 100, totalMembers: 100, averageFee: 1750.00, adjudicationHistory: generateAdjudicationHistory('15/03/2024', 4) },
-    { id: 'GR-005', capital: 10000, term: 24, status: 'Abierto', statusDate: '01/07/2024', members: 10, totalMembers: 48, averageFee: 510.00 },
-];
-
-const allPlans: { [key: string]: UserPlan } = {
-    'GR-001': { orderId: 42, groupId: 'GR-001', userId: 'user-123', payments: generatePayments(60, 50000, 6), adjudicationStatus: 'Adjudicado', adjudicationMethod: 'Sorteo' },
-    'GR-002': { orderId: 15, groupId: 'GR-002', userId: 'user-123', payments: generatePayments(48, 20000, 0) },
-    'GR-004': { orderId: 88, groupId: 'GR-004', userId: 'user-123', payments: generatePayments(50, 75000, 4), adjudicationStatus: 'Pendiente de Garantía', adjudicationMethod: 'Licitación' },
-};
-
-function generatePayments(term: number, capital: number, paidCount: number): FeePayment[] {
-    const alicuota = capital / term;
-    return Array.from({ length: term }, (_, i) => {
-        const feeNumber = i + 1;
-        const date = format(addMonths(new Date(2024, 0, 15), i), 'dd/MM/yyyy');
-        const status = i < paidCount ? 'Pagado' : 'Pendiente';
-        const gastosAdmin = alicuota * 0.1;
-        const seguroVida = (capital - (i * alicuota)) * 0.0009;
-        const suscripcion = i < term * 0.25 ? (capital * 0.03) / (term * 0.25) : 0;
-        const total = alicuota + gastosAdmin + seguroVida + suscripcion;
-        return { feeNumber, date, status, alicuota, gastosAdmin, seguroVida, suscripcion, total };
-    });
-}
-
-function generateAdjudicationHistory(startDateStr: string, months: number): AdjudicationHistory[] {
-    const startDate = parse(startDateStr, 'dd/MM/yyyy', new Date());
-    return Array.from({ length: months }, (_, i) => {
-        const monthDate = addMonths(startDate, i);
-        return {
-            month: format(monthDate, 'MMMM yyyy', { locale: es }),
-            lotteryWinner: Math.floor(Math.random() * 120) + 1,
-            lotterySubstitute1: Math.floor(Math.random() * 120) + 1,
-            lotterySubstitute2: Math.floor(Math.random() * 120) + 1,
-            bidWinner: Math.floor(Math.random() * 120) + 1,
-            bidSubstitute: Math.floor(Math.random() * 120) + 1,
-        };
-    });
-}
-
-function generateGenericPayments(group: Group): FeePayment[] {
-    return generatePayments(group.term, group.capital, 0);
-}
+import { allGroups, allPlans, generateGenericPayments } from '@/lib/data';
 
 
 export default function GroupDetailPage() {
@@ -746,3 +699,4 @@ export default function GroupDetailPage() {
     </div>
   );
 }
+
