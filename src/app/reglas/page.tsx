@@ -110,57 +110,6 @@ const rules = [
     }
 ];
 
-const faqs = [
-    {
-        id: 'vs-banco',
-        title: '¿Qué diferencia hay con un crédito bancario?',
-        content: `
-            <ul class='list-disc pl-6 space-y-2 text-muted-foreground'>
-                <li><b>Costo Financiero:</b> Group Dreaming opera con una <strong>tasa 0% real</strong>. No hay intereses. En un crédito bancario, el Costo Financiero Total (CFT) puede duplicar o triplicar el monto que solicitaste.</li>
-                <li><b>Flexibilidad de Uso:</b> Te entregamos el capital en tu wallet para que lo uses con total libertad. Un banco suele atar el préstamo a un fin específico (ej. comprar un auto determinado) y audita el gasto.</li>
-                <li><b>Requisitos de Acceso:</b> Nuestro sistema es más accesible. Aunque verificamos la solvencia para proteger al grupo, las barreras de entrada son menores que las de los bancos tradicionales.</li>
-            </ul>
-        `
-    },
-    {
-        id: 'vs-plan-ahorro',
-        title: '¿Y con un plan de ahorro tradicional (ej. automotriz)?',
-        content: `
-            <ul class='list-disc pl-6 space-y-2 text-muted-foreground'>
-                <li><b>Naturaleza del Activo:</b> La diferencia fundamental es que nosotros te damos <strong>capital líquido (dinero)</strong>. Un plan de ahorro te entrega un bien (ej. un auto), limitando tu poder de negociación y libertad de elección.</li>
-                <li><b>Costos Ocultos:</b> Los planes tradicionales suelen incluir un "derecho de adjudicación" y gastos de sellado que no son transparentes. En Group Dreaming, esos costos no existen.</li>
-                <li><b>Flexibilidad de Salida:</b> Si tus planes cambian, puedes vender tu participación en nuestro <strong>mercado secundario (subastas)</strong>. En un plan tradicional, salir anticipadamente suele implicar una gran pérdida de dinero.</li>
-            </ul>
-        `
-    },
-    {
-        id: 'vs-informal',
-        title: '¿Por qué es más seguro que una "tanda" o círculo de ahorro informal?',
-        content: `
-            <ul class='list-disc pl-6 space-y-2 text-muted-foreground'>
-                <li><b>Seguridad Jurídica:</b> Operamos con un <strong>Contrato de Adhesión</strong> y reglas claras. Un círculo informal se basa solo en la confianza, sin respaldo legal si alguien falla.</li>
-                <li><b>Gestión de Incumplimiento:</b> Si un miembro deja de pagar, la plataforma gestiona la situación (ej. subasta forzosa) para asegurar que el grupo no se vea perjudicado. En una tanda, si alguien no paga, el sistema colapsa.</li>
-                <li><b>Garantía de Salida:</b> Nuestra <strong>garantía de venta</strong> en la subasta te asegura que puedes liquidar tu plan incluso si no hay compradores inmediatos. En un círculo informal, no tienes vías de salida seguras.</li>
-                <li><b>Transparencia Total:</b> Todo el proceso es digital y auditable. Los sorteos son transmitidos y los resultados de las licitaciones son públicos para los miembros, eliminando cualquier tipo de desconfianza.</li>
-            </ul>
-        `
-    },
-    {
-        id: 'profitability',
-        title: '¿Cómo es rentable el sistema si no cobra intereses?',
-        content: `
-            <p class='text-muted-foreground'>El modelo de negocio es sostenible gracias a una estructura de comisiones transparente que cubre los costos operativos, el desarrollo de la plataforma y la gestión de riesgos. Las principales fuentes de ingresos son:</p>
-            <ul class='list-disc pl-6 space-y-2 text-muted-foreground mt-4'>
-                <li><strong>Gastos Administrativos Mensuales:</strong> Un 10% (+ IVA) sobre la alícuota pura de cada cuota. Es el ingreso principal que sostiene la operación diaria.</li>
-                <li><strong>Derecho de Suscripción:</strong> Un 3% (+ IVA) sobre el capital total, que cubre los costos iniciales de incorporación y estructuración del grupo.</li>
-                <li><strong>Comisiones del Mercado Secundario:</strong> Un 2% (+ IVA) para el comprador y un 2% (+ IVA) para el vendedor en cada transacción de subasta, incentivando un mercado líquido.</li>
-                <li><strong>Penalidades y Cargos por Gestión:</strong> Multas por incumplimiento de licitación o por la rescisión anticipada de un plan, que cubren los costos administrativos de dichas gestiones.</li>
-            </ul>
-            <p class="text-muted-foreground mt-4">Estos ingresos permiten que la plataforma ofrezca una tasa de interés 0% sobre el capital y financie servicios clave, como la <strong>garantía de venta</strong> en las subastas.</p>
-        `
-    }
-];
-
 export default function ReglasPage() {
   return (
     <div className="container mx-auto px-0 max-w-4xl">
@@ -200,22 +149,8 @@ export default function ReglasPage() {
             </div>
         </CardFooter>
       </Card>
-       <CardContent className="p-6 pt-10">
-          <div className="flex items-center gap-3 mb-6">
-            <HelpCircle className="h-8 w-8 text-primary" />
-            <h2 className="text-2xl font-headline font-bold text-foreground">Preguntas Frecuentes (FAQ)</h2>
-          </div>
-            <Accordion type="single" collapsible className="w-full" defaultValue="faq-3">
-                {faqs.map((faq, index) => (
-                    <AccordionItem value={`faq-${index}`} key={faq.id}>
-                        <AccordionTrigger className="font-semibold text-base text-left">{faq.title}</AccordionTrigger>
-                        <AccordionContent>
-                           <div className="prose prose-sm max-w-none text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: faq.content }} />
-                        </AccordionContent>
-                    </AccordionItem>
-                ))}
-            </Accordion>
-        </CardContent>
     </div>
   );
 }
+
+    
