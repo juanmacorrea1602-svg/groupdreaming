@@ -1,4 +1,5 @@
-import { TrendingUp, BadgePercent, Zap, PiggyBank, Rocket, Lightbulb, Scale, ShieldCheck } from 'lucide-react';
+
+import { TrendingUp, BadgePercent, Zap, PiggyBank, Rocket, Lightbulb, Scale, ShieldCheck, Network } from 'lucide-react';
 
 export const benefits = [
     {
@@ -17,9 +18,14 @@ export const benefits = [
         description: "Ahorras y te capitalizas en una moneda fuerte, protegiendo tu inversión de la devaluación."
     },
     {
+        icon: Network,
+        title: "Integración Ágil",
+        description: "Gracias a nuestro alcance, los grupos se completan rápidamente para que puedas acceder a tu capital sin largas esperas."
+    },
+    {
         icon: ShieldCheck,
         title: "Estructura y Confianza",
-        description: "A diferencia de círculos informales, operamos con reglas claras y un sistema que garantiza el cumplimiento, dándote seguridad para grandes metas."
+        description: "A diferencia de círculos informales, operamos con reglas claras y un sistema que garantiza el cumplimiento."
     }
 ];
 
@@ -50,7 +56,7 @@ export const testimonials = [
     {
         name: "Carla R.",
         project: "Lanzó su marca de ropa",
-        quote: "Gracias a Group Dreaming 1.0 pude obtener el capital que necesitaba para comprar las telas y máquinas para mi emprendimiento. ¡Sin los intereses de un banco, todo fue más fácil!",
+        quote: "Gracias a Group Dreaming pude obtener el capital que necesitaba para comprar las telas y máquinas para mi emprendimiento. ¡Sin los intereses de un banco, todo fue más fácil!",
         avatarUrl: "https://picsum.photos/seed/110/100/100"
     },
     {
@@ -62,7 +68,7 @@ export const testimonials = [
     {
         name: "Sofía y Leo",
         project: "Se fueron de viaje",
-        quote: "Nuestro sueño era recorrer el sudeste asiático. Un banco jamás nos hubiera dado un préstamo para eso. ¡Group Dreaming 1.0 lo hizo posible!",
+        quote: "Nuestro sueño era recorrer el sudeste asiático. Un banco jamás nos hubiera dado un préstamo para eso. ¡Group Dreaming lo hizo posible!",
         avatarUrl: "https://picsum.photos/seed/112/100/100"
     }
 ]
