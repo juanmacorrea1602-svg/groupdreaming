@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { Users, Calendar, Target, MoreVertical, HandCoins, Landmark, Hourglass, Ticket, DollarSign } from 'lucide-react';
+import { Users, Calendar, Target, MoreVertical, HandCoins, Landmark, Hourglass, Ticket, DollarSign, Award } from 'lucide-react';
 import Link from 'next/link';
 import {
   DropdownMenu,
@@ -16,6 +16,7 @@ import {
 import { isValid, parse, differenceInMonths } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { statusConfig } from '@/lib/config';
+import { getPlanDetails } from '@/lib/data';
 
 type GroupCardProps = {
   group: Group;
@@ -26,6 +27,7 @@ export function GroupCard({ group }: GroupCardProps) {
   const progress = (members / totalMembers) * 100;
   const currentStatus = statusConfig[status];
   const StatusIcon = currentStatus.icon;
+  const plan = getPlanDetails(group.id);
 
   let termProgress = 0;
   let monthsElapsed = 0;
@@ -56,9 +58,9 @@ export function GroupCard({ group }: GroupCardProps) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem disabled={status !== 'Activo'}><HandCoins className="mr-2 h-4 w-4" />Licitar</DropdownMenuItem>
+            <DropdownMenuItem disabled={status !== 'Activo' || !!plan?.adjudicationStatus}><HandCoins className="mr-2 h-4 w-4" />Licitar</DropdownMenuItem>
             <DropdownMenuItem disabled={status !== 'Activo'}><DollarSign className="mr-2 h-4 w-4" />Adelantar Cuotas</DropdownMenuItem>
-            <DropdownMenuItem disabled={status === 'Pendiente'}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
+            <DropdownMenuItem disabled={status === 'Pendiente' || plan?.acquiredViaAuction}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -73,9 +75,25 @@ export function GroupCard({ group }: GroupCardProps) {
                 <CardTitle className="font-headline text-2xl">USD {capital.toLocaleString('en-US')}</CardTitle>
                 <CardDescription className="font-mono text-xs pt-1">GRUPO ID {id}</CardDescription>
             </div>
-            <Badge variant="outline" className={`font-semibold ${currentStatus.color} border-current`}>
-                <StatusIcon className="mr-2 h-4 w-4" /> {status}
-            </Badge>
+            <div className="text-right">
+                <Badge variant="outline" className={`font-semibold ${currentStatus.color} border-current`}>
+                    <StatusIcon className="mr-2 h-4 w-4" /> {status}
+                </Badge>
+                {plan?.adjudicationStatus && (
+                     <TooltipProvider>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <div className="flex items-center justify-end mt-2 text-green-600">
+                                    <Award className="h-5 w-5" />
+                                </div>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>Adjudicado por {plan.adjudicationMethod}</p>
+                            </TooltipContent>
+                        </Tooltip>
+                    </TooltipProvider>
+                )}
+            </div>
         </div>
       </CardHeader>
       <CardContent className="flex-grow space-y-4">
