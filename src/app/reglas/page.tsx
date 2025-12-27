@@ -91,7 +91,7 @@ const rules = [
                        <ul class='list-disc pl-6 mt-2 space-y-2'>
                          <li>La comisión del comprador (2% + IVA) se descontará del capital que reciba al momento de resultar adjudicado en el futuro.</li>
                          <li>Un plan adquirido en subasta <b>no puede volver a subastarse</b>. La única opción de salida para el comprador es el modelo de baja del plan.</li>
-                         <li>En caso de solicitar la baja, en la liquidación final se descontará tanto la comisión de compra pendiente (si aún no fue adjudicado) como la multa por rescisión de contrato.</li>
+                         <li>En caso de solicitar la baja, en la liquidación final se descontará tanto la comisión de compra pendiente como la multa por rescisión de contrato.</li>
                        </ul>
                      </div>
                    </div>
