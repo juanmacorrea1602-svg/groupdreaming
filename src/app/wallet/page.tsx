@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,10 +16,16 @@ import { formatCurrency } from '@/lib/utils';
 import { getCurrentUser } from '@/lib/data';
 
 export default function WalletPage() {
-    const user = getCurrentUser();
+    const [user, setUser] = useState(getCurrentUser());
     const [autoDebitEnabled, setAutoDebitEnabled] = useState(user.wallet.autoDebit.enabled);
     const [paymentMethod, setPaymentMethod] = useState(user.wallet.autoDebit.paymentMethod);
     const sortedTransactions = [...user.wallet.transactions].sort((a, b) => new Date(b.date.split('/').reverse().join('-')).getTime() - new Date(a.date.split('/').reverse().join('-')).getTime());
+
+    useEffect(() => {
+        // Re-fetch or update user data if needed, especially if it can change
+        setUser(getCurrentUser());
+    }, []);
+
 
     const getTransactionIcon = (type: Transaction['type']) => {
         switch(type) {
