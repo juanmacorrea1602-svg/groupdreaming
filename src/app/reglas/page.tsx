@@ -52,35 +52,50 @@ const rules = [
         content: "A los 15 días corridos de la fecha de vencimiento de una cuota, se suspenden los derechos del miembro a participar en sorteos y licitaciones. Si un miembro acumula 3 cuotas impagas (consecutivas o no), su plan será subastado forzosamente en el mercado secundario. El monto recaudado se utilizará para cubrir la deuda pendiente (cuotas, mora, gastos) y el remanente, si lo hubiera, quedará a disposición del miembro para su retiro."
     },
     {
-        id: 'auction',
-        title: "6. Subasta de Planes (Mercado Secundario)",
-        content: `<p>Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. El funcionamiento es el siguiente:</p>
-                   <div class='mt-4 space-y-4'>
-                     <div class='space-y-2'>
-                       <b>Para el vendedor:</b>
-                       <ul class='list-disc pl-6 mt-2'>
-                         <li>La comisión por la venta (2% + IVA) se descuenta automáticamente del monto que recibe por la transacción.</li>
-                       </ul>
-                     </div>
-                     <div class='space-y-2'>
-                       <b>Para el comprador:</b>
-                       <ul class='list-disc pl-6 mt-2 space-y-2'>
-                         <li>La comisión por la compra (2% + IVA) se descontará del capital que reciba al momento de resultar adjudicado en el futuro.</li>
-                         <li>Un plan adquirido en subasta <b>no puede volver a subastarse</b>. La única opción de salida es el modelo de baja del plan.</li>
-                         <li>En caso de solicitar la baja, en la liquidación final se descontará tanto la comisión de compra pendiente (si aún no fue adjudicado) como la multa por rescisión de contrato.</li>
-                       </ul>
-                     </div>
-                   </div>
-                   <p class='mt-4'>La plataforma actúa como intermediario para garantizar la seguridad y transparencia de la transacción.</p>`
-    },
-    {
         id: 'cancellation',
-        title: "7. Política de Baja de Plan",
+        title: "6. Política de Baja de Plan",
         content: `<p>Un miembro puede solicitar la baja de su plan bajo las siguientes condiciones:</p>
                    <ul class='list-disc pl-6 space-y-3 mt-4'>
                     <li><b>Planes No Adjudicados:</b> Se puede solicitar la baja en cualquier momento. El capital aportado en concepto de alícuotas puras (la parte de la cuota que va al fondo del grupo) quedará retenido hasta la finalización del plazo original del grupo. Al momento de la devolución, se aplicará un descuento del 5% + IVA sobre dicho capital en concepto de gastos por rescisión de contrato.</li>
                     <li><b>Planes Adjudicados:</b> Un plan que ya ha sido adjudicado (o está en proceso de ello) <b>no puede darse de baja</b>, ya que el miembro ha recibido o está por recibir el capital del grupo. La única vía de salida para un plan adjudicado es continuar hasta el final o, si no fue adquirido por subasta, venderlo en el mercado secundario.</li>
                    </ul>`
+    },
+    {
+        id: 'auction',
+        title: "7. Subasta de Planes (Mercado Secundario)",
+        content: `<p>Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas, garantizando una salida flexible y segura. El funcionamiento es el siguiente:</p>
+                   <div class='mt-4 space-y-4'>
+                     <div class='space-y-2'>
+                       <b>Publicación y Precio Mínimo:</b>
+                       <ul class='list-disc pl-6 mt-2 space-y-2'>
+                         <li>El vendedor publica su plan en subasta. Se establece un <b>precio mínimo</b> de forma automática, calculado para cubrir cualquier deuda pendiente del vendedor (cuotas vencidas, mora, etc.), asegurando que el comprador adquiera el plan <b>libre de deudas</b>.</li>
+                         <li>La comisión del vendedor (2% + IVA) se descuenta del monto final de la venta.</li>
+                       </ul>
+                     </div>
+                     <div class='space-y-2'>
+                       <b>Proceso de Oferta:</b>
+                       <ul class='list-disc pl-6 mt-2 space-y-2'>
+                         <li>Los compradores interesados realizan ofertas por el plan. El plazo de la subasta es de 48 horas.</li>
+                         <li>Al ganar una subasta, el comprador tiene 24 horas para integrar el capital ofertado en su wallet.</li>
+                         <li>La plataforma actúa como intermediario seguro, validando las identidades y garantizando la transparencia de la transacción.</li>
+                       </ul>
+                     </div>
+                     <div class='space-y-2'>
+                       <b>Garantía de Venta: ¿Qué pasa si nadie oferta?</b>
+                       <ul class='list-disc pl-6 mt-2'>
+                         <li>Si un plan no recibe ninguna oferta al finalizar el plazo de 48 horas, <b>la plataforma absorberá el plan</b>, abonando al vendedor el precio mínimo de subasta. Esto garantiza una liquidación segura para el vendedor.</li>
+                       </ul>
+                     </div>
+                     <div class='space-y-2'>
+                       <b>Para el Comprador:</b>
+                       <ul class='list-disc pl-6 mt-2 space-y-2'>
+                         <li>La comisión del comprador (2% + IVA) se descontará del capital que reciba al momento de resultar adjudicado en el futuro.</li>
+                         <li>Un plan adquirido en subasta <b>no puede volver a subastarse</b>. La única opción de salida para el comprador es el modelo de baja del plan.</li>
+                         <li>En caso de solicitar la baja, en la liquidación final se descontará tanto la comisión de compra pendiente (si aún no fue adjudicado) como la multa por rescisión de contrato.</li>
+                       </ul>
+                     </div>
+                   </div>
+                   `
     },
     {
         id: 'privacy',
