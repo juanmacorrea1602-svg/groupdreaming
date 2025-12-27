@@ -72,7 +72,7 @@ export default function GroupDetailPage() {
 
   const paidFees = plan?.payments.filter(p => p.status === 'Pagado') || [];
   const pendingFees = plan?.payments.filter(p => p.status === 'Pendiente') || [];
-  const capitalPaid = paidFees?.reduce((sum, p) => sum + p.alicuota, 0);
+  const capitalPaid = paidFees?.reduce((sum, p) => sum + p.alicuota, 0) || 0;
   const remainingInstallments = group.term - paidFees.length;
   const pureInstallment = group.capital / group.term;
   const bidAmount = bidInstallments[0] * pureInstallment;
@@ -213,6 +213,15 @@ export default function GroupDetailPage() {
 
   const isAuctionDisabled = group.status === 'Pendiente' || plan?.acquiredViaAuction || !!plan?.adjudicationStatus;
 
+  // Example data for auction dialog
+  const capitalAportadoEjemplo = capitalPaid || 5000; // Use real data if available
+  const moraEjemplo = 0;
+  const cuotasVencidasEjemplo = 0;
+  const precioBaseEjemplo = capitalAportadoEjemplo - moraEjemplo - cuotasVencidasEjemplo;
+  const comisionVentaEjemplo = precioBaseEjemplo * 0.02 * 1.21;
+  const liquidacionMinimaEjemplo = precioBaseEjemplo - comisionVentaEjemplo;
+
+
   const auctionButton = (
     <AlertDialog>
         <TooltipProvider>
@@ -238,26 +247,30 @@ export default function GroupDetailPage() {
                 )}
             </Tooltip>
         </TooltipProvider>
-        <AlertDialogContent>
+        <AlertDialogContent className="max-w-lg">
             <AlertDialogHeader>
                 <AlertDialogTitle>¿Estás seguro de que quieres subastar tu plan?</AlertDialogTitle>
-                <AlertDialogDescription className="space-y-3">
+                <AlertDialogDescription className="space-y-4 pt-2">
                    <p>
-                        Tu plan se publicará en el mercado secundario con un <strong>Precio Base</strong> que la plataforma calcula automáticamente.
+                        Tu plan se publicará en el mercado secundario. Para garantizar una venta transparente, la plataforma calcula un <strong>Precio Base</strong>.
                    </p>
-                    <ul className='list-disc pl-5 text-sm space-y-2 text-muted-foreground'>
-                        <li>
-                            <b>Cálculo del Precio Base:</b> Se toma el capital que aportaste en alícuotas puras y se le resta cualquier deuda pendiente (cuotas vencidas, mora, etc.). Esto garantiza que el plan se venda libre de deudas.
-                        </li>
-                        <li>
-                           <b>Punto de Partida:</b> Este precio base es el valor inicial de la subasta, sobre el cual los compradores realizarán sus ofertas.
-                        </li>
-                         <li>
-                            <b>Liquidación Mínima:</b> Si tu plan se vende por el precio base, de ese monto se descontará la <strong>comisión por venta (2% + IVA)</strong>. Recibirás el remanente en tu wallet.
-                        </li>
-                    </ul>
+                    <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
+                        <h4 className="font-semibold text-foreground">Ejemplo de Cálculo del Precio Base:</h4>
+                        <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
+                        <div className="flex justify-between"><span>Cuotas Vencidas:</span> <span className="font-medium">- USD {formatCurrency(cuotasVencidasEjemplo)}</span></div>
+                        <div className="flex justify-between"><span>Intereses por Mora:</span> <span className="font-medium">- USD {formatCurrency(moraEjemplo)}</span></div>
+                        <Separator />
+                        <div className="flex justify-between font-bold text-foreground"><span>Precio Base (Punto de partida):</span> <span>USD {formatCurrency(precioBaseEjemplo)}</span></div>
+                    </div>
+                    <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
+                        <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Mínima (si se vende al Precio Base):</h4>
+                        <div className="flex justify-between"><span>Precio Base de Venta:</span> <span className="font-medium">+ USD {formatCurrency(precioBaseEjemplo)}</span></div>
+                        <div className="flex justify-between"><span>Comisión por Venta (2% + IVA):</span> <span className="font-medium">- USD {formatCurrency(comisionVentaEjemplo)}</span></div>
+                        <Separator />
+                        <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (Estimado):</span> <span>USD {formatCurrency(liquidacionMinimaEjemplo)}</span></div>
+                    </div>
                    <p>
-                        Esta acción es irreversible una vez que se confirma la subasta.
+                        Los compradores ofertarán a partir del Precio Base. Esta acción es irreversible una vez que se confirma la subasta.
                    </p>
                 </AlertDialogDescription>
             </AlertDialogHeader>
@@ -359,7 +372,7 @@ export default function GroupDetailPage() {
                             </div>
                             <div className="space-y-1">
                                 <div className="text-muted-foreground">Capital Aportado</div>
-                                <div className="font-semibold text-base">USD {formatCurrency(capitalPaid || 0)}</div>
+                                <div className="font-semibold text-base">USD {formatCurrency(capitalPaid)}</div>
                             </div>
                             <div className="space-y-1">
                                 <div className="text-muted-foreground">Adjudicación</div>
@@ -767,5 +780,7 @@ export default function GroupDetailPage() {
     </div>
   );
 }
+
+    
 
     
