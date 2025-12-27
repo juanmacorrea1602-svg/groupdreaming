@@ -49,26 +49,6 @@ export default function RootLayout({
     window.location.href = '/sobre-nosotros';
   };
   
-  if (!isClient) {
-    // Render a basic structure on the server to avoid hydration errors
-    return (
-      <html lang="es">
-        <head>
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-          <link
-            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-          />
-          <title>Group Dreaming 1.0</title>
-        </head>
-        <body className="font-body antialiased bg-background">
-          {/* You can add a loading spinner here */}
-        </body>
-      </html>
-    );
-  }
-
   return (
     <html lang="es">
       <head>
@@ -81,21 +61,27 @@ export default function RootLayout({
         <title>Group Dreaming 1.0</title>
       </head>
       <body className="font-body antialiased bg-background">
-        <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
-          <SidebarProvider>
-            <div className="flex min-h-screen">
-              {isAuthenticated && <AppSidebar />}
-              <div className="flex-1 flex flex-col w-full">
-                <Header />
-                <main className="flex-1 p-8">
-                  {children}
-                </main>
+        {!isClient ? (
+           <div className="flex min-h-screen w-full items-center justify-center">
+             {/* You can add a loading spinner here */}
+           </div>
+        ) : (
+          <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+            <SidebarProvider>
+              <div className="flex min-h-screen">
+                {isAuthenticated && <AppSidebar />}
+                <div className="flex-1 flex flex-col w-full">
+                  <Header />
+                  <main className="flex-1 p-8">
+                    {children}
+                  </main>
+                </div>
               </div>
-            </div>
-            <SupportChatbot />
-            <Toaster />
-          </SidebarProvider>
-        </AuthContext.Provider>
+              <SupportChatbot />
+              <Toaster />
+            </SidebarProvider>
+          </AuthContext.Provider>
+        )}
       </body>
     </html>
   );
