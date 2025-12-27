@@ -1,24 +1,19 @@
 'use client';
 
 import {
-  getAuth,
+  Auth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
   GoogleAuthProvider,
   updateProfile,
 } from 'firebase/auth';
-import { doc, setDoc, getFirestore, getDoc } from 'firebase/firestore';
-import { getApp } from 'firebase/app';
+import { doc, setDoc, getDoc, Firestore } from 'firebase/firestore';
 
-// Initialize Firebase services
-const app = getApp();
-const auth = getAuth(app);
-const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
 // Sign up with email and password
-export const signUpWithEmail = async (email: string, password: string, displayName: string) => {
+export const signUpWithEmail = async (auth: Auth, db: Firestore, email: string, password: string, displayName: string) => {
   const userCredential = await createUserWithEmailAndPassword(auth, email, password);
   const user = userCredential.user;
 
@@ -30,7 +25,7 @@ export const signUpWithEmail = async (email: string, password: string, displayNa
     id: user.uid,
     name: displayName,
     email: user.email,
-    avatarUrl: user.photoURL || `https://i.pravatar.cc/150?u=${user.uid}`,
+    avatarUrl: user.photoURL,
   };
 
   await setDoc(doc(db, 'users', user.uid), userProfile);
@@ -39,12 +34,12 @@ export const signUpWithEmail = async (email: string, password: string, displayNa
 };
 
 // Sign in with email and password
-export const signInWithEmail = async (email: string, password: string) => {
+export const signInWithEmail = async (auth: Auth, email: string, password: string) => {
   return signInWithEmailAndPassword(auth, email, password);
 };
 
 // Sign in with Google
-export const signInWithGoogle = async () => {
+export const signInWithGoogle = async (auth: Auth, db: Firestore) => {
   const result = await signInWithPopup(auth, googleProvider);
   const user = result.user;
   
@@ -57,7 +52,7 @@ export const signInWithGoogle = async () => {
       id: user.uid,
       name: user.displayName,
       email: user.email,
-      avatarUrl: user.photoURL || `https://i.pravatar.cc/150?u=${user.uid}`,
+      avatarUrl: user.photoURL,
     };
     await setDoc(userRef, userProfile);
   }

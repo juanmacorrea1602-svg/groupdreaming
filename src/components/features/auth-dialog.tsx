@@ -26,6 +26,7 @@ import { signInWithGoogle, signUpWithEmail, signInWithEmail } from '@/firebase/a
 import { useToast } from '@/hooks/use-toast';
 import { FirebaseError } from 'firebase/app';
 import { Dispatch, SetStateAction } from 'react';
+import { useAuth, useFirestore } from '@/firebase';
 
 const GoogleIcon = () => (
     <svg className="mr-2 h-4 w-4" viewBox="0 0 48 48">
@@ -68,6 +69,8 @@ const loginSchema = z.object({
 
 export function AuthDialog({ open, onOpenChange, mode, onModeChange }: AuthDialogProps) {
   const { toast } = useToast();
+  const auth = useAuth();
+  const firestore = useFirestore();
 
   const handleAuthError = (error: unknown) => {
     let title = 'Error de autenticación';
@@ -99,8 +102,9 @@ export function AuthDialog({ open, onOpenChange, mode, onModeChange }: AuthDialo
   };
   
   const handleGoogleSignIn = async () => {
+    if (!auth || !firestore) return;
     try {
-      await signInWithGoogle();
+      await signInWithGoogle(auth, firestore);
       onOpenChange(false);
       toast({ title: '¡Bienvenido!', description: 'Has iniciado sesión con Google.' });
     } catch (error) {
@@ -161,6 +165,9 @@ interface AuthFormProps {
 
 function AuthForm({ type, onAuthSuccess, onError }: AuthFormProps) {
   const { toast } = useToast();
+  const auth = useAuth();
+  const firestore = useFirestore();
+
   const schema = type === 'login' ? loginSchema : signUpSchema;
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
@@ -172,14 +179,15 @@ function AuthForm({ type, onAuthSuccess, onError }: AuthFormProps) {
   });
 
   const onSubmit = async (values: z.infer<typeof schema>) => {
+    if (!auth || !firestore) return;
     try {
       if (type === 'signup') {
         const { name, email, password } = values as z.infer<typeof signUpSchema>;
-        await signUpWithEmail(email, password, name);
+        await signUpWithEmail(auth, firestore, email, password, name);
         toast({ title: '¡Cuenta creada!', description: 'Te has registrado correctamente.' });
       } else {
         const { email, password } = values;
-        await signInWithEmail(email, password);
+        await signInWithEmail(auth, email, password);
         toast({ title: '¡Bienvenido de nuevo!', description: 'Has iniciado sesión.' });
       }
       onAuthSuccess();
