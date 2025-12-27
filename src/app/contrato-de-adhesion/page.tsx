@@ -24,6 +24,34 @@ const definitions = [
     {
         term: "Seguro de Vida",
         definition: "Es un seguro mensual que cubre el saldo de capital pendiente de pago en caso de fallecimiento del titular."
+    },
+    {
+        term: "Adjudicación",
+        definition: "Es el acto por el cual un miembro del grupo obtiene el derecho a recibir el capital suscripto. Puede ocurrir por sorteo o licitación."
+    },
+    {
+        term: "Licitación (o Pujo)",
+        definition: "Una oferta que realiza un miembro, consistente en el adelanto de un número de cuotas, para aumentar sus posibilidades de ser adjudicado."
+    },
+    {
+        term: "Sorteo",
+        definition: "El método de adjudicación mensual donde un miembro es seleccionado al azar para recibir el capital."
+    },
+    {
+        term: "Derecho de Suscripción",
+        definition: "Un costo único que se paga al ingresar a un grupo, que cubre los gastos iniciales de administración y estructuración."
+    },
+    {
+        term: "Subasta (Mercado Secundario)",
+        definition: "El mecanismo que permite a un miembro vender su plan a otro inversor, ofreciendo una vía de salida flexible."
+    },
+    {
+        term: "Baja del Plan",
+        definition: "La solicitud de un miembro para cancelar su participación en el grupo antes de su finalización, sujeta a las condiciones del contrato."
+    },
+    {
+        term: "Mora",
+        definition: "El estado en el que se encuentra un miembro al no cumplir con el pago de una o más cuotas en la fecha de vencimiento establecida."
     }
 ];
 
@@ -130,7 +158,7 @@ export default function ContratoDeAdhesionPage() {
             <p>
                 Este Contrato de Adhesión (en adelante, el "Contrato") se celebra entre el usuario (en adelante, el "USUARIO") y la plataforma Group Dreaming 1.0 (en adelante, "la PLATAFORMA"). Al registrarse y utilizar los servicios de la PLATAFORMA, el USUARIO acepta y se obliga a cumplir los siguientes términos y condiciones.
             </p>
-            <p className="border-l-4 border-yellow-400 bg-yellow-50 p-4 rounded-md text-yellow-800">
+            <p className="border-l-4 border-amber-400 bg-amber-50 p-4 rounded-md text-amber-900">
                 <strong>AVISO IMPORTANTE:</strong> Este documento es un modelo generado por una IA y no constituye asesoramiento legal. Se recomienda encarecidamente que sea revisado por un profesional del derecho para garantizar su validez y adecuación a la legislación vigente.
             </p>
 
@@ -161,3 +189,5 @@ export default function ContratoDeAdhesionPage() {
     </div>
   );
 }
+
+    
