@@ -12,21 +12,32 @@ const rules = [
         id: 'fees',
         title: "2. Desglose de Comisiones y Gastos",
         content: `<p>La plataforma es transparente en sus costos. Para asegurar la claridad, aquí tienes un desglose detallado:</p>
-                  <ul class='list-disc pl-6 space-y-3 mt-4'>
-                    <li><b>Cuota de Suscripción:</b> Se cobra una única vez y corresponde al 3% + IVA sobre el valor total del capital al que suscribes. Este monto se prorratea (divide) en las primeras cuotas de tu plan para facilitar el pago.</li>
-                    <li><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li>
-                    <li><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de deuda que te queda en el plan. Este seguro protege a tu familia y al grupo en caso de fallecimiento.</li>
-                    <li><b>Comisión de Subasta (Mercado Secundario):</b> Si decides vender o comprar un plan en la subasta, se aplica una comisión del 2% + IVA sobre el valor de la transacción, tanto para el vendedor como para el comprador.</li>
-                  </ul>`
+                  <div class='mt-4 space-y-4'>
+                    <div class='space-y-2'>
+                       <b>Costos de Ingreso y Mantenimiento:</b>
+                       <ul class='list-disc pl-6 mt-2 space-y-2'>
+                         <li><b>Cuota de Suscripción:</b> Se cobra una única vez y corresponde al 3% + IVA sobre el valor total del capital. Este monto se prorratea (divide) en las primeras cuotas para facilitar el pago.</li>
+                         <li><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li>
+                         <li><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de deuda que te queda en el plan, protegiendo a tu familia y al grupo.</li>
+                       </ul>
+                    </div>
+                    <div class='space-y-2'>
+                       <b>Costos de Transacciones Específicas:</b>
+                       <ul class='list-disc pl-6 mt-2 space-y-2'>
+                          <li><b>Comisión de Subasta (Vendedor):</b> Al vender un plan, se descuenta una comisión del 2% + IVA sobre el valor de la transacción del monto que recibe.</li>
+                          <li><b>Comisión de Subasta (Comprador):</b> Al comprar un plan, la comisión del 2% + IVA se descontará del capital que recibas cuando resultes adjudicado.</li>
+                       </ul>
+                    </div>
+                  </div>`
     },
     {
         id: 'adjudication',
         title: "3. Adjudicación y Presentación de Garantías",
         content: `<p>El sorteo se realiza en vivo y es transmitido a todos los miembros del grupo. El proceso post-adjudicación es el siguiente:</p>
                   <ul class='list-disc pl-6 space-y-3 mt-4'>
-                    <li><b>Aceptación:</b> Tras resultar adjudicado (por sorteo o licitación), el miembro tiene <b>48 horas corridas</b> para aceptar la adjudicación a través de la plataforma.</li>
-                    <li><b>Presentación de Garantías:</b> Una vez aceptada, dispone de <b>72 horas hábiles</b> para presentar las garantías solicitadas (ej. recibo de sueldo, garantía propietaria o seguro de caución).</li>
-                    <li><b>Integración de Capital (Licitación):</b> En caso de una adjudicación por licitación, una vez aprobadas las garantías, el miembro dispone de <b>24 horas</b> para la integración del capital licitado.</li>
+                    <li><b>Aceptación (48hs):</b> Tras resultar adjudicado (por sorteo o licitación), el miembro tiene <b>48 horas corridas</b> para aceptar la adjudicación a través de la plataforma.</li>
+                    <li><b>Presentación de Garantías (72hs hábiles):</b> Una vez aceptada, dispone de <b>72 horas hábiles</b> para presentar las garantías solicitadas (ej. recibo de sueldo, garantía propietaria o seguro de caución).</li>
+                    <li><b>Integración de Capital por Licitación (24hs):</b> En caso de una adjudicación por licitación, una vez aprobadas las garantías, el miembro dispone de <b>24 horas</b> para la integración del capital licitado.</li>
                   </ul>
                   <p class='mt-4'>El incumplimiento de estos plazos puede resultar en la pérdida del derecho de adjudicación para el mes en curso.</p>`
     },
@@ -41,13 +52,8 @@ const rules = [
         content: "A los 15 días corridos de la fecha de vencimiento de una cuota, se suspenden los derechos del miembro a participar en sorteos y licitaciones. Si un miembro acumula 3 cuotas impagas (consecutivas o no), su plan será subastado forzosamente en el mercado secundario. El monto recaudado se utilizará para cubrir la deuda pendiente (cuotas, mora, gastos) y el remanente, si lo hubiera, quedará a disposición del miembro para su retiro."
     },
     {
-        id: 'cancellation',
-        title: "6. Modelo de Baja y Recupero de Capital",
-        content: "Si un miembro decide darse de baja de un grupo, deja de pagar las cuotas futuras. El capital aportado en concepto de alícuotas puras (la parte de la cuota que va al fondo del grupo) quedará retenido hasta la finalización del plazo original del grupo. Al momento de la devolución, se aplicará un descuento del 5% + IVA sobre el total de alícuotas puras en concepto de gastos por rescisión de contrato."
-    },
-    {
         id: 'auction',
-        title: "7. Subasta de Planes (Mercado Secundario)",
+        title: "6. Subasta de Planes (Mercado Secundario)",
         content: `<p>Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. El funcionamiento es el siguiente:</p>
                    <div class='mt-4 space-y-4'>
                      <div class='space-y-2'>
@@ -66,6 +72,15 @@ const rules = [
                      </div>
                    </div>
                    <p class='mt-4'>La plataforma actúa como intermediario para garantizar la seguridad y transparencia de la transacción.</p>`
+    },
+    {
+        id: 'cancellation',
+        title: "7. Política de Baja de Plan",
+        content: `<p>Un miembro puede solicitar la baja de su plan bajo las siguientes condiciones:</p>
+                   <ul class='list-disc pl-6 space-y-3 mt-4'>
+                    <li><b>Planes No Adjudicados:</b> Se puede solicitar la baja en cualquier momento. El capital aportado en concepto de alícuotas puras (la parte de la cuota que va al fondo del grupo) quedará retenido hasta la finalización del plazo original del grupo. Al momento de la devolución, se aplicará un descuento del 5% + IVA sobre dicho capital en concepto de gastos por rescisión de contrato.</li>
+                    <li><b>Planes Adjudicados:</b> Un plan que ya ha sido adjudicado (o está en proceso de ello) <b>no puede darse de baja</b>, ya que el miembro ha recibido o está por recibir el capital del grupo. La única vía de salida para un plan adjudicado es continuar hasta el final o, si no fue adquirido por subasta, venderlo en el mercado secundario.</li>
+                   </ul>`
     },
     {
         id: 'privacy',
