@@ -241,13 +241,12 @@ export default function SubastasPage() {
                     <CardTitle className="font-headline">¿Cómo funciona?</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4 text-sm text-muted-foreground">
-                    <p>1. Los vendedores publican sus planes indicando un precio mínimo de subasta. La comisión del vendedor (2% + IVA) está incluida en este monto para ser retenida de la venta.</p>
-                    <p>2. Los compradores ofertan por los planes. Puedes ver el ranking de reputación del vendedor.</p>
+                    <p>1. Los vendedores publican sus planes. Todas las operaciones son seguras y requieren validación de identidad.</p>
+                    <p>2. Los compradores ofertan por los planes. Puedes ver la reputación del vendedor para tomar una decisión informada.</p>
                     <p>3. Al ganar, tienes 24hs para integrar el capital ofertado en tu wallet. La comisión del comprador (2% + IVA) se descontará del capital que recibas cuando resultes adjudicado.</p>
                     <p>4. Una vez debitado el monto, el plan se transfiere a tu cuenta y continúas con los pagos de las cuotas restantes.</p>
                     <p>5. Todos los planes se entregan libres de deuda. El monto mínimo de la subasta ya incluye cualquier concepto adeudado por el vendedor, el cual será retenido de la venta.</p>
-                    <p>6. Si no hay oferentes en el plazo de 48hs, la plataforma absorberá el plan abonando el mínimo a subastar.</p>
-                    <p>7. Todas las operaciones son seguras y requieren validación de identidad.</p>
+                    <p>6. **Garantía de Venta:** Si un plan no recibe oferentes en el plazo de 48hs, la plataforma absorberá el plan, abonando el precio mínimo al vendedor y garantizando la liquidación.</p>
                 </CardContent>
               </Card>
             </div>
@@ -319,5 +318,3 @@ export default function SubastasPage() {
     </div>
   );
 }
-
-    

@@ -22,7 +22,7 @@ export default function SobreNosotrosPage() {
       <section className="text-center">
         <PageHeader
           title="No financiamos un objeto, financiamos tu capacidad de decidir."
-          description="Group Dreaming 1.0 es el puente entre tu situación actual y tu meta, sin intermediarios que te digan cómo gastar tu capital. Aquí, el poder está en tus manos."
+          description="Sinergia Capital es el puente entre tu situación actual y tu meta, sin intermediarios que te digan cómo gastar tu capital. Aquí, el poder está en tus manos."
         />
         <div className="relative aspect-[3/1] max-w-5xl mx-auto rounded-xl overflow-hidden mt-8 shadow-2xl">
            <Image 
@@ -72,7 +72,7 @@ export default function SobreNosotrosPage() {
       <section className="max-w-6xl mx-auto text-center">
         <h2 className="text-3xl font-headline font-bold text-foreground">El Cambio de Paradigma: Capital como Libertad de Acción</h2>
         <p className="mt-4 text-lg text-muted-foreground">
-          Mientras los sistemas tradicionales atan tu dinero a un activo específico, nosotros te damos el control. Group Dreaming 1.0 no financia objetos, sino que potencia tus decisiones.
+          Mientras los sistemas tradicionales atan tu dinero a un activo específico, nosotros te damos el control. Sinergia Capital no financia objetos, sino que potencia tus decisiones.
         </p>
         <div className="mt-12">
             <Card>
@@ -82,7 +82,7 @@ export default function SobreNosotrosPage() {
                             <TableHead className="text-left w-1/4 font-headline text-lg">Crédito Bancario</TableHead>
                             <TableHead className="text-left w-1/4 font-headline text-lg">Plan de Ahorro</TableHead>
                             <TableHead className="text-left w-1/4 font-headline text-lg">Círculo Informal</TableHead>
-                            <TableHead className="text-left w-1/4 font-headline text-lg text-primary border-primary/20 bg-primary/5">Group Dreaming 1.0</TableHead>
+                            <TableHead className="text-left w-1/4 font-headline text-lg text-primary border-primary/20 bg-primary/5">Sinergia Capital</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -200,7 +200,7 @@ export default function SobreNosotrosPage() {
         <div className="max-w-4xl mx-auto text-center mb-12">
             <h2 className="text-3xl font-headline font-bold text-foreground">Las Ventajas de ser un Dreamer</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-                Unirte a Group Dreaming 1.0 te da acceso a un ecosistema financiero diseñado para tu crecimiento.
+                Unirte a Sinergia Capital te da acceso a un ecosistema financiero diseñado para tu crecimiento.
             </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">

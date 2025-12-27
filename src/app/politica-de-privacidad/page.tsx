@@ -64,7 +64,7 @@ const privacySections = [
     {
         title: "3. ¿Con Quién Compartimos Sus Datos?",
         content: `
-            <p>GROUP DREAMING S.A.S. no vende ni alquila tus datos personales. Solo compartimos tu información con terceros cuando es estrictamente necesario para la prestación del servicio y en cumplimiento de la ley:</p>
+            <p>Sinergia Capital no vende ni alquila tus datos personales. Solo compartimos tu información con terceros cuando es estrictamente necesario para la prestación del servicio y en cumplimiento de la ley:</p>
             <ul class='list-disc pl-6 mt-4 space-y-2'>
                 <li><b>Proveedores de Servicios:</b> Empresas que nos asisten en la verificación de identidad (KYC), procesamiento de pagos, y gestión de comunicaciones.</li>
                 <li><b>Compañías de Seguros:</b> Para la emisión y gestión de la póliza del seguro de vida obligatorio.</li>
@@ -83,12 +83,12 @@ const privacySections = [
                 <li><b>Rectificar</b> tus datos si son inexactos o incompletos.</li>
                 <li><b>Solicitar la supresión</b> de tus datos cuando ya no sean necesarios para los fines para los que fueron recogidos, sujeto a nuestras obligaciones legales de retención.</li>
             </ul>
-            <p class="mt-2">Para ejercer estos derechos, puedes enviar una solicitud a nuestro Delegado de Protección de Datos a través del correo electrónico: <a href="mailto:privacidad@groupdreaming.com" class="text-primary hover:underline">privacidad@groupdreaming.com</a>.</p>
+            <p class="mt-2">Para ejercer estos derechos, puedes enviar una solicitud a nuestro Delegado de Protección de Datos a través del correo electrónico: <a href="mailto:privacidad@sinergiacapital.com" class="text-primary hover:underline">privacidad@sinergiacapital.com</a>.</p>
         `
     },
     {
         title: "5. Período de Retención de Datos",
-        content: "<p>Conservaremos tus datos personales durante toda la vigencia de tu relación contractual con GROUP DREAMING S.A.S. Una vez finalizado el contrato (por cumplimiento del plazo, baja o subasta), tus datos serán bloqueados y mantenidos únicamente por el período legal obligatorio (generalmente, 10 años) para la atención de posibles responsabilidades legales o requerimientos de autoridades, y posteriormente serán eliminados de forma segura.</p>"
+        content: "<p>Conservaremos tus datos personales durante toda la vigencia de tu relación contractual con Sinergia Capital. Una vez finalizado el contrato (por cumplimiento del plazo, baja o subasta), tus datos serán bloqueados y mantenidos únicamente por el período legal obligatorio (generalmente, 10 años) para la atención de posibles responsabilidades legales o requerimientos de autoridades, y posteriormente serán eliminados de forma segura.</p>"
     },
     {
         title: "6. Seguridad de los Datos",
@@ -96,7 +96,7 @@ const privacySections = [
     },
     {
         title: "7. Aceptación y Modificaciones",
-        content: "<p>La participación en cualquier grupo implica la aceptación de esta Política de Privacidad. GROUP DREAMING S.A.S. se reserva el derecho de modificar esta política. Cualquier cambio será notificado a través de la plataforma o por correo electrónico.</p>"
+        content: "<p>La participación en cualquier grupo implica la aceptación de esta Política de Privacidad. Sinergia Capital se reserva el derecho de modificar esta política. Cualquier cambio será notificado a través de la plataforma o por correo electrónico.</p>"
     }
 ];
 
@@ -115,7 +115,7 @@ export default function PoliticaDePrivacidadPage() {
                 <strong>Fecha de última actualización:</strong> {new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
             <p>
-                Bienvenido a la Política de Privacidad de GROUP DREAMING S.A.S. (en adelante, "la ADMINISTRADORA"). Este documento describe cómo recopilamos, usamos, protegemos y compartimos tu información personal cuando utilizas la plataforma Group Dreaming 1.0 (en adelante, la "PLATAFORMA"). Al registrarte, aceptas las prácticas descritas en esta política.
+                Bienvenido a la Política de Privacidad de Sinergia Capital (en adelante, "la ADMINISTRADORA"). Este documento describe cómo recopilamos, usamos, protegemos y compartimos tu información personal cuando utilizas la plataforma Sinergia Capital (en adelante, la "PLATAFORMA"). Al registrarte, aceptas las prácticas descritas en esta política.
             </p>
             
             {privacySections.map((section, index) => (
@@ -126,7 +126,7 @@ export default function PoliticaDePrivacidadPage() {
             ))}
             
             <div className="border-t pt-6 mt-6 text-center">
-                 <p className="text-xs text-muted-foreground">Si tienes alguna pregunta sobre esta política, no dudes en contactarnos en <a href="mailto:privacidad@groupdreaming.com" className="text-primary hover:underline">privacidad@groupdreaming.com</a>.</p>
+                 <p className="text-xs text-muted-foreground">Si tienes alguna pregunta sobre esta política, no dudes en contactarnos en <a href="mailto:privacidad@sinergiacapital.com" className="text-primary hover:underline">privacidad@sinergiacapital.com</a>.</p>
             </div>
           </div>
         </CardContent>

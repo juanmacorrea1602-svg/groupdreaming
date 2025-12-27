@@ -59,7 +59,7 @@ const definitions = [
 const contractClauses = [
     {
         title: "PRIMERA: OBJETO DEL CONTRATO",
-        content: "El presente Contrato de Adhesión regula los términos y condiciones bajo los cuales el USUARIO participa en los grupos de financiamiento colectivo administrados por GROUP DREAMING S.A.S., a través de la plataforma digital Group Dreaming 1.0, que facilita el acceso a capital en dólares a tasa 0%."
+        content: "El presente Contrato de Adhesión regula los términos y condiciones bajo los cuales el USUARIO participa en los grupos de financiamiento colectivo administrados por Sinergia Capital S.A.S., a través de la plataforma digital Sinergia Capital, que facilita el acceso a capital en dólares a tasa 0%."
     },
     {
         title: "SEGUNDA: VERIFICACIÓN DE IDENTIDAD (KYC/AML)",
@@ -135,7 +135,7 @@ const contractClauses = [
     },
     {
         title: "NOVENA: PRIVACIDAD Y USO DE DATOS",
-        content: "GROUP DREAMING S.A.S. se compromete a proteger la privacidad del USUARIO. Los datos personales se utilizan exclusivamente para la gestión de la plataforma y el cumplimiento de este contrato. No se compartirán con terceros para fines comerciales."
+        content: "Sinergia Capital S.A.S. se compromete a proteger la privacidad del USUARIO. Los datos personales se utilizan exclusivamente para la gestión de la plataforma y el cumplimiento de este contrato. No se compartirán con terceros para fines comerciales."
     },
     {
         title: "DÉCIMA: ACEPTACIÓN Y JURISDICCIÓN",
@@ -148,7 +148,7 @@ export default function ContratoDeAdhesionPage() {
     <div className="container mx-auto px-0 max-w-4xl">
       <PageHeader
         title="Contrato de Adhesión"
-        description="Términos y condiciones para el uso de la plataforma Group Dreaming 1.0."
+        description="Términos y condiciones para el uso de la plataforma Sinergia Capital."
       />
       <Card>
         <CardContent className="p-6 md:p-10">
@@ -157,7 +157,7 @@ export default function ContratoDeAdhesionPage() {
                 <strong>Fecha de última actualización:</strong> {new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
             <p>
-                Este Contrato de Adhesión (en adelante, el "Contrato") se celebra entre el usuario (en adelante, el "USUARIO") y GROUP DREAMING S.A.S. (en adelante, la "ADMINISTRADORA"), sociedad que administra la plataforma Group Dreaming 1.0 (en adelante, la "PLATAFORMA"). Al registrarse y utilizar los servicios de la PLATAFORMA, el USUARIO acepta y se obliga a cumplir los siguientes términos y condiciones.
+                Este Contrato de Adhesión (en adelante, el "Contrato") se celebra entre el usuario (en adelante, el "USUARIO") y Sinergia Capital S.A.S. (en adelante, la "ADMINISTRADORA"), sociedad que administra la plataforma Sinergia Capital (en adelante, la "PLATAFORMA"). Al registrarse y utilizar los servicios de la PLATAFORMA, el USUARIO acepta y se obliga a cumplir los siguientes términos y condiciones.
             </p>
 
             <div className="space-y-2">
@@ -187,5 +187,3 @@ export default function ContratoDeAdhesionPage() {
     </div>
   );
 }
-
-    

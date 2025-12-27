@@ -72,8 +72,15 @@ const rules = [
                        <ul class='list-disc pl-6 mt-2 space-y-2'>
                          <li>Los compradores interesados realizan ofertas por el plan durante un plazo de 48 horas.</li>
                          <li>Al ganar una subasta, el comprador tiene 24 horas para integrar el capital ofertado en su wallet.</li>
-                         <li>Si un plan no recibe ninguna oferta al finalizar el plazo, <b>la plataforma absorberá el plan</b>, abonando al vendedor el precio mínimo de subasta. Esto garantiza una liquidación segura para el vendedor.</li>
+                         <li>Si un plan no recibe ninguna oferta al finalizar el plazo, <b>la plataforma absorberá el plan</b>, abonando al vendedor el precio mínimo de subasta. Esto garantiza una liquidación segura para el vendedor y la integridad del grupo.</li>
                        </ul>
+                     </div>
+                     <div class='space-y-2'>
+                        <h4 class='font-semibold text-foreground'>Fondo de Reserva y Sostenibilidad</h4>
+                        <ul class='list-disc pl-6 mt-2 space-y-2'>
+                          <li>Para financiar esta garantía, la plataforma genera un <b>fondo de reserva</b> en cada grupo, compuesto por el 15% de los ingresos del "Derecho de Suscripción" y el 15% de los "Gastos Administrativos".</li>
+                          <li>Cuando la plataforma absorbe un plan, utiliza este fondo para cubrir las cuotas mensuales a valor de alícuota pura, asegurando que el capital del grupo se complete para todos los miembros.</li>
+                        </ul>
                      </div>
                      <div class='space-y-2'>
                        <h4 class='font-semibold text-foreground'>Para el Comprador</h4>
@@ -107,7 +114,7 @@ export default function ReglasPage() {
     <div className="container mx-auto px-0 max-w-4xl">
       <PageHeader
         title="Reglas y Políticas"
-        description="Entender cómo funciona Group Dreaming 1.0 es clave para tu éxito financiero."
+        description="Entender cómo funciona Sinergia Capital es clave para tu éxito financiero."
       />
       <Card>
         <CardContent className="p-6">
