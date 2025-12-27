@@ -29,7 +29,7 @@ const rules = [
     },
     {
         title: "Desglose de Comisiones y Gastos",
-        content: "La plataforma es transparente en sus costos. Para asegurar la claridad, aquí tienes un desglose detallado:<br/><br/><ul><li class='mb-2'><b>Cuota de Suscripción:</b> Se cobra una única vez y corresponde al 3% + IVA sobre el valor total del capital al que suscribes. Este monto se prorratea (divide) en las primeras cuotas de tu plan para facilitar el pago.</li><li class='mb-2'><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li><li class='mb-2'><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de deuda que te queda en el plan. Este seguro protege a tu familia y al grupo en caso de fallecimiento.</li><li class='mb-2'><b>Comisión de Subasta (Mercado Secundario):</b> Si decides vender o comprar un plan en la subasta, se aplica una comisión del 2% + IVA sobre el valor de la transacción, tanto para el vendedor como para el comprador.</li></ul>"
+        content: "La plataforma es transparente en sus costos. Para asegurar la claridad, aquí tienes un desglose detallado:<br/><br/><ul class='list-disc pl-5 space-y-2'><li class='mb-2'><b>Cuota de Suscripción:</b> Se cobra una única vez y corresponde al 3% + IVA sobre el valor total del capital al que suscribes. Este monto se prorratea (divide) en las primeras cuotas de tu plan para facilitar el pago.</li><li class='mb-2'><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li><li class='mb-2'><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de deuda que te queda en el plan. Este seguro protege a tu familia y al grupo en caso de fallecimiento.</li><li class='mb-2'><b>Comisión de Subasta (Mercado Secundario):</b> Si decides vender o comprar un plan en la subasta, se aplica una comisión del 2% + IVA sobre el valor de la transacción, tanto para el vendedor como para el comprador.</li></ul>"
     },
     {
         title: "Política de Privacidad y Uso de Datos",
@@ -50,7 +50,9 @@ export default function ReglasPage() {
                 {rules.sort((a,b) => a.title.localeCompare(b.title)).map((rule, index) => (
                     <AccordionItem value={`item-${index}`} key={index}>
                         <AccordionTrigger className="font-headline text-lg text-left">{rule.title}</AccordionTrigger>
-                        <AccordionContent className="text-base text-muted-foreground" dangerouslySetInnerHTML={{ __html: rule.content }} />
+                        <AccordionContent className="text-base text-muted-foreground">
+                           <div dangerouslySetInnerHTML={{ __html: rule.content }} />
+                        </AccordionContent>
                     </AccordionItem>
                 ))}
             </Accordion>
