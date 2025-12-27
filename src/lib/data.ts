@@ -186,6 +186,7 @@ const existingGroups: Group[] = [
   createGroup('2025052200001', 50000, 60, 'Activo', 120, '20/05/2024'),
   createGroup('2025052200002', 25000, 48, 'Abierto', 90, '15/06/2024'),
   createGroup('2025052200003', 100000, 120, 'Activo', 240, '01/07/2024'),
+  createGroup('2025052200005', 75000, 84, 'Activo', 150, '01/01/2023'),
   createGroup('2025052200006', 15000, 36, 'Cerrado', 72, '01/01/2020'),
 ];
 
@@ -310,7 +311,7 @@ const planForAuction1: UserPlan = {
     orderId: 116, 
     groupId: '2025052200001', 
     userId: 'user-2', 
-    payments: generatePaymentsForPlan(groups[0]),
+    payments: generatePaymentsForPlan(groups.find(g => g.id === '2025052200001')!),
     adjudicationStatus: 'Pendiente de Garantía',
     adjudicationMethod: 'Sorteo',
     adjudicationDate: new Date(new Date().setDate(new Date().getDate() - 1)).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'}),
@@ -319,11 +320,11 @@ const planForAuction1: UserPlan = {
 };
 
 // Simulate a plan with 3 overdue payments to trigger forced auction
-const planForForcedAuction = { 
+const planForForcedAuction: UserPlan = { 
     orderId: 99, 
     groupId: '2025052200005', 
     userId: 'user-3', 
-    payments: generatePaymentsForPlan(groups.find(g => g.id === '2025052200005')!).map((p, i) => {
+    payments: generatePaymentsForPlan(groups.find(g => g.id === '2025052200005')!, {}).map((p, i) => {
         const paymentDate = parse(p.date, 'dd/MM/yyyy', new Date());
         if (paymentDate < new Date() && i > 15 && i < 19) { // Make some past fees overdue
             const newPayment = { ...p, status: 'Vencido' as 'Vencido' };
@@ -337,7 +338,7 @@ const planForForcedAuction = {
     pendingSubscriptionFee: 550, // Example of pending fee
 };
 if (planForForcedAuction.payments.filter(p => p.status === 'Vencido').length >= 3) {
-    planForForcedAuction.forcedAuction = true;
+    (planForForcedAuction as any).forcedAuction = true;
 }
 userPlans.push(planForForcedAuction);
 
@@ -360,7 +361,7 @@ export const auctionPlans: AuctionPlan[] = [
     },
     {
         id: 'auc-2',
-        plan: { orderId: 88, groupId: '2025052200003', userId: 'user-3', payments: generatePaymentsForPlan(groups[2]), pendingSubscriptionFee: 0 },
+        plan: { orderId: 88, groupId: '2025052200003', userId: 'user-3', payments: generatePaymentsForPlan(groups.find(g => g.id === '2025052200003')!), pendingSubscriptionFee: 0 },
         group: groups.find(g => g.id === '2025052200003')!,
         sellerId: 'user-3',
         get minPrice() { 
