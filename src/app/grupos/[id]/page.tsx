@@ -221,6 +221,11 @@ export default function GroupDetailPage() {
   const comisionVentaEjemplo = precioBaseEjemplo * 0.02 * 1.21;
   const liquidacionMinimaEjemplo = precioBaseEjemplo - comisionVentaEjemplo;
 
+  // Example data for cancellation dialog
+  const penalidadRescisionEjemplo = capitalAportadoEjemplo * 0.05 * 1.21;
+  const comisionCompraPendienteEjemplo = plan?.acquiredViaAuction ? (capitalAportadoEjemplo * 0.02 * 1.21) : 0;
+  const montoARecibirEjemplo = capitalAportadoEjemplo - penalidadRescisionEjemplo - comisionCompraPendienteEjemplo;
+
 
   const auctionButton = (
     <AlertDialog>
@@ -252,7 +257,7 @@ export default function GroupDetailPage() {
                 <AlertDialogTitle>¿Estás seguro de que quieres subastar tu plan?</AlertDialogTitle>
                 <AlertDialogDescription className="space-y-4 pt-2">
                    <p>
-                        Tu plan se publicará en el mercado secundario. Para garantizar una venta transparente, la plataforma calcula un <strong>Precio Base</strong>.
+                        Tu plan se publicará en el mercado secundario. Para garantizar una venta transparente, la plataforma calcula un <strong>Precio Base</strong>. Este es el punto de partida para las ofertas.
                    </p>
                     <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
                         <h4 className="font-semibold text-foreground">Ejemplo de Cálculo del Precio Base:</h4>
@@ -302,21 +307,25 @@ export default function GroupDetailPage() {
                 )}
             </Tooltip>
         </TooltipProvider>
-        <AlertDialogContent>
+        <AlertDialogContent className="max-w-lg">
             <AlertDialogHeader>
                 <AlertDialogTitle className="flex items-center gap-2"><AlertTriangle className="text-destructive" /> ¿Estás seguro de que quieres dar de baja tu plan?</AlertDialogTitle>
-                <AlertDialogDescription className="space-y-3">
+                <AlertDialogDescription className="space-y-4 pt-2">
                     <p>
-                        Esta acción es irreversible. El capital que aportaste en <strong>alícuotas puras</strong> será retenido y se te devolverá al finalizar el plazo original del grupo. En ese momento, se aplicarán los siguientes descuentos:
+                        Esta acción es irreversible. El capital que aportaste en <strong>alícuotas puras</strong> será retenido y se te devolverá al finalizar el plazo original del grupo, con los descuentos correspondientes.
                     </p>
-                     <ul className='list-disc pl-5 text-sm space-y-1 text-muted-foreground'>
-                        <li><b>Penalidad por Rescisión:</b> Un 5% + IVA sobre el total de tus alícuotas puras aportadas.</li>
+                     <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
+                        <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Final (Estimado):</h4>
+                        <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
+                        <div className="flex justify-between"><span>Penalidad por Rescisión (5% + IVA):</span> <span className="font-medium">- USD {formatCurrency(penalidadRescisionEjemplo)}</span></div>
                         {plan?.acquiredViaAuction && (
-                            <li><b>Comisión de Compra Pendiente:</b> Si adquiriste este plan en una subasta, se descontará la comisión de compra (2% + IVA) que estaba pendiente.</li>
+                            <div className="flex justify-between"><span>Comisión de Compra Pendiente:</span> <span className="font-medium">- USD {formatCurrency(comisionCompraPendienteEjemplo)}</span></div>
                         )}
-                    </ul>
+                        <Separator />
+                        <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (al final del plazo):</span> <span>USD {formatCurrency(montoARecibirEjemplo)}</span></div>
+                    </div>
                     <p>
-                       Recibirás la liquidación final en tu wallet.
+                       Recibirás la liquidación final en tu wallet una vez que el grupo haya finalizado.
                     </p>
                 </AlertDialogDescription>
             </AlertDialogHeader>
@@ -780,6 +789,8 @@ export default function GroupDetailPage() {
     </div>
   );
 }
+
+    
 
     
 
