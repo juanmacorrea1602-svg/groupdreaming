@@ -57,7 +57,7 @@ export default function Header() {
           <Button variant="ghost" asChild className="hidden md:inline-flex">
             <Link href="/subastas">Subastas</Link>
           </Button>
-          <Button variant="ghost" asChild className="hidden md-inline-flex">
+          <Button variant="ghost" asChild className="hidden md:inline-flex">
             <Link href="/reglas">Reglas</Link>
           </Button>
           <Button asChild>
