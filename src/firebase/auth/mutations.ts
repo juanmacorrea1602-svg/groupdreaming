@@ -1,59 +1,61 @@
+
 'use client';
 
-import {
-  Auth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  GoogleAuthProvider,
-  updateProfile,
-} from 'firebase/auth';
-import { doc, setDoc, getDoc, Firestore } from 'firebase/firestore';
-
-const googleProvider = new GoogleAuthProvider();
-
-const createUserProfile = async (db: Firestore, user: { uid: string, displayName: string | null, email: string | null, photoURL: string | null }) => {
-  const userProfile = {
-    id: user.uid,
-    name: user.displayName,
-    email: user.email,
-    avatarUrl: user.photoURL,
-  };
-  await setDoc(doc(db, 'users', user.uid), userProfile, { merge: true });
-};
+// In a real app, this would be wired to Firebase Auth.
+// For this mock, we'll just use localStorage.
 
 // Sign up with email and password
-export const signUpWithEmail = async (auth: Auth, db: Firestore, email: string, password: string, displayName: string) => {
-  const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-  const user = userCredential.user;
-
-  // Update user profile with display name
-  await updateProfile(user, { displayName });
-
-  // Asynchronously create the user profile in Firestore
-  createUserProfile(db, user).catch(console.error);
-
-  return userCredential;
+export const signUpWithEmail = async (email: string, password: string, displayName: string) => {
+  // Simulate network delay
+  await new Promise(resolve => setTimeout(resolve, 1000));
+  
+  // Basic validation
+  if (!email || !password || !displayName) {
+    throw new Error("Todos los campos son requeridos.");
+  }
+  
+  // In a real app, you would call createUserWithEmailAndPassword here.
+  // For now, we just simulate success.
+  
+  localStorage.setItem('isAuthenticated', 'true');
+  
+  return {
+    user: {
+      uid: `mock-uid-${Date.now()}`,
+      email,
+      displayName,
+    }
+  };
 };
 
 // Sign in with email and password
-export const signInWithEmail = async (auth: Auth, email: string, password: string) => {
-  return signInWithEmailAndPassword(auth, email, password);
+export const signInWithEmail = async (email: string, password: string) => {
+  // Simulate network delay
+  await new Promise(resolve => setTimeout(resolve, 1000));
+
+  if (email === 'error@test.com') {
+      throw new Error("Usuario o contraseña incorrectos.");
+  }
+  
+  // In a real app, you would call signInWithEmailAndPassword here.
+  // For now, we just simulate success.
+  
+  localStorage.setItem('isAuthenticated', 'true');
+  
+  return {
+    user: {
+      uid: `mock-uid-${Date.now()}`,
+      email,
+      displayName: 'Usuario Mock',
+    }
+  };
 };
 
-// Sign in with Google
-export const signInWithGoogle = async (auth: Auth, db: Firestore) => {
-  const result = await signInWithPopup(auth, googleProvider);
-  const user = result.user;
+// Sign out
+export const signOutUser = async () => {
+  // Simulate network delay
+  await new Promise(resolve => setTimeout(resolve, 500));
   
-  // Check if user profile exists, if not, create it
-  const userRef = doc(db, 'users', user.uid);
-  const userDoc = await getDoc(userRef);
-  
-  if (!userDoc.exists()) {
-    // Asynchronously create the user profile
-    createUserProfile(db, user).catch(console.error);
-  }
-
-  return result;
+  // In a real app, you would call signOut(auth) here.
+  localStorage.removeItem('isAuthenticated');
 };

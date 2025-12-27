@@ -16,15 +16,30 @@ import {
   DropdownMenuSeparator
 } from '../ui/dropdown-menu';
 import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
+import { signOutUser } from '@/firebase/auth/mutations';
 
 export default function Header() {
   const { isAuthenticated } = useUser();
   const router = useRouter();
+  const { toast } = useToast();
 
-  const handleLogout = () => {
-    localStorage.removeItem('isAuthenticated');
-    router.push('/sobre-nosotros');
-    router.refresh();
+  const handleLogout = async () => {
+    try {
+      await signOutUser();
+      router.push('/sobre-nosotros');
+      router.refresh();
+      toast({
+        title: 'Has cerrado sesión',
+        description: 'Vuelve pronto.',
+      });
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'No se pudo cerrar la sesión. Inténtalo de nuevo.',
+      });
+    }
   };
 
 
@@ -64,7 +79,7 @@ export default function Header() {
           <Button variant="ghost" asChild className="hidden md:inline-flex">
             <Link href="/subastas">Subastas</Link>
           </Button>
-          <Button variant="ghost" asChild className="hidden md:inline-flex">
+          <Button variant="ghost" asChild className="hidden md-inline-flex">
             <Link href="/reglas">Reglas</Link>
           </Button>
           <Button asChild>

@@ -16,6 +16,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import { signUpWithEmail } from '@/firebase/auth/mutations';
 
 const formSchema = z.object({
   fullName: z.string().min(3, 'El nombre es requerido'),
@@ -39,15 +40,22 @@ export function RegisterForm() {
     mode: 'onChange',
   });
 
-  const onSubmit = (data: RegisterFormValues) => {
-    console.log(data);
-    localStorage.setItem('isAuthenticated', 'true');
-    toast({
-        title: "¡Registro exitoso!",
-        description: "Tu cuenta ha sido creada y has iniciado sesión."
-    });
-    router.push('/mis-grupos');
-    router.refresh(); // Force a refresh to re-evaluate the layout
+  const onSubmit = async (data: RegisterFormValues) => {
+    try {
+      await signUpWithEmail(data.email, data.password, data.fullName);
+      toast({
+          title: "¡Registro exitoso!",
+          description: "Tu cuenta ha sido creada y has iniciado sesión."
+      });
+      router.push('/mis-grupos');
+      router.refresh();
+    } catch (error: any) {
+       toast({
+        variant: "destructive",
+        title: "Error en el registro",
+        description: error.message || "No se pudo crear la cuenta. Por favor, intenta de nuevo.",
+      });
+    }
   };
 
   return (
@@ -92,8 +100,8 @@ export function RegisterForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">
-          Crear Cuenta
+        <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+          {form.formState.isSubmitting ? "Creando cuenta..." : "Crear Cuenta"}
         </Button>
       </form>
     </Form>
