@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Represents a user's public and private profile information.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for the user, matching the Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL for the user's avatar image."
+        }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "Group": {
+      "title": "Investment Group",
+      "description": "Represents a collective investment group.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for the group."
+        },
+        "capital": {
+          "type": "number",
+          "description": "The total capital amount of the group in USD."
+        },
+        "term": {
+          "type": "number",
+          "description": "The duration of the group plan in months."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Abierto", "Pendiente", "Activo", "Cerrado"],
+          "description": "The current status of the group."
+        },
+        "memberIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of user IDs who are members of this group."
+        }
+      },
+      "required": ["id", "capital", "term", "status", "memberIds"]
+    },
+    "Plan": {
+      "title": "User Investment Plan",
+      "description": "Represents a user's specific investment plan within a group.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique ID for the plan."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who owns this plan."
+        },
+        "groupId": {
+          "type": "string",
+          "description": "The ID of the group this plan belongs to."
+        },
+        "orderId": {
+          "type": "number",
+          "description": "The order number of the user within the group."
+        }
+      },
+      "required": ["id", "userId", "groupId", "orderId"]
+    }
+  },
+  "auth": {
+    "providers": ["email", "google.com"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores private user profiles, accessible only by the owner."
+    },
+    "/groups/{groupId}": {
+      "schema": {
+        "$ref": "#/entities/Group"
+      },
+      "description": "Stores shared investment groups. Publicly listable, but details require authentication."
+    },
+    "/groups/{groupId}/plans/{planId}": {
+      "schema": {
+        "$ref": "#/entities/Plan"
+      },
+      "description": "A subcollection storing individual investment plans. Access is restricted to the plan owner."
+    }
+  }
+}

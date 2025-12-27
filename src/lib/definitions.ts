@@ -16,6 +16,7 @@ export type Group = {
   totalMembers: number;
   averageFee: number;
   adjudicationHistory?: AdjudicationHistory[];
+  memberIds?: string[];
 };
 
 export type FeePayment = {
@@ -33,6 +34,7 @@ export type FeePayment = {
 };
 
 export type UserPlan = {
+  id: string;
   orderId: number;
   groupId: string;
   userId: string;
@@ -71,9 +73,10 @@ export type Wallet = {
   };
 };
 
-export type User = {
+export type UserProfile = {
     id: string;
     name: string;
+    email: string;
     avatarUrl: string;
     reliabilityScore: number;
     scoringFactors: string;

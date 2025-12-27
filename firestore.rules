@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Rules for user profiles
+    // - Only the owner can read or write their own profile.
+    // - No one can list all users.
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      allow list: if false;
+    }
+
+    // Rules for groups
+    // - Anyone can list open groups.
+    // - Authenticated users can read the details of any group.
+    // - Only an admin can create, update, or delete groups (for now).
+    match /groups/{groupId} {
+      allow list: if true; // Allows fetching the list of groups
+      allow get: if isSignedIn(); // Allows reading a single group document if authenticated
+      
+      // Creation, update and deletion are restricted. 
+      // This would typically be handled by backend functions or an admin role.
+      allow create, update, delete: if false; 
+
+      // Rules for user plans within a group
+      // - A user can only read their own plan.
+      // - A user can only create/update/delete their own plan.
+      match /plans/{planId} {
+        allow read, write: if isSignedIn() && resource.data.userId == request.auth.uid;
+        allow list: if isSignedIn(); // Users can list plans, but client-side queries should filter by userId.
+      }
+    }
+  }
+}
