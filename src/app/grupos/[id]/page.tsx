@@ -256,9 +256,9 @@ export default function GroupDetailPage() {
             <AlertDialogHeader>
                 <AlertDialogTitle>¿Estás seguro de que quieres subastar tu plan?</AlertDialogTitle>
                 <AlertDialogDescription className="space-y-4 pt-2">
-                   <p>
+                   <div>
                         Tu plan se publicará en el mercado secundario. Para garantizar una venta transparente, la plataforma calcula un <strong>Precio Base</strong>. Este es el punto de partida para las ofertas.
-                   </p>
+                   </div>
                     <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
                         <h4 className="font-semibold text-foreground">Ejemplo de Cálculo del Precio Base:</h4>
                         <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
@@ -274,9 +274,9 @@ export default function GroupDetailPage() {
                         <Separator />
                         <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (Estimado):</span> <span>USD {formatCurrency(liquidacionMinimaEjemplo)}</span></div>
                     </div>
-                   <p>
+                   <div>
                         Los compradores ofertarán a partir del Precio Base. Esta acción es irreversible una vez que se confirma la subasta.
-                   </p>
+                   </div>
                 </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
@@ -311,9 +311,9 @@ export default function GroupDetailPage() {
             <AlertDialogHeader>
                 <AlertDialogTitle className="flex items-center gap-2"><AlertTriangle className="text-destructive" /> ¿Estás seguro de que quieres dar de baja tu plan?</AlertDialogTitle>
                 <AlertDialogDescription className="space-y-4 pt-2">
-                    <p>
+                    <div>
                         Esta acción es irreversible. El capital que aportaste en <strong>alícuotas puras</strong> será retenido y se te devolverá al finalizar el plazo original del grupo, con los descuentos correspondientes.
-                    </p>
+                    </div>
                      <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
                         <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Final (Estimado):</h4>
                         <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
@@ -324,9 +324,9 @@ export default function GroupDetailPage() {
                         <Separator />
                         <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (al final del plazo):</span> <span>USD {formatCurrency(montoARecibirEjemplo)}</span></div>
                     </div>
-                    <p>
+                    <div>
                        Recibirás la liquidación final en tu wallet una vez que el grupo haya finalizado.
-                    </p>
+                    </div>
                 </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
@@ -569,7 +569,7 @@ export default function GroupDetailPage() {
                             <AlertDialogHeader>
                             <AlertDialogTitle>Confirmar Suscripción</AlertDialogTitle>
                             <AlertDialogDescription className="space-y-4">
-                                <p>Para unirte, debes tener el monto de la primera cuota (aprox. USD {formatCurrency(genericPayments[0]?.total || 0)}) disponible en tu wallet o un método de pago válido configurado. Una vez que el grupo se complete, el débito se realizará automáticamente.</p>
+                                <div>Para unirte, debes tener el monto de la primera cuota (aprox. USD {formatCurrency(genericPayments[0]?.total || 0)}) disponible en tu wallet o un método de pago válido configurado. Una vez que el grupo se complete, el débito se realizará automáticamente.</div>
                                 <div className='text-foreground text-left'>
                                     <Label className='font-medium'>Seleccionar método de pago para débito automático:</Label>
                                     <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
