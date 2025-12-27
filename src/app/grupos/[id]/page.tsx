@@ -89,10 +89,6 @@ export default function GroupDetailPage() {
     });
   };
 
-  const adjudicationMonths = group.status === 'Activo' && group.adjudicationHistory
-    ? group.adjudicationHistory.map(h => h.month.toLowerCase())
-    : [];
-
   const genericPayments = !plan ? generateGenericPayments(group) : [];
 
   const handleJoin = () => {
@@ -602,26 +598,24 @@ export default function GroupDetailPage() {
                                 <TableBody>
                                     {(plan?.payments || genericPayments).map(fee => {
                                         let adjudicationInfo = null;
-                                        if (plan && group.status === 'Activo') {
+                                        if (plan && group.status === 'Activo' && group.adjudicationHistory) {
                                             const feeDate = parse(fee.date, 'dd/MM/yyyy', new Date());
                                             if (isValid(feeDate)) {
-                                                const monthString = format(feeDate, 'MMMM yyyy', { locale: es });
-                                                if (adjudicationMonths.includes(monthString.toLowerCase())) {
-                                                    const historyItem = group.adjudicationHistory?.find(item => item.month.toLowerCase() === monthString.toLowerCase());
-                                                    if (historyItem) {
-                                                        adjudicationInfo = (
-                                                            <div className="flex items-center justify-center gap-4">
-                                                                <div className="flex items-center gap-1">
-                                                                    <Ticket className="h-4 w-4 text-blue-500" />
-                                                                    <Badge variant="secondary">#{historyItem.lotteryWinner}</Badge>
-                                                                </div>
-                                                                <div className="flex items-center gap-1">
-                                                                    <HandCoins className="h-4 w-4 text-green-500" />
-                                                                    <Badge variant="secondary">#{historyItem.bidWinner}</Badge>
-                                                                </div>
+                                                const monthString = format(feeDate, 'MMMM yyyy', { locale: es }).toLowerCase();
+                                                const historyItem = group.adjudicationHistory.find(item => item.month.toLowerCase() === monthString);
+                                                if (historyItem) {
+                                                    adjudicationInfo = (
+                                                        <div className="flex items-center justify-center gap-4">
+                                                            <div className="flex items-center gap-1">
+                                                                <Ticket className="h-4 w-4 text-blue-500" />
+                                                                <Badge variant="secondary">#{historyItem.lotteryWinner}</Badge>
                                                             </div>
-                                                        );
-                                                    }
+                                                            <div className="flex items-center gap-1">
+                                                                <HandCoins className="h-4 w-4 text-green-500" />
+                                                                <Badge variant="secondary">#{historyItem.bidWinner}</Badge>
+                                                            </div>
+                                                        </div>
+                                                    );
                                                 }
                                             }
                                         }
