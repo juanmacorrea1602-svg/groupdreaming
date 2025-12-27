@@ -48,7 +48,7 @@ const group8StartDate = format(firstOfCurrentMonth, 'dd/MM/yyyy');
 
 const monthsSinceGroup1Start = differenceInMonths(now, parse(group1StartDate, 'dd/MM/yyyy', new Date())) + 1;
 const monthsSinceGroup4Start = differenceInMonths(now, parse(group4StartDate, 'dd/MM/yyyy', new Date())) + 1;
-const monthsSinceGroup8Start = differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date())) > 0 ? differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date())) : 0;
+const monthsSinceGroup8Start = differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date()));
 
 
 export const allGroups: Group[] = [
@@ -59,16 +59,14 @@ export const allGroups: Group[] = [
     { id: 'GR-005', capital: 10000, term: 24, status: 'Abierto', statusDate: '01/07/2024', members: 10, totalMembers: 48, averageFee: 510.00 },
     { id: 'GR-006', capital: 10000, term: 36, status: 'Abierto', statusDate: '01/07/2024', members: 40, totalMembers: 72, averageFee: 340.50 },
     { id: 'GR-007', capital: 25000, term: 40, status: 'Abierto', statusDate: '01/07/2024', members: 5, totalMembers: 80, averageFee: 700.00 },
-    { id: 'GR-008', capital: 30000, term: 30, status: 'Activo', statusDate: group8StartDate, members: 60, totalMembers: 60, adjudicationHistory: monthsSinceGroup8Start > 0 ? generateAdjudicationHistory(group8StartDate, monthsSinceGroup8Start) : undefined },
+    { id: 'GR-008', capital: 30000, term: 30, status: 'Activo', statusDate: group8StartDate, members: 60, totalMembers: 60, averageFee: 1150.00, adjudicationHistory: monthsSinceGroup8Start > 0 ? generateAdjudicationHistory(group8StartDate, monthsSinceGroup8Start) : undefined },
 ];
 
 export const allPlans: { [key: string]: UserPlan } = {
-    // Total Capital: 20k + 10k + 25k + 30k = 85k (under 150k limit)
-    // Total Groups: 4 (under 5 limit)
     'GR-002': { orderId: 15, groupId: 'GR-002', userId: 'user-123', payments: generatePayments(48, 20000, 0) },
     'GR-006': { orderId: 21, groupId: 'GR-006', userId: 'user-123', payments: generatePayments(36, 10000, 0) },
     'GR-007': { orderId: 7, groupId: 'GR-007', userId: 'user-123', payments: generatePayments(40, 25000, 0) },
-    'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, monthsSinceGroup8Start), adjudicationStatus: 'Pendiente de Garantía', adjudicationMethod: 'Licitación', adjudicationDate: format(addMonths(parse(group8StartDate, 'dd/MM/yyyy', new Date()), monthsSinceGroup8Start-1), 'dd/MM/yyyy') },
+    'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, monthsSinceGroup8Start > 0 ? monthsSinceGroup8Start : 0), adjudicationStatus: 'Pendiente de Garantía', adjudicationMethod: 'Licitación', adjudicationDate: monthsSinceGroup8Start > 0 ? format(addMonths(parse(group8StartDate, 'dd/MM/yyyy', new Date()), monthsSinceGroup8Start-1), 'dd/MM/yyyy') : format(parse(group8StartDate, 'dd/MM/yyyy', new Date()), 'dd/MM/yyyy') },
 };
 
 
