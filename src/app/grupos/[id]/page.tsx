@@ -290,13 +290,6 @@ export default function GroupDetailPage() {
       <Button disabled={isBidDisabled}><HandCoins className="mr-2 h-4 w-4" /> Licitar</Button>
   );
   
-  const handleApproveGuarantee = () => {
-    toast({
-        title: "¡Felicitaciones! Garantía Aprobada",
-        description: `Has sido adjudicado en el grupo ${group.id}. El capital está disponible en tu wallet.`
-    })
-  }
-
   return (
     <div className="container mx-auto px-0 space-y-8">
         <div className="flex justify-between items-start">
@@ -309,8 +302,7 @@ export default function GroupDetailPage() {
             </Badge>
         </div>
 
-      <div className="grid grid-cols-1 gap-8">
-        <div className="space-y-8">
+      <div className="space-y-8">
             {plan ? (
                  <Card>
                     <CardHeader>
@@ -348,6 +340,7 @@ export default function GroupDetailPage() {
                             </div>
                         </div>
                         <div className="border-t pt-4 flex flex-wrap items-center gap-2">
+                            <div className="flex flex-wrap gap-2">
                              <AlertDialog>
                                 <TooltipProvider>
                                     <Tooltip>
@@ -493,9 +486,7 @@ export default function GroupDetailPage() {
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
                             </AlertDialog>
-                            {plan?.adjudicationStatus === 'Pendiente de Garantía' && (
-                                <Button onClick={handleApproveGuarantee} className="bg-green-600 hover:bg-green-700">Aprobar Garantía (Sim)</Button>
-                            )}
+                            </div>
                             <div className="flex gap-2 ml-auto">
                                 {auctionButton}
                                 {cancellationButton}
@@ -516,7 +507,54 @@ export default function GroupDetailPage() {
                     </CardContent>
                 </Card>
             )}
-            
+
+            <Card>
+                 <CardHeader>
+                    <CardTitle className="font-headline text-xl">Info del Grupo</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 text-sm">
+                    <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground flex items-center gap-2"><Users className="h-4 w-4" /> Miembros</span>
+                        <span className="font-medium">{group.members} / {group.totalMembers}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground flex items-center gap-2"><Calendar className="h-4 w-4" /> Plazo</span>
+                        <span className="font-medium">{group.term} cuotas</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground flex items-center gap-2"><Target className="h-4 w-4" /> Cuota Promedio</span>
+                        <span className="font-medium">USD {formatCurrency(group.averageFee)}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground flex items-center gap-2"><Award className="h-4 w-4" /> Adjudicaciones</span>
+                         <TooltipProvider>
+                            <div className="flex items-center gap-3">
+                            <Tooltip>
+                                <TooltipTrigger>
+                                <div className="flex items-center gap-1 font-medium">
+                                    <Ticket className="h-4 w-4" /> 1/mes
+                                </div>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                <p>1 por Sorteo</p>
+                                </TooltipContent>
+                            </Tooltip>
+                            <Tooltip>
+                                <TooltipTrigger>
+                                <div className="flex items-center gap-1 font-medium">
+                                    <HandCoins className="h-4 w-4" /> 1/mes
+                                </div>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                <p>1 por Licitación</p>
+                                </TooltipContent>
+                            </Tooltip>
+                            </div>
+                        </TooltipProvider>
+                    </div>
+                </CardContent>
+            </Card>
+
             <AlertDialog open={!!selectedFeeDetail} onOpenChange={(open) => !open && setSelectedFeeDetail(null)}>
                 <Card>
                     <CardHeader>
@@ -652,57 +690,7 @@ export default function GroupDetailPage() {
                     </AlertDialogContent>
                 )}
             </AlertDialog>
-            
-            <Card>
-                 <CardHeader>
-                    <CardTitle className="font-headline text-xl">Info del Grupo</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 text-sm">
-                    <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground flex items-center gap-2"><Users className="h-4 w-4" /> Miembros</span>
-                        <span className="font-medium">{group.members} / {group.totalMembers}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground flex items-center gap-2"><Calendar className="h-4 w-4" /> Plazo</span>
-                        <span className="font-medium">{group.term} cuotas</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground flex items-center gap-2"><Target className="h-4 w-4" /> Cuota Promedio</span>
-                        <span className="font-medium">USD {formatCurrency(group.averageFee)}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground flex items-center gap-2"><Award className="h-4 w-4" /> Adjudicaciones</span>
-                         <TooltipProvider>
-                            <div className="flex items-center gap-3">
-                            <Tooltip>
-                                <TooltipTrigger>
-                                <div className="flex items-center gap-1 font-medium">
-                                    <Ticket className="h-4 w-4" /> 1/mes
-                                </div>
-                                </TooltipTrigger>
-                                <TooltipContent>
-                                <p>1 por Sorteo</p>
-                                </TooltipContent>
-                            </Tooltip>
-                            <Tooltip>
-                                <TooltipTrigger>
-                                <div className="flex items-center gap-1 font-medium">
-                                    <HandCoins className="h-4 w-4" /> 1/mes
-                                </div>
-                                </TooltipTrigger>
-                                <TooltipContent>
-                                <p>1 por Licitación</p>
-                                </TooltipContent>
-                            </Tooltip>
-                            </div>
-                        </TooltipProvider>
-                    </div>
-                </CardContent>
-            </Card>
-
         </div>
-      </div>
     </div>
   );
 }
-
