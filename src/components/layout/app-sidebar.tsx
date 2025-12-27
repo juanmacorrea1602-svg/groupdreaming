@@ -14,24 +14,20 @@ import { usePathname } from 'next/navigation';
 import { Button } from '../ui/button';
 
 export const DreamingIcon = (props: LucideProps) => (
-  <svg
+  <svg 
     {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
+    xmlns="http://www.w3.org/2000/svg" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="currentColor" 
+    strokeWidth="2" 
+    strokeLinecap="round" 
     strokeLinejoin="round"
   >
-    <path d="M12 2a10 10 0 1 0 10 10" />
-    <path d="M12 2a10 10 0 1 1 10 10" />
-    <path d="m15.5 15.5-3 3-3-3" />
-    <path d="m12.5 12.5-3 3-3-3" />
-    <path d="m9.5 9.5-3 3-3-3" />
-    <path d="m6.5 6.5-3 3-3-3" />
+    <path d="M17.5 19H9.5C7 19 5 17 5 14.5C5 12 7 10 9.5 10H14.5C17 10 19 12 19 14.5C19 17 17 19 14.5 19.5" />
+    <path d="M12 2L12 5" />
+    <path d="M19.07 4.93L17 7" />
+    <path d="M4.93 4.93L7 7" />
   </svg>
 );
 
