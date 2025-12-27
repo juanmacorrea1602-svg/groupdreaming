@@ -1,4 +1,8 @@
+
+'use client';
+
 import type { Group, UserPlan, AuctionPlan, User, FeePayment } from './definitions';
+import { parse, differenceInDays } from 'date-fns';
 
 export const currentUser: User = {
     id: 'user-1',
@@ -55,6 +59,24 @@ export const users: User[] = [
 ];
 
 const IVA = 1.21;
+const DAILY_MORA_RATE = 0.00026115; // 0.026115%
+
+const calculateMora = (fee: { total: number, date: string, status: FeePayment['status'] }): number => {
+    if (fee.status !== 'Vencido') {
+        return 0;
+    }
+    const dueDate = parse(fee.date, 'dd/MM/yyyy', new Date());
+    const daysLate = differenceInDays(new Date(), dueDate);
+
+    if (daysLate <= 0) {
+        return 0;
+    }
+
+    const originalAmount = fee.total;
+    const compoundInterest = originalAmount * (Math.pow(1 + DAILY_MORA_RATE, daysLate) - 1);
+    
+    return compoundInterest;
+};
 
 const generateBasePayment = (group: Group, feeNumber: number): Omit<FeePayment, 'feeNumber' | 'date' | 'status' | 'total'> => {
     const alicuota = group.capital / group.term;
@@ -87,25 +109,34 @@ export const generatePaymentsForPlan = (group: Group, plan: Partial<UserPlan> = 
     for (let i = 0; i < group.term; i++) {
         const paymentDate = new Date(startDate);
         paymentDate.setMonth(startDate.getMonth() + i);
+        paymentDate.setDate(15); // Set due date to 15th of each month
 
         const basePayment = generateBasePayment(group, i + 1);
-        let total = basePayment.alicuota + basePayment.gastosAdmin + basePayment.seguroVida + basePayment.suscripcion;
+        const baseTotal = basePayment.alicuota + basePayment.gastosAdmin + basePayment.seguroVida + basePayment.suscripcion;
         
         const isPaid = paymentDate < new Date();
-        const isOverdue = !isPaid && paymentDate < new Date(new Date().setDate(new Date().getDate() - 15));
+        const isOverdue = !isPaid && paymentDate < new Date();
 
         let payment: FeePayment = {
             ...basePayment,
             feeNumber: i + 1,
             date: paymentDate.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'}),
             status: isPaid ? 'Pagado' : isOverdue ? 'Vencido' : 'Pendiente',
-            total,
+            total: baseTotal,
         };
 
-        if (group.id === '2025052200001' && i === 1) { // Late fee
-            payment.mora = 150.50;
-            payment.status = 'Pagado'; 
-            payment.total += 150.50;
+        if (payment.status === 'Vencido') {
+            const mora = calculateMora({ total: baseTotal, date: payment.date, status: payment.status });
+            payment.mora = mora;
+            payment.total += mora;
+        }
+
+        if (group.id === '2025052200001' && i === 1) { // Example of a previously paid late fee
+             if (payment.status !== 'Vencido') {
+                payment.mora = 15.50; // hardcoded for past example
+                payment.status = 'Pagado'; 
+                payment.total += 15.50;
+            }
         }
         
         payments.push(payment);
@@ -303,7 +334,14 @@ const planForForcedAuction = {
     groupId: '2025052200005', 
     userId: 'user-3', 
     payments: generatePaymentsForPlan(groups.find(g => g.id === '2025052200005')!).map((p, i) => {
-        if (i > 2 && i < 6) return { ...p, status: 'Vencido' as 'Vencido' };
+        const paymentDate = parse(p.date, 'dd/MM/yyyy', new Date());
+        if (paymentDate < new Date() && i > 15 && i < 19) { // Make some past fees overdue
+            const newPayment = { ...p, status: 'Vencido' as 'Vencido' };
+            const mora = calculateMora({ total: newPayment.total, date: newPayment.date, status: newPayment.status });
+            newPayment.mora = mora;
+            newPayment.total += mora;
+            return newPayment;
+        }
         return p;
     }),
     pendingSubscriptionFee: 550, // Example of pending fee
@@ -367,3 +405,5 @@ export const getPlanDetails = (groupId: string): UserPlan | undefined => {
 export const getCurrentUser = (): User => {
     return currentUser;
 }
+
+    
