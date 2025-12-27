@@ -9,7 +9,7 @@ const rules = [
     },
     {
         title: "Adjudicación y Presentación de Garantías",
-        content: "El sorteo se realiza en vivo y es transmitido a todos los miembros del grupo. Tras resultar adjudicado (por sorteo o licitación), el miembro tiene 48 horas hábiles para aceptar la adjudicación a través de la plataforma. Una vez aceptada, dispone de 72 horas hábiles para presentar las garantías solicitadas (ej. recibo de sueldo, garantía propietaria o seguro de caución). El incumplimiento de estos plazos puede resultar en la pérdida del derecho de adjudicación para el mes en curso."
+        content: "El sorteo se realiza en vivo y es transmitido a todos los miembros del grupo. Tras resultar adjudicado (por sorteo o licitación), el miembro tiene 48 horas corridas para aceptar la adjudicación a través de la plataforma. Una vez aceptada, dispone de 72 horas hábiles para presentar las garantías solicitadas (ej. recibo de sueldo, garantía propietaria o seguro de caución). El incumplimiento de estos plazos puede resultar en la pérdida del derecho de adjudicación para el mes en curso."
     },
     {
         title: "Incumplimiento de Licitación Ganadora",
