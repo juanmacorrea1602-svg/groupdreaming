@@ -63,7 +63,7 @@ export function GroupCard({ group }: GroupCardProps) {
         toast({
             variant: "destructive",
             title: "Límite de capital excedido",
-            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR')}) más este grupo (USD ${group.capital.toLocaleString('es-AR')}) excede el límite de USD 150.000.`,
+            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) más este grupo (USD ${group.capital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) excede el límite de USD 150.000.`,
         });
     }
   };
@@ -82,7 +82,7 @@ export function GroupCard({ group }: GroupCardProps) {
       <CardHeader>
         <div className="flex justify-between items-start">
             <div>
-                <CardTitle className="font-headline text-2xl">USD {capital.toLocaleString('es-AR')}</CardTitle>
+                <CardTitle className="font-headline text-2xl">USD {capital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</CardTitle>
                 <CardDescription className="font-mono text-xs pt-1">GRUPO ID {id}</CardDescription>
             </div>
             <Badge variant="outline" className={`font-semibold ${currentStatus.color} border-current`}>

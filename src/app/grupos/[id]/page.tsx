@@ -119,7 +119,7 @@ export default function GroupDetailPage() {
         toast({
             variant: "destructive",
             title: "Límite de capital excedido",
-            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR')}) más este grupo (USD ${group.capital.toLocaleString('es-AR')}) excede el límite de USD 150.000.`,
+            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) más este grupo (USD ${group.capital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) excede el límite de USD 150.000.`,
         });
         return false;
     }
@@ -193,7 +193,7 @@ export default function GroupDetailPage() {
     <div className="container mx-auto px-0 space-y-8">
         <div className="flex justify-between items-start">
             <div>
-                 <PageHeader title={`Grupo USD ${group.capital.toLocaleString('es-AR')}`} />
+                 <PageHeader title={`Grupo USD ${group.capital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
                  <span className="font-mono text-xs -mt-8 block text-muted-foreground">ID: {group.id}</span>
             </div>
             <Badge variant="outline" className={`font-semibold text-base mt-4 ${currentStatus.color}`}>

@@ -63,7 +63,7 @@ export function GroupTable({ groups }: GroupTableProps) {
         toast({
             variant: "destructive",
             title: "Límite de capital excedido",
-            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR')}) más este grupo (USD ${group.capital.toLocaleString('es-AR')}) excede el límite de USD 150.000.`,
+            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) más este grupo (USD ${group.capital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) excede el límite de USD 150.000.`,
         });
         return false;
     }
@@ -103,7 +103,7 @@ export function GroupTable({ groups }: GroupTableProps) {
               return (
                 <TableRow key={group.id}>
                   <TableCell className="font-medium">
-                    {group.capital.toLocaleString('es-AR')}
+                    {group.capital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </TableCell>
                   <TableCell>{group.term} cuotas</TableCell>
                   <TableCell>
@@ -136,7 +136,7 @@ export function GroupTable({ groups }: GroupTableProps) {
             <AlertDialogHeader>
               <AlertDialogTitle>Confirmar Suscripción</AlertDialogTitle>
               <AlertDialogDescription className="space-y-4 pt-2">
-                <p>Para unirte a <strong>Grupo USD {selectedGroup.capital.toLocaleString('es-AR')}</strong>, debes tener el monto de la primera cuota (aprox. USD {firstFee.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}) disponible. Una vez que el grupo se complete, el débito se realizará automáticamente.</p>
+                <p>Para unirte a <strong>Grupo USD {selectedGroup.capital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>, debes tener el monto de la primera cuota (aprox. USD {firstFee.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}) disponible. Una vez que el grupo se complete, el débito se realizará automáticamente.</p>
                 <div className='text-foreground text-left'>
                     <Label className='font-medium'>Seleccionar método de pago para débito automático:</Label>
                     <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>

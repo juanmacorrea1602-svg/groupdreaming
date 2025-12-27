@@ -25,7 +25,7 @@ const feeRanges = Array.from({ length: Math.ceil(maxAverageFee / feeRangeStep) }
   const max = (i + 1) * feeRangeStep - 1;
   return { 
     id: `fee-range-${min}-${max}`,
-    label: `$${min.toLocaleString('es-AR')} - $${max.toLocaleString('es-AR')}`, 
+    label: `$${min.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} - $${max.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 
     min, 
     max 
   };
@@ -123,7 +123,7 @@ export default function GruposPage() {
                       onCheckedChange={() => handleCapitalChange(option)}
                     />
                     <Label htmlFor={`capital-${option}`} className="font-normal">
-                      {option.toLocaleString('es-AR')}
+                      {option.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </Label>
                   </div>
                 ))}

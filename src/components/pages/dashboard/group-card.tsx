@@ -72,7 +72,7 @@ export function GroupCard({ group }: GroupCardProps) {
       <CardHeader>
         <div className="flex justify-between items-start">
             <div>
-                <CardTitle className="font-headline text-2xl">USD {capital.toLocaleString('es-AR')}</CardTitle>
+                <CardTitle className="font-headline text-2xl">USD {capital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</CardTitle>
                 <CardDescription className="font-mono text-xs pt-1">GRUPO ID {id}</CardDescription>
             </div>
             <div className="text-right">
