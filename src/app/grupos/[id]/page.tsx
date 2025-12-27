@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Clock, CheckCircle, Users, Calendar, Target, Award, Ticket, ShieldQuestion, CircleSlash } from 'lucide-react';
+import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Clock, CheckCircle, Users, Calendar, Target, Award, Ticket, ShieldQuestion, CircleSlash, Eye } from 'lucide-react';
 import type { FeePayment } from '@/lib/definitions';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { eachMonthOfInterval, format, isValid, parse } from 'date-fns';
@@ -48,6 +48,7 @@ export default function GroupDetailPage() {
   const [paymentMethod, setPaymentMethod] = useState("wallet");
   const [bidInstallments, setBidInstallments] = useState([1]);
   const [selectedFees, setSelectedFees] = useState<number[]>([]);
+  const [selectedFeeDetail, setSelectedFeeDetail] = useState<FeePayment | null>(null);
 
   const group = getGroupById(id);
   const plan = getPlanDetails(id); // This will be undefined if user is not a member
@@ -403,57 +404,106 @@ export default function GroupDetailPage() {
                     </CardContent>
                 </Card>
             )}
-
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl">{plan ? "Mi Plan de Cuotas" : "Plan de Cuotas General"}</CardTitle>
-                    {!plan && <CardDescription>Este es un ejemplo de cómo sería tu plan de cuotas en este grupo.</CardDescription>}
-                </CardHeader>
-                <CardContent>
-                    <div className="border rounded-lg max-h-[500px] overflow-auto">
-                        <Table>
-                            <TableHeader className="sticky top-0 bg-muted/95 backdrop-blur-sm">
-                                <TableRow>
-                                    <TableHead className="w-[80px]">Cuota</TableHead>
-                                    {plan && <TableHead className="min-w-[100px]">Vencimiento</TableHead>}
-                                    <TableHead className="min-w-[100px]">Estado</TableHead>
-                                    <TableHead className="text-right min-w-[110px]">Alícuota</TableHead>
-                                    <TableHead className="text-right min-w-[110px]">G. Admin</TableHead>
-                                    <TableHead className="text-right min-w-[90px]">Seguro</TableHead>
-                                    <TableHead className="text-right min-w-[110px]">Suscrip.</TableHead>
-                                    {plan && <TableHead className="text-right min-w-[90px]">Mora</TableHead>}
-                                    <TableHead className="text-right font-bold min-w-[120px]">Total</TableHead>
-                                    {plan && <TableHead className="text-center">Recibo</TableHead>}
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {(plan?.payments || genericPayments).map(fee => (
-                                    <TableRow key={fee.feeNumber}>
-                                        <TableCell className="font-medium">{fee.feeNumber}</TableCell>
-                                        {plan && <TableCell>{fee.date}</TableCell>}
-                                        <TableCell>
-                                            <Badge variant={fee.status === 'Pagado' ? 'secondary' : fee.status === 'Pendiente' ? 'outline' : 'destructive'}>{fee.status}</Badge>
-                                        </TableCell>
-                                        <TableCell className="text-right">{formatCurrency(fee.alicuota)}</TableCell>
-                                        <TableCell className="text-right">{formatCurrency(fee.gastosAdmin)}</TableCell>
-                                        <TableCell className="text-right">{formatCurrency(fee.seguroVida)}</TableCell>
-                                        <TableCell className="text-right">{formatCurrency(fee.suscripcion)}</TableCell>
-                                        {plan && <TableCell className="text-right text-destructive">{fee.mora ? formatCurrency(fee.mora) : '-'}</TableCell>}
-                                        <TableCell className="text-right font-bold">{formatCurrency(fee.total)}</TableCell>
-                                        {plan && (
-                                            <TableCell className="text-center">
-                                                <Button variant="ghost" size="icon" disabled={fee.status !== 'Pagado'} onClick={() => handleDownloadReceipt(fee)}>
-                                                    <Download className="h-4 w-4" />
-                                                </Button>
-                                            </TableCell>
-                                        )}
+            
+            <AlertDialog open={!!selectedFeeDetail} onOpenChange={(open) => !open && setSelectedFeeDetail(null)}>
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-xl">{plan ? "Mi Plan de Cuotas" : "Plan de Cuotas General"}</CardTitle>
+                        {!plan && <CardDescription>Este es un ejemplo de cómo sería tu plan de cuotas en este grupo.</CardDescription>}
+                    </CardHeader>
+                    <CardContent>
+                        <div className="border rounded-lg max-h-[500px] overflow-auto">
+                            <Table>
+                                <TableHeader className="sticky top-0 bg-muted/95 backdrop-blur-sm">
+                                    <TableRow>
+                                        <TableHead className="w-[80px]">Cuota</TableHead>
+                                        {plan && <TableHead className="min-w-[100px]">Vencimiento</TableHead>}
+                                        <TableHead className="min-w-[100px]">Estado</TableHead>
+                                        {!plan && <TableHead className="text-right min-w-[110px]">Alícuota</TableHead>}
+                                        {!plan && <TableHead className="text-right min-w-[110px]">G. Admin</TableHead>}
+                                        {!plan && <TableHead className="text-right min-w-[90px]">Seguro</TableHead>}
+                                        {!plan && <TableHead className="text-right min-w-[110px]">Suscrip.</TableHead>}
+                                        <TableHead className="text-right font-bold min-w-[120px]">Total</TableHead>
+                                        {plan && <TableHead className="text-center w-[120px]">Acciones</TableHead>}
                                     </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </div>
-                </CardContent>
-            </Card>
+                                </TableHeader>
+                                <TableBody>
+                                    {(plan?.payments || genericPayments).map(fee => (
+                                        <TableRow key={fee.feeNumber}>
+                                            <TableCell className="font-medium">{fee.feeNumber}</TableCell>
+                                            {plan && <TableCell>{fee.date}</TableCell>}
+                                            <TableCell>
+                                                <Badge variant={fee.status === 'Pagado' ? 'secondary' : fee.status === 'Pendiente' ? 'outline' : 'destructive'}>{fee.status}</Badge>
+                                            </TableCell>
+                                            {!plan && <TableCell className="text-right">{formatCurrency(fee.alicuota)}</TableCell>}
+                                            {!plan && <TableCell className="text-right">{formatCurrency(fee.gastosAdmin)}</TableCell>}
+                                            {!plan && <TableCell className="text-right">{formatCurrency(fee.seguroVida)}</TableCell>}
+                                            {!plan && <TableCell className="text-right">{formatCurrency(fee.suscripcion)}</TableCell>}
+                                            <TableCell className="text-right font-bold">{formatCurrency(fee.total)}</TableCell>
+                                            {plan && (
+                                                <TableCell className="text-center">
+                                                    <AlertDialogTrigger asChild>
+                                                        <Button variant="outline" size="sm" onClick={() => setSelectedFeeDetail(fee)}>
+                                                            <Eye className="mr-2 h-4 w-4"/>
+                                                            Detalle
+                                                        </Button>
+                                                    </AlertDialogTrigger>
+                                                </TableCell>
+                                            )}
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
+                    </CardContent>
+                </Card>
+                 {selectedFeeDetail && (
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                            <AlertDialogTitle>Detalle de Cuota #{selectedFeeDetail.feeNumber}</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                Composición de la cuota con vencimiento el {selectedFeeDetail.date}.
+                            </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <div className="py-4 space-y-2">
+                             <div className="flex justify-between items-center text-sm">
+                                <span className="text-muted-foreground">Alícuota Pura</span>
+                                <span>+ USD {formatCurrency(selectedFeeDetail.alicuota)}</span>
+                            </div>
+                            <div className="flex justify-between items-center text-sm">
+                                <span className="text-muted-foreground">Gastos Administrativos</span>
+                                <span>+ USD {formatCurrency(selectedFeeDetail.gastosAdmin)}</span>
+                            </div>
+                            <div className="flex justify-between items-center text-sm">
+                                <span className="text-muted-foreground">Seguro de Vida</span>
+                                <span>+ USD {formatCurrency(selectedFeeDetail.seguroVida)}</span>
+                            </div>
+                             <div className="flex justify-between items-center text-sm">
+                                <span className="text-muted-foreground">Derecho de Suscripción</span>
+                                <span>+ USD {formatCurrency(selectedFeeDetail.suscripcion)}</span>
+                            </div>
+                            {selectedFeeDetail.mora && selectedFeeDetail.mora > 0 && (
+                                <div className="flex justify-between items-center text-sm text-destructive">
+                                    <span className="text-destructive">Intereses por Mora</span>
+                                    <span>+ USD {formatCurrency(selectedFeeDetail.mora)}</span>
+                                </div>
+                            )}
+                            <Separator className="my-2" />
+                             <div className="flex justify-between items-center font-bold text-base">
+                                <span>Total de la Cuota</span>
+                                <span>USD {formatCurrency(selectedFeeDetail.total)}</span>
+                            </div>
+                        </div>
+                        <AlertDialogFooter>
+                            <AlertDialogCancel>Cerrar</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => handleDownloadReceipt(selectedFeeDetail)}>
+                                <Download className="mr-2 h-4 w-4" />
+                                Generar Cupón / Recibo
+                            </AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                )}
+            </AlertDialog>
 
         </div>
         <div className="lg:col-span-1 space-y-8">
@@ -550,4 +600,5 @@ export default function GroupDetailPage() {
   );
 }
 
+    
     
