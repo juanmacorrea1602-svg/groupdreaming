@@ -188,10 +188,51 @@ export function RegisterForm({ open, onOpenChange }: RegisterFormProps) {
                 </div>
 
                 <div className="space-y-4">
-                    <FormField control={form.control} name="healthDeclaration" render={({ field }) => ( <FormItem className="flex flex-row items-start space-x-3 space-y-0"> <FormControl> <Checkbox checked={field.value} onCheckedChange={field.onChange} /> </FormControl> <div className="space-y-1 leading-none"> <FormLabel>Declaro gozar de buena salud.</FormLabel> </div> </FormItem> )} />
-                    <FormField control={form.control} name="fundsOrigin" render={({ field }) => ( <FormItem className="flex flex-row items-start space-x-3 space-y-0"> <FormControl> <Checkbox checked={field.value} onCheckedChange={field.onChange} /> </FormControl> <div className="space-y-1 leading-none"> <FormLabel>Declaro que el origen de los fondos es lícito.</FormLabel> </div> </FormItem> )} />
-                    <FormField control={form.control} name="terms" render={({ field }) => ( <FormItem className="flex flex-row items-start space-x-3 space-y-0"> <FormControl> <Checkbox checked={field.value} onCheckedChange={field.onChange} /> </FormControl> <div className="space-y-1 leading-none"> <FormLabel>He leído y acepto el <Link href="/contrato-de-adhesion" target="_blank" className="text-primary hover:underline">Contrato de Adhesión</Link> y la <Link href="/politica-de-privacidad" target="_blank" className="text-primary hover:underline">Política de Privacidad</Link>.</FormLabel> </div> </FormItem> )} />
-                     <FormMessage>{form.formState.errors.healthDeclaration?.message || form.formState.errors.fundsOrigin?.message || form.formState.errors.terms?.message}</FormMessage>
+                    <FormField
+                        control={form.control}
+                        name="healthDeclaration"
+                        render={({ field }) => (
+                            <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                                <FormControl>
+                                    <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                                </FormControl>
+                                <div className="space-y-1 leading-none">
+                                    <FormLabel>Declaro gozar de buena salud.</FormLabel>
+                                    <FormMessage />
+                                </div>
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="fundsOrigin"
+                        render={({ field }) => (
+                            <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                                <FormControl>
+                                    <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                                </FormControl>
+                                <div className="space-y-1 leading-none">
+                                    <FormLabel>Declaro que el origen de los fondos es lícito.</FormLabel>
+                                    <FormMessage />
+                                </div>
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="terms"
+                        render={({ field }) => (
+                            <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                                <FormControl>
+                                    <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                                </FormControl>
+                                <div className="space-y-1 leading-none">
+                                    <FormLabel>He leído y acepto el <Link href="/contrato-de-adhesion" target="_blank" className="text-primary hover:underline">Contrato de Adhesión</Link> y la <Link href="/politica-de-privacidad" target="_blank" className="text-primary hover:underline">Política de Privacidad</Link>.</FormLabel>
+                                    <FormMessage />
+                                </div>
+                            </FormItem>
+                        )}
+                    />
                 </div>
               </div>
             )}
