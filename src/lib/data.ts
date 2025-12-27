@@ -1,4 +1,5 @@
 
+
 import type { Group, UserPlan, FeePayment, AdjudicationHistory, AuctionPlan, User, Transaction } from './definitions';
 import { format, addMonths, subDays, addDays, differenceInMonths, parse, isValid, startOfMonth } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -9,15 +10,19 @@ export function generatePayments(term: number, capital: number, paidCount: numbe
     const alicuota = capital / term;
     return Array.from({ length: term }, (_, i) => {
         const feeNumber = i + 1;
-        const date = format(addMonths(new Date(2022, 5, 15), i), 'dd/MM/yyyy'); // Start date pushed back
+        const date = format(addMonths(startOfMonth(new Date()), i), 'dd/MM/yyyy');
         const status = i < paidCount ? 'Pagado' : 'Pendiente';
+        
+        // Simplified fee calculation for this mock.
         const gastosAdmin = alicuota * 0.1;
         const seguroVida = (capital - (i * alicuota)) * 0.0009;
         const suscripcion = i < term * 0.25 ? (capital * 0.03) / (term * 0.25) : 0;
         const total = alicuota + gastosAdmin + seguroVida + suscripcion;
+
         return { feeNumber, date, status, alicuota, gastosAdmin, seguroVida, suscripcion, total };
     });
 }
+
 
 export function generateAdjudicationHistory(startDateStr: string, months: number): AdjudicationHistory[] {
     const startDate = parse(startDateStr, 'dd/MM/yyyy', new Date());
@@ -36,46 +41,76 @@ export function generateAdjudicationHistory(startDateStr: string, months: number
     });
 }
 
+function calculateAverageFee(capital: number, term: number): number {
+    const alicuota = capital / term;
+    const gastosAdmin = alicuota * 0.1;
+    // Estimate average insurance over the term for simplicity
+    const averageCapitalBalance = capital * 0.5; 
+    const seguroVida = averageCapitalBalance * 0.0009;
+    const suscripcion = (capital * 0.03) / term;
+    return alicuota + gastosAdmin + seguroVida + suscripcion;
+}
+
+function generatePredefinedGroups(): Group[] {
+    const groups: Group[] = [];
+    let groupCounter = 1;
+
+    const capitalOptions = Array.from({ length: 10 }, (_, i) => 5000 * (i + 1)); // 5k to 50k
+    const termOptions = Array.from({ length: 10 }, (_, i) => 12 * (i + 1)); // 12 to 120 months
+
+    for (const capital of capitalOptions) {
+        for (const term of termOptions) {
+            const averageFee = calculateAverageFee(capital, term);
+
+            if (averageFee < 1500) {
+                const totalMembers = term; // Simplified: 1 member per month
+                groups.push({
+                    id: `GR-${String(groupCounter++).padStart(3, '0')}`,
+                    capital,
+                    term,
+                    status: 'Abierto',
+                    statusDate: format(new Date(), 'dd/MM/yyyy'),
+                    members: Math.floor(Math.random() * (totalMembers * 0.5)), // Random progress for open groups
+                    totalMembers,
+                    averageFee,
+                });
+            }
+        }
+    }
+    return groups;
+}
+
 
 export function generateGenericPayments(group: Group): FeePayment[] {
     return generatePayments(group.term, group.capital, 0);
 }
 
-const now = new Date();
-const group1StartDate = '01/01/2024';
-const group4StartDate = '15/03/2024';
-const group8StartDate = '01/06/2022'; // Pushed back 2 years to have 24 months of history
+// Generate predefined groups
+export const allGroups: Group[] = generatePredefinedGroups();
 
-const monthsSinceGroup1Start = differenceInMonths(now, parse(group1StartDate, 'dd/MM/yyyy', new Date())) + 1;
-const monthsSinceGroup4Start = differenceInMonths(now, parse(group4StartDate, 'dd/MM/yyyy', new Date())) + 1;
-const group8PaidFees = 24;
 
-const group8History = generateAdjudicationHistory(group8StartDate, group8PaidFees);
-// Manually set user as winner in month 1 for consistency
-group8History[0].bidWinner = 5;
+// Mock data for user's specific plans. Associate them with some of the generated groups.
+const groupForPlan1 = allGroups.find(g => g.capital === 20000 && g.term === 48) || allGroups[1];
+const groupForPlan2 = allGroups.find(g => g.capital === 10000 && g.term === 36) || allGroups[5];
+const groupForPlan3 = allGroups.find(g => g.capital === 25000 && g.term === 48) || allGroups[6]; // Adjusted term to find a match
+const groupForPlan4 = allGroups.find(g => g.capital === 30000 && g.term === 24) || allGroups[7]; // Adjusted term to find a match
 
-export const allGroups: Group[] = [
-    { id: 'GR-001', capital: 50000, term: 60, status: 'Activo', statusDate: group1StartDate, members: 120, totalMembers: 120, averageFee: 985.50, adjudicationHistory: generateAdjudicationHistory(group1StartDate, monthsSinceGroup1Start) },
-    { id: 'GR-002', capital: 20000, term: 48, status: 'Pendiente', statusDate: '01/06/2024', members: 96, totalMembers: 96, averageFee: 490.25 },
-    { id: 'GR-003', capital: 100000, term: 60, status: 'Cerrado', statusDate: '01/12/2020', members: 120, totalMembers: 120, averageFee: 1950.00 },
-    { id: 'GR-004', capital: 75000, term: 50, status: 'Activo', statusDate: group4StartDate, members: 100, totalMembers: 100, averageFee: 1750.00, adjudicationHistory: generateAdjudicationHistory(group4StartDate, monthsSinceGroup4Start) },
-    { id: 'GR-005', capital: 10000, term: 24, status: 'Abierto', statusDate: '01/07/2024', members: 10, totalMembers: 48, averageFee: 510.00 },
-    { id: 'GR-006', capital: 10000, term: 36, status: 'Abierto', statusDate: '01/07/2024', members: 40, totalMembers: 72, averageFee: 340.50 },
-    { id: 'GR-007', capital: 25000, term: 40, status: 'Abierto', statusDate: '01/07/2024', members: 5, totalMembers: 80, averageFee: 700.00 },
-    { id: 'GR-008', capital: 30000, term: 30, status: 'Activo', statusDate: group8StartDate, members: 60, totalMembers: 60, averageFee: 1150.00, adjudicationHistory: group8History },
-];
+// Make sure these groups exist before creating plans for them
+if (groupForPlan1) groupForPlan1.status = 'Pendiente';
+if (groupForPlan2) groupForPlan2.status = 'Abierto';
+if (groupForPlan3) groupForPlan3.status = 'Abierto';
+if (groupForPlan4) {
+    groupForPlan4.status = 'Activo';
+    groupForPlan4.statusDate = format(subDays(new Date(), 30 * 24), 'dd/MM/yyyy'); // 24 months ago
+    groupForPlan4.adjudicationHistory = generateAdjudicationHistory(groupForPlan4.statusDate, 24);
+    groupForPlan4.members = groupForPlan4.totalMembers;
+}
 
-export const allPlans: { [key: string]: UserPlan } = {
-    'GR-002': { orderId: 15, groupId: 'GR-002', userId: 'user-123', payments: generatePayments(48, 20000, 0) },
-    'GR-006': { orderId: 21, groupId: 'GR-006', userId: 'user-123', payments: generatePayments(36, 10000, 0) },
-    'GR-007': { orderId: 7, groupId: 'GR-007', userId: 'user-123', payments: generatePayments(40, 25000, 0) },
-    'GR-008': { 
-        orderId: 5, 
-        groupId: 'GR-008', 
-        userId: 'user-123', 
-        payments: generatePayments(30, 30000, group8PaidFees),
-    },
-};
+export const allPlans: { [key: string]: UserPlan } = {};
+if (groupForPlan1) allPlans[groupForPlan1.id] = { orderId: 15, groupId: groupForPlan1.id, userId: 'user-123', payments: generatePayments(groupForPlan1.term, groupForPlan1.capital, 0) };
+if (groupForPlan2) allPlans[groupForPlan2.id] = { orderId: 21, groupId: groupForPlan2.id, userId: 'user-123', payments: generatePayments(groupForPlan2.term, groupForPlan2.capital, 0) };
+if (groupForPlan3) allPlans[groupForPlan3.id] = { orderId: 7, groupId: groupForPlan3.id, userId: 'user-123', payments: generatePayments(groupForPlan3.term, groupForPlan3.capital, 0) };
+if (groupForPlan4) allPlans[groupForPlan4.id] = { orderId: 5, groupId: groupForPlan4.id, userId: 'user-123', payments: generatePayments(groupForPlan4.term, groupForPlan4.capital, 24) };
 
 
 export const mockUsers: User[] = [
@@ -84,68 +119,92 @@ export const mockUsers: User[] = [
     { id: 'user-ghi', name: 'Vendedor Anónimo 3', avatarUrl: '', wallet: { balance: 0, transactions: [], autoDebit: { enabled: true, paymentMethod: 'wallet' } } },
 ];
 
-const mockPlansForAuction: UserPlan[] = [
-     // Plan Adjudicado en un grupo Activo
-    { orderId: 42, groupId: 'GR-001', userId: 'user-abc', payments: generatePayments(60, 50000, monthsSinceGroup1Start), adjudicationStatus: 'Adjudicado', adjudicationMethod: 'Sorteo', adjudicationDate: '15/02/2024' },
-    // Plan NO adjudicado en un grupo Activo
-    { orderId: 88, groupId: 'GR-004', userId: 'user-def', payments: generatePayments(50, 75000, monthsSinceGroup4Start) },
-    // Plan NO adjudicado en un grupo Activo
-    { orderId: 23, groupId: 'GR-001', userId: 'user-ghi', payments: generatePayments(60, 50000, monthsSinceGroup1Start) },
-];
 
-// Set adjudication for auction plan to be consistent
-const group1PlanAdjudicationDate = addMonths(parse(group1StartDate, 'dd/MM/yyyy', new Date()), 1);
-mockPlansForAuction[0].adjudicationDate = format(group1PlanAdjudicationDate, 'dd/MM/yyyy');
-const group1HistoryForAuction = allGroups.find(g => g.id === 'GR-001')?.adjudicationHistory;
-if(group1HistoryForAuction && group1HistoryForAuction.length > 1) {
-    group1HistoryForAuction[1].lotteryWinner = 42; // Set plan's orderId as winner
+// MOCK AUCTION DATA - Ensure it uses groups that exist
+const groupForAuction1 = allGroups.find(g => g.capital === 50000 && g.term === 60);
+const groupForAuction2 = allGroups.find(g => g.capital === 40000 && g.term === 48);
+const groupForAuction3 = allGroups.find(g => g.capital === 50000 && g.term === 60);
+
+const mockPlansForAuction: UserPlan[] = [];
+if (groupForAuction1) {
+    const monthsSinceStart = 2; // Simulate 2 months passed
+    groupForAuction1.status = 'Activo';
+    groupForAuction1.statusDate = format(subDays(new Date(), 30 * monthsSinceStart), 'dd/MM/yyyy');
+    groupForAuction1.adjudicationHistory = generateAdjudicationHistory(groupForAuction1.statusDate, monthsSinceStart);
+    const adjudicationDate = addMonths(parse(groupForAuction1.statusDate, 'dd/MM/yyyy', new Date()), 1);
+
+    mockPlansForAuction.push({
+        orderId: 42,
+        groupId: groupForAuction1.id,
+        userId: 'user-abc',
+        payments: generatePayments(groupForAuction1.term, groupForAuction1.capital, monthsSinceStart),
+        adjudicationStatus: 'Adjudicado',
+        adjudicationMethod: 'Sorteo',
+        adjudicationDate: format(adjudicationDate, 'dd/MM/yyyy'),
+    });
+}
+if (groupForAuction2) {
+    const monthsSinceStart = 5;
+    groupForAuction2.status = 'Activo';
+    groupForAuction2.statusDate = format(subDays(new Date(), 30 * monthsSinceStart), 'dd/MM/yyyy');
+     mockPlansForAuction.push({ orderId: 88, groupId: groupForAuction2.id, userId: 'user-def', payments: generatePayments(groupForAuction2.term, groupForAuction2.capital, monthsSinceStart) });
+}
+if (groupForAuction3) {
+     mockPlansForAuction.push({ orderId: 23, groupId: groupForAuction3.id, userId: 'user-ghi', payments: generatePayments(groupForAuction3.term, groupForAuction3.capital, 2) });
 }
 
 
-export const auctionPlans: AuctionPlan[] = [
-    {
+export const auctionPlans: AuctionPlan[] = [];
+
+if (mockPlansForAuction[0] && groupForAuction1) {
+    auctionPlans.push({
         id: 'AUC-001',
         plan: mockPlansForAuction[0],
-        group: allGroups.find(g => g.id === 'GR-001')!,
+        group: groupForAuction1,
         sellerId: mockUsers[0].id,
         minPrice: 12000,
         maxPrice: 40000,
         currentBid: 14500,
         bidders: 8,
         endDate: addDays(new Date(), 1)
-    },
-    {
+    });
+}
+if (mockPlansForAuction[1] && groupForAuction2) {
+    auctionPlans.push({
         id: 'AUC-002',
         plan: mockPlansForAuction[1],
-        group: allGroups.find(g => g.id === 'GR-004')!,
+        group: groupForAuction2,
         sellerId: mockUsers[1].id,
         minPrice: 8000,
         maxPrice: 60000,
         currentBid: 9200,
         bidders: 5,
         endDate: addDays(new Date(), 2)
-    },
-    {
+    });
+}
+if (mockPlansForAuction[2] && groupForAuction3) {
+     auctionPlans.push({
         id: 'AUC-003',
         plan: mockPlansForAuction[2],
-        group: allGroups.find(g => g.id === 'GR-001')!,
+        group: groupForAuction3,
         sellerId: mockUsers[2].id,
         minPrice: 7500,
         maxPrice: 45000,
         currentBid: 7500,
         bidders: 0,
         endDate: addDays(new Date(), 1)
-    }
-];
+    });
+}
+
 
 const generateTransactions = (): Transaction[] => {
     const today = new Date();
     return [
-        { id: 'tx-1', date: format(today, 'dd/MM/yyyy'), type: 'Pago de Cuota', amount: -985.50, description: 'Cuota #6 - Grupo GR-001' },
+        { id: 'tx-1', date: format(today, 'dd/MM/yyyy'), type: 'Pago de Cuota', amount: -985.50, description: 'Cuota #24 - Grupo GR-008' },
         { id: 'tx-2', date: format(subDays(today, 5), 'dd/MM/yyyy'), type: 'Depósito', amount: 2000.00, description: 'Transferencia bancaria' },
         { id: 'tx-3', date: format(subDays(today, 15), 'dd/MM/yyyy'), type: 'Comisión', amount: -50.00, description: 'Comisión de subasta - Plan #23' },
-        { id: 'tx-4', date: format(subDays(today, 32), 'dd/MM/yyyy'), type: 'Pago de Cuota', amount: -985.50, description: 'Cuota #5 - Grupo GR-001' },
-        { id: 'tx-5', date: format(subDays(today, 40), 'dd/MM/yyyy'), type: 'Adjudicación', amount: 50000.00, description: 'Capital Grupo GR-001' },
+        { id: 'tx-4', date: format(subDays(today, 32), 'dd/MM/yyyy'), type: 'Pago de Cuota', amount: -985.50, description: 'Cuota #23 - Grupo GR-008' },
+        { id: 'tx-5', date: format(subDays(today, 40), 'dd/MM/yyyy'), type: 'Adjudicación', amount: 30000.00, description: 'Capital Grupo GR-008' },
     ];
 };
 
