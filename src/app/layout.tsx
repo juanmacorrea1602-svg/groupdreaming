@@ -17,7 +17,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const isAuthenticated = true; // This should be dynamic based on auth state
 
   return (
     <html lang="es">
@@ -33,7 +32,7 @@ export default function RootLayout({
         <FirebaseClientProvider>
           <SidebarProvider>
             <div className="flex min-h-screen">
-              {isAuthenticated && <AppSidebar />}
+              <AppSidebar />
               <div className="flex-1 flex flex-col w-full">
                 <Header />
                 <main className="flex-1 p-8">
