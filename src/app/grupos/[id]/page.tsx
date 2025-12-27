@@ -161,8 +161,9 @@ export default function GroupDetailPage() {
         description: `Has solicitado la baja de tu plan en el Grupo ${group.id}.`
     });
   }
-
-  const isAuctionDisabled = group.status === 'Pendiente' || plan?.acquiredViaAuction || !!plan?.adjudicationStatus;
+  const isPlanAdjudicated = plan ? group.adjudicationHistory?.some(h => h.bidWinner === plan.orderId || h.lotteryWinner === plan.orderId) : false;
+  
+  const isAuctionDisabled = group.status === 'Pendiente' || plan?.acquiredViaAuction || isPlanAdjudicated;
 
   // Example data for auction dialog
   const capitalAportadoEjemplo = capitalPaid || 5000; // Use real data if available
@@ -193,7 +194,7 @@ export default function GroupDetailPage() {
                 </TooltipTrigger>
                 {isAuctionDisabled && (
                     <TooltipContent>
-                        {plan?.adjudicationStatus 
+                        {isPlanAdjudicated 
                             ? <p>Un plan adjudicado no puede ser subastado.</p>
                             : plan?.acquiredViaAuction 
                                 ? <p>Los planes adquiridos en subasta no pueden ser revendidos.</p>
@@ -243,13 +244,13 @@ export default function GroupDetailPage() {
                 <TooltipTrigger asChild>
                     <div className="inline-block">
                         <AlertDialogTrigger asChild>
-                            <Button variant="destructive" disabled={!!plan?.adjudicationStatus}>
+                            <Button variant="destructive" disabled={isPlanAdjudicated}>
                                 <MinusCircle className="mr-2 h-4 w-4" /> Dar de Baja
                             </Button>
                         </AlertDialogTrigger>
                     </div>
                 </TooltipTrigger>
-                {plan?.adjudicationStatus && (
+                {isPlanAdjudicated && (
                     <TooltipContent>
                         <p>Un plan que ya ha sido adjudicado no puede darse de baja.</p>
                     </TooltipContent>
@@ -284,7 +285,7 @@ export default function GroupDetailPage() {
     </AlertDialog>
   );
 
-  const isBidDisabled = group.status !== 'Activo' || !!plan?.adjudicationStatus;
+  const isBidDisabled = group.status !== 'Activo' || isPlanAdjudicated;
 
   const bidButton = (
       <Button disabled={isBidDisabled}><HandCoins className="mr-2 h-4 w-4" /> Licitar</Button>
@@ -325,10 +326,10 @@ export default function GroupDetailPage() {
                             <div className="space-y-1">
                                 <div className="text-muted-foreground">Adjudicación</div>
                                 <div className="font-semibold text-base flex items-center">
-                                    {plan.adjudicationStatus ? (
+                                    {isPlanAdjudicated ? (
                                         <>
                                         <Award className="h-4 w-4 mr-2 text-green-600" />
-                                        <span>{plan.adjudicationStatus}</span>
+                                        <span>Adjudicado</span>
                                         </>
                                     ) : (
                                         <>
@@ -523,7 +524,7 @@ export default function GroupDetailPage() {
                     </div>
                     <div className="flex items-center justify-between">
                         <span className="text-muted-foreground flex items-center gap-2"><Target className="h-4 w-4" /> Cuota Promedio</span>
-                        <span className="font-medium">USD {formatCurrency(group.averageFee)}</span>
+                        <span className="font-medium">USD {group.averageFee.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                     </div>
                     <div className="flex items-center justify-between">
                         <span className="text-muted-foreground flex items-center gap-2"><Award className="h-4 w-4" /> Adjudicaciones</span>
@@ -576,18 +577,23 @@ export default function GroupDetailPage() {
                                 </TableHeader>
                                 <TableBody>
                                     {(plan?.payments || genericPayments).map(fee => {
-                                        let adjudicationInfo = null;
                                         const feeDate = parse(fee.date, 'dd/MM/yyyy', new Date());
+                                        const monthString = isValid(feeDate) ? format(feeDate, 'MMMM yyyy', { locale: es }).toLowerCase() : '';
+                                        const historyItem = group.adjudicationHistory?.find(item => item.month.toLowerCase() === monthString);
+                                        
+                                        const isUserLotteryWinner = plan?.orderId === historyItem?.lotteryWinner;
+                                        const isUserBidWinner = plan?.orderId === historyItem?.bidWinner;
 
-                                        if (group.status === 'Activo' && group.adjudicationHistory && isValid(feeDate)) {
-                                            const monthString = format(feeDate, 'MMMM yyyy', { locale: es }).toLowerCase();
-                                            const historyItem = group.adjudicationHistory.find(item => item.month.toLowerCase() === monthString);
-                                            
-                                            if (historyItem) {
-                                                const isUserLotteryWinner = plan?.orderId === historyItem.lotteryWinner;
-                                                const isUserBidWinner = plan?.orderId === historyItem.bidWinner;
-                                                
-                                                adjudicationInfo = (
+                                        return (
+                                        <TableRow key={fee.feeNumber}>
+                                            <TableCell className="font-medium">{fee.feeNumber}</TableCell>
+                                            {plan && <TableCell>{fee.date}</TableCell>}
+                                            <TableCell>
+                                                <Badge variant={fee.status === 'Pagado' ? 'secondary' : fee.status === 'Pendiente' ? 'outline' : 'destructive'}>{fee.status}</Badge>
+                                            </TableCell>
+                                            <TableCell className="text-right font-bold">{formatCurrency(fee.total)}</TableCell>
+                                            <TableCell className="text-center">
+                                                {historyItem ? (
                                                     <div className="flex items-center justify-center gap-4">
                                                         <div className="flex items-center gap-1">
                                                             <TooltipProvider>
@@ -608,20 +614,9 @@ export default function GroupDetailPage() {
                                                             <Badge variant={isUserBidWinner ? "default" : "secondary"} className={cn(isUserBidWinner && 'bg-green-600 text-white')}>#{historyItem.bidWinner}</Badge>
                                                         </div>
                                                     </div>
-                                                );
-                                            }
-                                        }
-
-                                        return (
-                                        <TableRow key={fee.feeNumber}>
-                                            <TableCell className="font-medium">{fee.feeNumber}</TableCell>
-                                            {plan && <TableCell>{fee.date}</TableCell>}
-                                            <TableCell>
-                                                <Badge variant={fee.status === 'Pagado' ? 'secondary' : fee.status === 'Pendiente' ? 'outline' : 'destructive'}>{fee.status}</Badge>
-                                            </TableCell>
-                                            <TableCell className="text-right font-bold">{formatCurrency(fee.total)}</TableCell>
-                                            <TableCell className="text-center">
-                                                {adjudicationInfo || <span className="text-xs text-muted-foreground">-</span>}
+                                                ) : (
+                                                    <span className="text-xs text-muted-foreground">-</span>
+                                                )}
                                             </TableCell>
                                             {plan && (
                                                 <TableCell className="text-center">
@@ -690,5 +685,3 @@ export default function GroupDetailPage() {
     </div>
   );
 }
-
-    

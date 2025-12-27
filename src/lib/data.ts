@@ -51,9 +51,17 @@ const monthsSinceGroup4Start = differenceInMonths(now, parse(group4StartDate, 'd
 let monthsSinceGroup8Start = differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date())) + 1;
 if (monthsSinceGroup8Start <= 0) monthsSinceGroup8Start = 1;
 
-const group8Payments = generatePayments(30, 30000, monthsSinceGroup8Start);
-const group8LastPaidFee = group8Payments.find(p => p.feeNumber === monthsSinceGroup8Start);
 
+const group8History: AdjudicationHistory[] = [
+    {
+        month: format(parse(group8StartDate, 'dd/MM/yyyy', new Date()), 'MMMM yyyy', { locale: es }).toLowerCase(),
+        lotteryWinner: 28,
+        lotterySubstitute1: 45,
+        lotterySubstitute2: 12,
+        bidWinner: 5, // The user's orderId
+        bidSubstitute: 33,
+    }
+];
 
 export const allGroups: Group[] = [
     { id: 'GR-001', capital: 50000, term: 60, status: 'Activo', statusDate: group1StartDate, members: 120, totalMembers: 120, averageFee: 985.50, adjudicationHistory: generateAdjudicationHistory(group1StartDate, monthsSinceGroup1Start) },
@@ -63,7 +71,7 @@ export const allGroups: Group[] = [
     { id: 'GR-005', capital: 10000, term: 24, status: 'Abierto', statusDate: '01/07/2024', members: 10, totalMembers: 48, averageFee: 510.00 },
     { id: 'GR-006', capital: 10000, term: 36, status: 'Abierto', statusDate: '01/07/2024', members: 40, totalMembers: 72, averageFee: 340.50 },
     { id: 'GR-007', capital: 25000, term: 40, status: 'Abierto', statusDate: '01/07/2024', members: 5, totalMembers: 80, averageFee: 700.00 },
-    { id: 'GR-008', capital: 30000, term: 30, status: 'Activo', statusDate: group8StartDate, members: 60, totalMembers: 60, averageFee: 1150.00, adjudicationHistory: monthsSinceGroup8Start > 0 ? generateAdjudicationHistory(group8StartDate, monthsSinceGroup8Start) : undefined },
+    { id: 'GR-008', capital: 30000, term: 30, status: 'Activo', statusDate: group8StartDate, members: 60, totalMembers: 60, averageFee: 1150.00, adjudicationHistory: group8History },
 ];
 
 export const allPlans: { [key: string]: UserPlan } = {
@@ -74,10 +82,7 @@ export const allPlans: { [key: string]: UserPlan } = {
         orderId: 5, 
         groupId: 'GR-008', 
         userId: 'user-123', 
-        payments: group8Payments,
-        adjudicationStatus: 'Pendiente de Garantía',
-        adjudicationMethod: 'Licitación',
-        adjudicationDate: group8LastPaidFee?.date
+        payments: generatePayments(30, 30000, monthsSinceGroup8Start),
     },
 };
 
