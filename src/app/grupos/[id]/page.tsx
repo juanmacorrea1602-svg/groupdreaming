@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -231,7 +230,7 @@ export default function GroupDetailPage() {
     <div className="container mx-auto px-0 space-y-8">
         <div className="flex justify-between items-start">
             <div>
-                 <PageHeader title={`Grupo USD ${group.capital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
+                 <PageHeader title={`Grupo USD ${group.capital.toLocaleString('es-AR')}`} />
                  <span className="font-mono text-xs -mt-8 block text-muted-foreground">ID: {group.id}</span>
             </div>
             <Badge variant="outline" className={`font-semibold text-base mt-4 ${currentStatus.color}`}>
@@ -694,7 +693,3 @@ export default function GroupDetailPage() {
     </div>
   );
 }
-
-    
-
-    
