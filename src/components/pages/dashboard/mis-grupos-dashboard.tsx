@@ -24,7 +24,10 @@ import { allGroups, allPlans } from '@/lib/data';
 
 export function MisGruposDashboard() {
   const [showClosed, setShowClosed] = useState(true);
-  const myGroups = allGroups; // In a real app, this would be filtered by user
+
+  // Correctly filter to show only the groups the user is a member of.
+  const myGroupIds = Object.keys(allPlans);
+  const myGroups = allGroups.filter(group => myGroupIds.includes(group.id));
 
   const filteredGroups = showClosed ? myGroups : myGroups.filter(g => g.status !== 'Cerrado');
 
@@ -53,22 +56,36 @@ export function MisGruposDashboard() {
           {filteredGroups.map(group => {
             const plan = allPlans[group.id];
             const { capital, id, status, term, members, totalMembers, statusDate, averageFee } = group;
-            const progress = (members / totalMembers) * 100;
-            const currentStatus = statusConfig[status];
-            const StatusIcon = currentStatus.icon;
+            
+            let progress;
+            let progressLabel;
+            let progressValue;
+            let progressMax;
 
-            let termProgress = 0;
-            let monthsElapsed = 0;
             if (status === 'Activo' && statusDate) {
                 const startDate = parse(statusDate, 'dd/MM/yyyy', new Date());
+                let monthsElapsed = 0;
                 if(isValid(startDate)) {
                     const now = new Date();
                     monthsElapsed = differenceInMonths(now, startDate) + 1; // +1 to include the current month
                     if (monthsElapsed < 0) monthsElapsed = 0;
                     if (monthsElapsed > term) monthsElapsed = term;
-                    termProgress = (monthsElapsed / term) * 100;
                 }
+                progress = (monthsElapsed / term) * 100;
+                progressLabel = "Progreso del Plazo";
+                progressValue = monthsElapsed;
+                progressMax = term;
+            } else {
+                progress = (members / totalMembers) * 100;
+                progressLabel = "Progreso";
+                progressValue = members;
+                progressMax = totalMembers;
             }
+
+
+            const currentStatus = statusConfig[status];
+            const StatusIcon = currentStatus.icon;
+
 
             return (
                 <Card key={id} className="flex flex-col h-full hover:shadow-lg transition-shadow duration-300">
@@ -100,23 +117,13 @@ export function MisGruposDashboard() {
                         </div>
                     </CardHeader>
                     <CardContent className="flex-grow space-y-4">
-                        {status === 'Activo' ? (
                         <div className="space-y-2">
                             <div className="flex justify-between items-baseline">
-                                <span className="text-sm text-muted-foreground flex items-center"><Hourglass className="mr-2 h-4 w-4" />Progreso del Plazo</span>
-                                <span className="text-sm font-medium">{monthsElapsed} / {term} Cuotas</span>
+                                <span className="text-sm text-muted-foreground flex items-center">{status === 'Activo' ? <Hourglass className="mr-2 h-4 w-4" /> : <Users className="mr-2 h-4 w-4" />}{progressLabel}</span>
+                                <span className="text-sm font-medium">{progressValue} / {progressMax} {status === 'Activo' ? 'Cuotas' : 'Miembros'}</span>
                             </div>
-                            <Progress value={termProgress} aria-label={`${termProgress.toFixed(0)}% del plazo completado`} />
+                            <Progress value={progress} aria-label={`${progress.toFixed(0)}% completado`} />
                         </div>
-                        ) : (
-                        <div className="space-y-2">
-                            <div className="flex justify-between items-baseline">
-                                <span className="text-sm text-muted-foreground flex items-center"><Users className="mr-2 h-4 w-4" />Progreso</span>
-                                <span className="text-sm font-medium">{members}/{totalMembers} Miembros</span>
-                            </div>
-                            <Progress value={progress} aria-label={`${progress}% completado`} />
-                        </div>
-                        )}
 
                         <div className="grid grid-cols-2 gap-4 text-sm">
                         <div className="flex items-center gap-2">
@@ -189,5 +196,3 @@ export function MisGruposDashboard() {
     </>
   );
 }
-
-
