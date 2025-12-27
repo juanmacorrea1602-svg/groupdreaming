@@ -114,7 +114,12 @@ export const generatePaymentsForPlan = (group: Group, plan: Partial<UserPlan> = 
         const basePayment = generateBasePayment(group, i + 1);
         const baseTotal = basePayment.alicuota + basePayment.gastosAdmin + basePayment.seguroVida + basePayment.suscripcion;
         
-        const isPaid = paymentDate < new Date();
+        let isPaid = false;
+        // For user's plans, determine status based on date
+        if (plan.userId === currentUser.id) {
+          isPaid = paymentDate < new Date();
+        }
+
         const isOverdue = !isPaid && paymentDate < new Date();
 
         let payment: FeePayment = {
@@ -131,10 +136,10 @@ export const generatePaymentsForPlan = (group: Group, plan: Partial<UserPlan> = 
             payment.total += mora;
         }
 
-        if (group.id === '2025052200001' && i === 1) { // Example of a previously paid late fee
-             if (payment.status !== 'Vencido') {
+        // Specific example for a past due fee that was paid
+        if (group.id === '2025052200001' && i === 1) { // Cuota #2
+             if (payment.status === 'Pagado') { // Ensure it was actually in the past
                 payment.mora = 15.50; // hardcoded for past example
-                payment.status = 'Pagado'; 
                 payment.total += 15.50;
             }
         }
@@ -210,11 +215,11 @@ if (group3) {
     while (currentDate <= now) {
         group3.adjudicationHistory.push({
             month: currentDate.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }).toLowerCase(),
-            lotteryWinner: (1 + monthCounter * 5) % 240,
-            lotterySubstitute1: (2 + monthCounter * 5) % 240,
-            lotterySubstitute2: (3 + monthCounter * 5) % 240,
-            bidWinner: (239 - monthCounter * 3) % 240,
-            bidSubstitute: (238 - monthCounter * 3) % 240,
+            lotteryWinner: (1 + monthCounter * 5) % 240 || 240,
+            lotterySubstitute1: (2 + monthCounter * 5) % 240 || 240,
+            lotterySubstitute2: (3 + monthCounter * 5) % 240 || 240,
+            bidWinner: (239 - monthCounter * 3) % 240 || 240,
+            bidSubstitute: (238 - monthCounter * 3) % 240 || 240,
         });
         currentDate.setMonth(currentDate.getMonth() + 1);
         monthCounter++;
@@ -280,7 +285,7 @@ export const userPlans: UserPlan[] = [
         orderId: 51,
         groupId: '2025052200001',
         userId: 'user-1',
-        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200001')!),
+        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200001')!, { userId: 'user-1' }),
         adjudicationStatus: 'Adjudicado',
         adjudicationMethod: 'Sorteo',
         adjudicationDate: new Date(new Date().setDate(new Date().getDate() - 1)).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'}),
@@ -292,13 +297,13 @@ export const userPlans: UserPlan[] = [
         orderId: 15,
         groupId: '2025052200003',
         userId: 'user-1',
-        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200003')!)
+        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200003')!, { userId: 'user-1' })
     },
     {
         orderId: 23,
         groupId: '2025052200006',
         userId: 'user-1',
-        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200006')!)
+        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200006')!, { userId: 'user-1' })
     }
 ];
 
