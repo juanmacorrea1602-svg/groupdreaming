@@ -34,7 +34,6 @@ export type FeePayment = {
 };
 
 export type UserPlan = {
-  id: string;
   orderId: number;
   groupId: string;
   userId: string;
@@ -73,10 +72,9 @@ export type Wallet = {
   };
 };
 
-export type UserProfile = {
+export type User = {
     id: string;
     name: string;
-    email: string;
     avatarUrl: string;
     reliabilityScore: number;
     scoringFactors: string;

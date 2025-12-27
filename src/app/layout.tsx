@@ -5,7 +5,6 @@ import Header from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
 import SupportChatbot from '@/components/features/support-chatbot';
 import { SidebarProvider } from '@/components/ui/sidebar';
-import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
   title: 'Group Dreaming 1.0',
@@ -29,7 +28,6 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased bg-background">
-        <FirebaseClientProvider>
           <SidebarProvider>
             <div className="flex min-h-screen">
               <AppSidebar />
@@ -43,7 +41,6 @@ export default function RootLayout({
             <SupportChatbot />
             <Toaster />
           </SidebarProvider>
-        </FirebaseClientProvider>
       </body>
     </html>
   );

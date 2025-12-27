@@ -11,9 +11,6 @@ import {
 import { Home, Users, BarChart, Handshake, UserCircle, LogOut, Rocket, LucideProps, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useUser } from '@/firebase/auth/use-user';
-import { signOut } from 'firebase/auth';
-import { useAuth } from '@/firebase/provider';
 import { Button } from '../ui/button';
 
 export const DreamingIcon = (props: LucideProps) => (
@@ -50,18 +47,6 @@ const menuItems = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
-  const { isAuthenticated } = useUser();
-  const auth = useAuth();
-
-  const handleSignOut = async () => {
-    if (auth) {
-      await signOut(auth);
-    }
-  };
-  
-  if (!isAuthenticated) {
-    return null;
-  }
 
   return (
     <Sidebar className="border-r hidden md:flex md:flex-col">
@@ -101,7 +86,7 @@ export default function AppSidebar() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton onClick={handleSignOut}>
+                <SidebarMenuButton>
                   <LogOut />
                   <span>Cerrar Sesión</span>
                 </SidebarMenuButton>
