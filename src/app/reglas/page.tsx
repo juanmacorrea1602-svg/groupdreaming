@@ -21,7 +21,7 @@ const rules = [
     },
     {
         title: "Subasta de Planes (Mercado Secundario)",
-        content: "Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. La comisión por esta operación es del 2% + IVA para el vendedor y del 2% + IVA para el comprador. El comprador puede optar por financiar el costo de su comisión en las cuotas restantes del plan adquirido. La plataforma actúa como intermediario para garantizar la seguridad de la transacción."
+        content: "Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. La comisión por esta operación es del 2% + IVA sobre el valor final de la transacción, y se aplica tanto al vendedor como al comprador.<br/><br/><ul class='list-disc pl-5 space-y-2'><li><b>Para el vendedor:</b> La comisión se descuenta automáticamente del monto que recibe por la venta de su plan.</li><li><b>Para el comprador:</b> La comisión se puede abonar de dos formas:<ol class='list-decimal pl-5 mt-1'><li><b>De contado:</b> Se debita de su Sinergia Wallet junto con el monto de la oferta ganadora.</li><li><b>Financiada:</b> Se prorratea (divide) en las cuotas restantes del plan que ha adquirido.</li></ol></li></ul><br/>La plataforma actúa como intermediario para garantizar la seguridad y transparencia de la transacción."
     },
     {
         title: "Gestión de Mora y Consecuencias",
@@ -50,8 +50,8 @@ export default function ReglasPage() {
                 {rules.sort((a,b) => a.title.localeCompare(b.title)).map((rule, index) => (
                     <AccordionItem value={`item-${index}`} key={index}>
                         <AccordionTrigger className="font-headline text-lg text-left">{rule.title}</AccordionTrigger>
-                        <AccordionContent className="text-base text-muted-foreground">
-                           <div dangerouslySetInnerHTML={{ __html: rule.content }} />
+                        <AccordionContent>
+                           <div className="text-base text-muted-foreground" dangerouslySetInnerHTML={{ __html: rule.content }} />
                         </AccordionContent>
                     </AccordionItem>
                 ))}
