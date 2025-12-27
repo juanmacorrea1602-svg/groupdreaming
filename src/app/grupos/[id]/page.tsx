@@ -169,6 +169,16 @@ export default function GroupDetailPage() {
   const auctionButton = (
     <Button disabled={isAuctionDisabled} variant="outline"><Landmark className="mr-2 h-4 w-4" /> Subastar Plan</Button>
   );
+  
+  const cancellationButton = (
+    <Button 
+        variant="destructive" 
+        className="ml-auto"
+        disabled={!!plan?.adjudicationStatus}
+    >
+        <MinusCircle className="mr-2 h-4 w-4" /> Dar de Baja
+    </Button>
+  );
 
   return (
     <div className="container mx-auto px-0 space-y-8">
@@ -327,14 +337,28 @@ export default function GroupDetailPage() {
                                         {/* This div is necessary to make the tooltip work on a disabled button */}
                                         <div className="inline-block">{auctionButton}</div>
                                     </TooltipTrigger>
-                                    {plan?.acquiredViaAuction && (
+                                    {isAuctionDisabled && (
                                         <TooltipContent>
-                                            <p>Los planes adquiridos en subasta no pueden ser revendidos.</p>
+                                            {plan?.acquiredViaAuction 
+                                                ? <p>Los planes adquiridos en subasta no pueden ser revendidos.</p>
+                                                : <p>Las subastas solo están disponibles en grupos activos.</p>
+                                            }
+                                        </TooltipContent>
+                                    )}
+                                </Tooltip>
+                                <Tooltip>
+                                     <TooltipTrigger asChild>
+                                        <div className="ml-auto">
+                                           {cancellationButton}
+                                        </div>
+                                    </TooltipTrigger>
+                                    {plan?.adjudicationStatus && (
+                                        <TooltipContent>
+                                            <p>Un plan que ya ha sido adjudicado no puede darse de baja.</p>
                                         </TooltipContent>
                                     )}
                                 </Tooltip>
                             </TooltipProvider>
-                            <Button variant="destructive" className="ml-auto"><MinusCircle className="mr-2 h-4 w-4" /> Dar de Baja</Button>
                         </div>
                     </CardContent>
                 </Card>
@@ -522,3 +546,5 @@ export default function GroupDetailPage() {
     </div>
   );
 }
+
+    
