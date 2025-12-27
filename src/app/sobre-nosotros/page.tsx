@@ -36,7 +36,7 @@ export default function SobreNosotrosPage() {
       </section>
 
       {/* Auth Section */}
-       <section className="max-w-4xl mx-auto">
+       <section id="acceder" className="max-w-4xl mx-auto scroll-mt-20">
         <Card>
           <CardContent className="p-0">
             <Tabs defaultValue="login" className="w-full">
@@ -45,14 +45,22 @@ export default function SobreNosotrosPage() {
                 <TabsTrigger value="register">Crear Cuenta</TabsTrigger>
               </TabsList>
               <TabsContent value="login">
-                <div className="p-6">
+                <CardHeader>
+                    <CardTitle>Bienvenido de nuevo</CardTitle>
+                    <CardDescription>Ingresa a tu cuenta para ver tus grupos y progreso.</CardDescription>
+                </CardHeader>
+                <CardContent>
                     <LoginForm />
-                </div>
+                </CardContent>
               </TabsContent>
               <TabsContent value="register">
-                <div className="p-6">
+                 <CardHeader>
+                    <CardTitle>Crea tu cuenta</CardTitle>
+                    <CardDescription>Completa el registro para empezar a cumplir tus metas.</CardDescription>
+                </CardHeader>
+                <CardContent>
                     <RegisterForm />
-                </div>
+                </CardContent>
               </TabsContent>
             </Tabs>
           </CardContent>

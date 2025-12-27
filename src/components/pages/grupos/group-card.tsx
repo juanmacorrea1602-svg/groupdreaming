@@ -85,7 +85,7 @@ export function GroupCard({ group }: GroupCardProps) {
                 <CardTitle className="font-headline text-2xl">USD {capital.toLocaleString('en-US')}</CardTitle>
                 <CardDescription className="font-mono text-xs pt-1">GRUPO ID {id}</CardDescription>
             </div>
-            <Badge variant="outline" className={`font-semibold ${currentStatus.color}`}>
+            <Badge variant="outline" className={`font-semibold ${currentStatus.color} border-current`}>
                 <StatusIcon className="mr-2 h-4 w-4" /> {status}
             </Badge>
         </div>

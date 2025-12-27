@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { getMyGroups } from "@/lib/data";
-import { GroupCard } from "../grupos/group-card";
+import { GroupCard } from "./group-card";
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';

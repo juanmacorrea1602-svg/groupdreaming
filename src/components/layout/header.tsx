@@ -7,12 +7,13 @@ import Link from 'next/link';
 import { DreamingIcon } from './app-sidebar';
 import { AuthContext } from '@/app/layout';
 import { SidebarTrigger } from '../ui/sidebar';
-import { UserCircle } from 'lucide-react';
+import { UserCircle, LogOut } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator
 } from '../ui/dropdown-menu';
 
 export default function Header() {
@@ -39,11 +40,15 @@ export default function Header() {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem>Mi Perfil</DropdownMenuItem>
-            <DropdownMenuItem onClick={logout}>Cerrar Sesión</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={logout} className="text-destructive focus:text-destructive">
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>Cerrar Sesión</span>
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       ) : (
-        <nav className="flex items-center gap-2">
+        <nav className="flex items-center gap-1">
           <Button variant="ghost" asChild className="hidden md:inline-flex">
             <Link href="/grupos">Grupos</Link>
           </Button>
@@ -54,7 +59,7 @@ export default function Header() {
             <Link href="/reglas">Reglas</Link>
           </Button>
           <Button asChild>
-            <Link href="/sobre-nosotros">Acceder</Link>
+            <Link href="/sobre-nosotros#acceder">Acceder</Link>
           </Button>
         </nav>
       )}

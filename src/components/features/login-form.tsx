@@ -17,6 +17,7 @@ import { Input } from '@/components/ui/input';
 import { useContext } from 'react';
 import { AuthContext } from '@/app/layout';
 import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   email: z.string().email('Email inválido'),
@@ -28,6 +29,7 @@ type LoginFormValues = z.infer<typeof formSchema>;
 export function LoginForm() {
   const { login } = useContext(AuthContext);
   const router = useRouter();
+  const { toast } = useToast();
   
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(formSchema),
@@ -38,9 +40,13 @@ export function LoginForm() {
   });
 
   const onSubmit = (data: LoginFormValues) => {
-    console.log(data);
     // Here you would typically call your authentication function
+    // For this mock, we just log in successfully
     login();
+    toast({
+        title: "¡Bienvenido de nuevo!",
+        description: "Has iniciado sesión correctamente.",
+    })
     router.push('/mis-grupos');
   };
 

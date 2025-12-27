@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -27,6 +28,7 @@ import { Checkbox } from '../ui/checkbox';
 import Link from 'next/link';
 import { AuthContext } from '@/app/layout';
 import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 const personalInfoSchema = z.object({
   fullName: z.string().min(3, 'El nombre es requerido'),
@@ -50,17 +52,17 @@ const financialInfoSchema = z.object({
   cbu: z.string().optional(),
   alias: z.string().optional(),
   healthDeclaration: z.boolean().refine((val) => val === true, {
-    message: 'Debes aceptar la declaración de salud',
+    message: 'Debes aceptar la declaración de salud.',
   }),
   fundsOrigin: z.boolean().refine((val) => val === true, {
-    message: 'Debes declarar el origen de los fondos',
+    message: 'Debes declarar el origen de los fondos.',
   }),
   beneficiaryName: z.string().min(3, 'El nombre del beneficiario es requerido'),
   beneficiaryDni: z.string().min(7, 'El DNI del beneficiario es inválido'),
   beneficiaryPhone: z.string().min(8, 'El teléfono del beneficiario es requerido'),
   beneficiaryAddress: z.string().min(5, 'La dirección del beneficiario es requerida'),
   terms: z.boolean().refine((val) => val === true, {
-    message: 'Debes aceptar los términos y condiciones',
+    message: 'Debes aceptar los términos y condiciones.',
   }),
 });
 
@@ -72,6 +74,7 @@ export function RegisterForm() {
   const [step, setStep] = useState(1);
   const { login } = useContext(AuthContext);
   const router = useRouter();
+  const { toast } = useToast();
 
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(formSchema),
@@ -98,6 +101,7 @@ export function RegisterForm() {
       beneficiaryAddress: '',
       terms: false,
     },
+    mode: 'onChange',
   });
 
   const nextStep = async () => {
@@ -121,6 +125,10 @@ export function RegisterForm() {
   const onSubmit = (data: RegisterFormValues) => {
     console.log(data);
     login();
+    toast({
+        title: "¡Registro exitoso!",
+        description: "Tu cuenta ha sido creada y has iniciado sesión."
+    });
     router.push('/mis-grupos');
   };
   
@@ -128,7 +136,7 @@ export function RegisterForm() {
 
   return (
     <div className="space-y-4">
-        <Progress value={progressValue} className="w-full" />
+        <Progress value={progressValue} className="w-full mb-6" />
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             {step === 1 && (
@@ -174,82 +182,89 @@ export function RegisterForm() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  <FormField
-                    control={form.control}
-                    name="healthDeclaration"
-                    render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
-                        <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                          />
-                        </FormControl>
-                        <div className="space-y-1 leading-none">
-                          <FormLabel>
-                            Declaro gozar de buena salud.
-                          </FormLabel>
-                          <FormMessage />
-                        </div>
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="fundsOrigin"
-                    render={({ field }) => (
-                       <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
-                        <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                          />
-                        </FormControl>
-                        <div className="space-y-1 leading-none">
-                          <FormLabel>
-                            Declaro que el origen de los fondos es lícito.
-                          </FormLabel>
-                          <FormMessage />
-                        </div>
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="terms"
-                    render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
-                        <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                          />
-                        </FormControl>
-                        <div className="space-y-1 leading-none">
-                           <FormLabel>He leído y acepto el <Link href="/contrato-de-adhesion" target="_blank" className="text-primary hover:underline">Contrato de Adhesión</Link> y la <Link href="/politica-de-privacidad" target="_blank" className="text-primary hover:underline">Política de Privacidad</Link>.</FormLabel>
-                          <FormMessage />
-                        </div>
-                      </FormItem>
-                    )}
-                  />
+                <div className="space-y-2">
+                    <FormField
+                      control={form.control}
+                      name="healthDeclaration"
+                      render={({ field }) => (
+                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value}
+                              onCheckedChange={field.onChange}
+                            />
+                          </FormControl>
+                          <div className="space-y-1 leading-none">
+                            <FormLabel>
+                              Declaro gozar de buena salud.
+                            </FormLabel>
+                            <FormMessage />
+                          </div>
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="fundsOrigin"
+                      render={({ field }) => (
+                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value}
+                              onCheckedChange={field.onChange}
+                            />
+                          </FormControl>
+                          <div className="space-y-1 leading-none">
+                            <FormLabel>
+                              Declaro que el origen de los fondos es lícito.
+                            </FormLabel>
+                            <FormMessage />
+                          </div>
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="terms"
+                      render={({ field }) => (
+                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value}
+                              onCheckedChange={field.onChange}
+                            />
+                          </FormControl>
+                          <div className="space-y-1 leading-none">
+                            <FormLabel>
+                              He leído y acepto el <Link href="/contrato-de-adhesion" target="_blank" className="text-primary hover:underline">Contrato de Adhesión</Link> y la <Link href="/politica-de-privacidad" target="_blank" className="text-primary hover:underline">Política de Privacidad</Link>.
+                            </FormLabel>
+                            <FormMessage />
+                          </div>
+                        </FormItem>
+                      )}
+                    />
                 </div>
+
               </div>
             )}
 
-            <div className="flex justify-end gap-2 pt-4">
-              {step > 1 && (
-                <Button type="button" variant="outline" onClick={prevStep}>
-                  Anterior
-                </Button>
-              )}
-              {step < 3 ? (
-                <Button type="button" onClick={nextStep}>
-                  Siguiente
-                </Button>
-              ) : (
-                <Button type="submit">Finalizar Registro</Button>
-              )}
+            <div className="flex justify-between gap-2 pt-4">
+              <div>
+                {step > 1 && (
+                  <Button type="button" variant="outline" onClick={prevStep}>
+                    Anterior
+                  </Button>
+                )}
+              </div>
+              <div>
+                {step < 3 ? (
+                  <Button type="button" onClick={nextStep}>
+                    Siguiente
+                  </Button>
+                ) : (
+                  <Button type="submit">Finalizar Registro</Button>
+                )}
+              </div>
             </div>
           </form>
         </Form>

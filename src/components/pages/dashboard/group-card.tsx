@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { Users, Calendar, Target, MoreVertical, CheckCircle, Clock, PlayCircle, MinusCircle, CircleSlash, HandCoins, Landmark, Hourglass, Ticket, DollarSign } from 'lucide-react';
+import { Users, Calendar, Target, MoreVertical, HandCoins, Landmark, Hourglass, Ticket, DollarSign } from 'lucide-react';
 import Link from 'next/link';
 import {
   DropdownMenu,
@@ -15,22 +15,17 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { isValid, parse, differenceInMonths } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { getMyGroups } from '@/lib/data';
-import { useToast } from '@/hooks/use-toast';
 import { statusConfig } from '@/lib/config';
 
 type GroupCardProps = {
   group: Group;
-  context: 'dashboard' | 'explore';
 };
 
-export function GroupCard({ group, context }: GroupCardProps) {
+export function GroupCard({ group }: GroupCardProps) {
   const { capital, id, status, term, members, totalMembers, statusDate } = group;
   const progress = (members / totalMembers) * 100;
   const currentStatus = statusConfig[status];
   const StatusIcon = currentStatus.icon;
-  const myGroups = getMyGroups();
-  const { toast } = useToast();
 
   let termProgress = 0;
   let monthsElapsed = 0;
@@ -45,47 +40,9 @@ export function GroupCard({ group, context }: GroupCardProps) {
     }
   }
   
-  const averageFee = group.capital / group.term;
-
-  const handleJoinClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const activeGroups = myGroups.filter(g => g.status !== 'Cerrado');
-    const activeGroupsCount = activeGroups.length;
-
-    if (activeGroupsCount >= 5) {
-      e.preventDefault();
-      toast({
-        variant: "destructive",
-        title: "Límite de grupos alcanzado",
-        description: "Ya eres miembro de 5 grupos activos o pendientes. Los grupos cerrados no cuentan para el límite.",
-      });
-      return;
-    }
-
-    const totalCapital = activeGroups.reduce((sum, g) => sum + g.capital, 0);
-    const newTotalCapital = totalCapital + group.capital;
-
-    if (newTotalCapital > 150000) {
-        e.preventDefault();
-        toast({
-            variant: "destructive",
-            title: "Límite de capital excedido",
-            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString()}) más este grupo (USD ${group.capital.toLocaleString()}) excede el límite de USD 150,000.`,
-        });
-        return;
-    }
-  };
-
+  const averageFee = group.averageFee;
 
   const renderActionButtons = () => {
-    if (context === 'explore') {
-      return (
-        <Button asChild className="w-full">
-          <Link href={`/grupos/${id}`} onClick={handleJoinClick}>Unirme al Grupo</Link>
-        </Button>
-      );
-    }
-    
-    // Dashboard context
     return (
       <div className="flex items-center gap-2 w-full">
          <Button asChild variant="outline" className="flex-1">
@@ -99,11 +56,9 @@ export function GroupCard({ group, context }: GroupCardProps) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            {status === 'Pendiente' && <DropdownMenuItem> <CheckCircle className="mr-2 h-4 w-4" />Confirmar Suscripción</DropdownMenuItem>}
-            {status === 'Activo' && <DropdownMenuItem><HandCoins className="mr-2 h-4 w-4" />Licitar</DropdownMenuItem>}
-            {status === 'Activo' && <DropdownMenuItem><DollarSign className="mr-2 h-4 w-4" />Adelantar Cuotas</DropdownMenuItem>}
-            <DropdownMenuItem disabled={group.status === 'Pendiente'}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive focus:text-destructive"><MinusCircle className="mr-2 h-4 w-4" />Dar de Baja</DropdownMenuItem>
+            <DropdownMenuItem disabled={status !== 'Activo'}><HandCoins className="mr-2 h-4 w-4" />Licitar</DropdownMenuItem>
+            <DropdownMenuItem disabled={status !== 'Activo'}><DollarSign className="mr-2 h-4 w-4" />Adelantar Cuotas</DropdownMenuItem>
+            <DropdownMenuItem disabled={status === 'Pendiente'}><Landmark className="mr-2 h-4 w-4" />Subastar</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -118,7 +73,7 @@ export function GroupCard({ group, context }: GroupCardProps) {
                 <CardTitle className="font-headline text-2xl">USD {capital.toLocaleString('en-US')}</CardTitle>
                 <CardDescription className="font-mono text-xs pt-1">GRUPO ID {id}</CardDescription>
             </div>
-            <Badge variant="outline" className={`font-semibold ${currentStatus.color}`}>
+            <Badge variant="outline" className={`font-semibold ${currentStatus.color} border-current`}>
                 <StatusIcon className="mr-2 h-4 w-4" /> {status}
             </Badge>
         </div>

@@ -39,7 +39,7 @@ export default function GruposPage() {
   const [capitalFilters, setCapitalFilters] = useState<number[]>([]);
   const [termFilters, setTermFilters] = useState<number[]>([]);
   const [feeRangeFilters, setFeeRangeFilters] = useState<{min: number, max: number}[]>([]);
-  const [sortKey, setSortKey] = useState<SortKey | null>(null);
+  const [sortKey, setSortKey] = useState<SortKey | null>('progress');
   const [viewMode, setViewMode] = useState<ViewMode>('card');
 
   const handleCapitalChange = (capital: number) => {
@@ -66,7 +66,7 @@ export default function GruposPage() {
     setCapitalFilters([]);
     setTermFilters([]);
     setFeeRangeFilters([]);
-    setSortKey(null);
+    setSortKey('progress');
   };
   
   let filteredGroups: Group[] = groups.filter(g => g.status === 'Abierto');
@@ -172,20 +172,20 @@ export default function GruposPage() {
               <h3 className="font-semibold mb-3">Ordenar por</h3>
               <RadioGroup value={sortKey || ''} onValueChange={(value) => setSortKey(value as SortKey)}>
                 <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="progress" id="sort-progress" />
+                  <Label htmlFor="sort-progress">Progreso (más avanzados)</Label>
+                </div>
+                <div className="flex items-center space-x-2">
                   <RadioGroupItem value="capital" id="sort-capital" />
-                  <Label htmlFor="sort-capital">Capital</Label>
+                  <Label htmlFor="sort-capital">Capital (menor a mayor)</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="term" id="sort-term" />
-                  <Label htmlFor="sort-term">Plazo</Label>
+                  <Label htmlFor="sort-term">Plazo (menor a mayor)</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="averageFee" id="sort-fee" />
-                  <Label htmlFor="sort-fee">Cuota Promedio</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="progress" id="sort-progress" />
-                  <Label htmlFor="sort-progress">Progreso</Label>
+                  <Label htmlFor="sort-fee">Cuota (menor a mayor)</Label>
                 </div>
               </RadioGroup>
           </div>

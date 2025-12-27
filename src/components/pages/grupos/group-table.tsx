@@ -28,6 +28,8 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import { generateGenericPayments } from '@/lib/data';
+import Link from 'next/link';
 
 
 type GroupTableProps = {
@@ -39,8 +41,9 @@ export function GroupTable({ groups }: GroupTableProps) {
   const myGroups = getMyGroups();
   const router = useRouter();
   const [paymentMethod, setPaymentMethod] = useState("wallet");
+  const [selectedGroup, setSelectedGroup] = useState<Group | null>(null);
 
-  const handleJoin = (group: Group) => {
+  const handleJoinAttempt = (group: Group) => {
     const activeGroups = myGroups.filter(g => g.status !== 'Cerrado');
     const activeGroupsCount = activeGroups.length;
 
@@ -64,89 +67,97 @@ export function GroupTable({ groups }: GroupTableProps) {
         });
         return false;
     }
+    
+    setSelectedGroup(group);
     return true;
   };
   
-  const onConfirmJoin = (group: Group) => {
-    if (handleJoin(group)) {
-        toast({
-            title: "¡Suscripción confirmada!",
-            description: `Te has unido al grupo ${group.id}. La primera cuota se debitará cuando el grupo se active desde ${paymentMethod === 'wallet' ? 'tu Sinergia Wallet' : 'tu cuenta bancaria'}.`,
-        });
-        router.push(`/grupos/${group.id}`);
-    }
+  const onConfirmJoin = () => {
+    if (!selectedGroup) return;
+
+    toast({
+        title: "¡Suscripción confirmada!",
+        description: `Te has unido al grupo ${selectedGroup.id}. La primera cuota se debitará cuando el grupo se active desde ${paymentMethod === 'wallet' ? 'tu Sinergia Wallet' : 'tu cuenta bancaria'}.`,
+    });
+    router.push(`/mis-grupos`);
   }
 
+  const firstFee = selectedGroup ? generateGenericPayments(selectedGroup)[0]?.total || 0 : 0;
 
   return (
-    <div className="border rounded-lg">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Capital (USD)</TableHead>
-            <TableHead>Plazo</TableHead>
-            <TableHead>Cuota Promedio</TableHead>
-            <TableHead>Progreso</TableHead>
-            <TableHead className="text-right">Acción</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {groups.map((group) => {
-            const progress = (group.members / group.totalMembers) * 100;
-            return (
-              <TableRow key={group.id}>
-                <TableCell className="font-medium">
-                  {group.capital.toLocaleString('en-US')}
-                </TableCell>
-                <TableCell>{group.term} cuotas</TableCell>
-                <TableCell>
-                  ${group.averageFee.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                </TableCell>
-                <TableCell>
-                  <div className="flex items-center gap-2">
-                    <Progress value={progress} className="h-2" />
-                    <span className="text-xs text-muted-foreground w-12 text-right">
-                      {Math.round(progress)}%
-                    </span>
-                  </div>
-                </TableCell>
-                <TableCell className="text-right">
-                   <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                          <Button size="sm">Unirme</Button>
+    <AlertDialog onOpenChange={() => setSelectedGroup(null)}>
+      <div className="border rounded-lg">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Capital (USD)</TableHead>
+              <TableHead>Plazo</TableHead>
+              <TableHead>Cuota Promedio</TableHead>
+              <TableHead>Progreso</TableHead>
+              <TableHead className="text-right">Acción</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {groups.map((group) => {
+              const progress = (group.members / group.totalMembers) * 100;
+              return (
+                <TableRow key={group.id}>
+                  <TableCell className="font-medium">
+                    {group.capital.toLocaleString('en-US')}
+                  </TableCell>
+                  <TableCell>{group.term} cuotas</TableCell>
+                  <TableCell>
+                    ${group.averageFee.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <Progress value={progress} className="h-2 w-24" />
+                      <span className="text-xs text-muted-foreground w-12 text-right">
+                        {Math.round(progress)}%
+                      </span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-right">
+                     <AlertDialogTrigger asChild>
+                        <Button size="sm" onClick={() => handleJoinAttempt(group)}>Unirme</Button>
                       </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Confirmar Suscripción</AlertDialogTitle>
-                          <AlertDialogDescription className="space-y-4">
-                            <p>Para unirte, debes tener el monto de la primera cuota disponible en tu wallet o un método de pago válido configurado. Una vez que el grupo se complete, el débito se realizará automáticamente.</p>
-                            <div className='text-foreground text-left'>
-                                <Label className='font-medium'>Seleccionar método de pago para débito automático:</Label>
-                                <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
-                                    <div className="flex items-center space-x-2">
-                                        <RadioGroupItem value="wallet" id={`r-wallet-table-${group.id}`} />
-                                        <Label htmlFor={`r-wallet-table-${group.id}`}>Sinergia Wallet (Saldo disponible: USD 8,500.00)</Label>
-                                    </div>
-                                    <div className="flex items-center space-x-2">
-                                        <RadioGroupItem value="bank" id={`r-bank-table-${group.id}`} />
-                                        <Label htmlFor={`r-bank-table-${group.id}`}>Cuenta Bancaria (CBU/Alias: **** 1234)</Label>
-                                    </div>
-                                </RadioGroup>
-                            </div>
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                          <AlertDialogAction onClick={() => onConfirmJoin(group)}>Confirmar y Unirme</AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                </TableCell>
-              </TableRow>
-            );
-          })}
-        </TableBody>
-      </Table>
-    </div>
+                     <Button size="sm" variant="outline" asChild className="ml-2">
+                        <Link href={`/grupos/${group.id}`}>Detalles</Link>
+                     </Button>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </div>
+      {selectedGroup && (
+         <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Confirmar Suscripción</AlertDialogTitle>
+              <AlertDialogDescription className="space-y-4 pt-2">
+                <p>Para unirte a <strong>Grupo USD {selectedGroup.capital.toLocaleString('en-US')}</strong>, debes tener el monto de la primera cuota (aprox. USD {firstFee.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}) disponible. Una vez que el grupo se complete, el débito se realizará automáticamente.</p>
+                <div className='text-foreground text-left'>
+                    <Label className='font-medium'>Seleccionar método de pago para débito automático:</Label>
+                    <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="wallet" id={`r-wallet-table`} />
+                            <Label htmlFor={`r-wallet-table`}>Sinergia Wallet (Saldo disponible: USD 8,500.00)</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="bank" id={`r-bank-table`} />
+                            <Label htmlFor={`r-bank-table`}>Cuenta Bancaria (CBU/Alias: **** 1234)</Label>
+                        </div>
+                    </RadioGroup>
+                </div>
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+              <AlertDialogAction onClick={onConfirmJoin}>Confirmar y Unirme</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+      )}
+    </AlertDialog>
   );
 }

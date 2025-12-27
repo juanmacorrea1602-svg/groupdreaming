@@ -45,6 +45,8 @@ export default function RootLayout({
   const logout = () => {
     localStorage.removeItem('isAuthenticated');
     setIsAuthenticated(false);
+    // Redirect to a public page on logout might be a good idea
+    window.location.href = '/sobre-nosotros';
   };
   
   if (!isClient) {
