@@ -6,17 +6,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from '@/components/ui/dialog';
-import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -74,12 +65,7 @@ const formSchema = personalInfoSchema.merge(contactInfoSchema).merge(financialIn
 
 type RegisterFormValues = z.infer<typeof formSchema>;
 
-interface RegisterFormProps {
-    open: boolean;
-    onOpenChange: (open: boolean) => void;
-}
-
-export function RegisterForm({ open, onOpenChange }: RegisterFormProps) {
+export function RegisterForm() {
   const [step, setStep] = useState(1);
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(formSchema),
@@ -128,20 +114,12 @@ export function RegisterForm({ open, onOpenChange }: RegisterFormProps) {
 
   const onSubmit = (data: RegisterFormValues) => {
     console.log(data);
-    onOpenChange(false);
   };
   
   const progressValue = (step / 3) * 100;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl">
-        <DialogHeader>
-          <DialogTitle>Crear una cuenta</DialogTitle>
-          <DialogDescription>
-            Completa los siguientes pasos para unirte a Group Dreaming 1.0.
-          </DialogDescription>
-        </DialogHeader>
+    <div className="space-y-4">
         <Progress value={progressValue} className="w-full" />
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -251,7 +229,7 @@ export function RegisterForm({ open, onOpenChange }: RegisterFormProps) {
               </div>
             )}
 
-            <DialogFooter className="pt-4">
+            <div className="flex justify-end gap-2 pt-4">
               {step > 1 && (
                 <Button type="button" variant="outline" onClick={prevStep}>
                   Anterior
@@ -264,10 +242,9 @@ export function RegisterForm({ open, onOpenChange }: RegisterFormProps) {
               ) : (
                 <Button type="submit">Finalizar Registro</Button>
               )}
-            </DialogFooter>
+            </div>
           </form>
         </Form>
-      </DialogContent>
-    </Dialog>
+    </div>
   );
 }

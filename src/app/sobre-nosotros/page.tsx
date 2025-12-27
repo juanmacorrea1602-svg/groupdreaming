@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import { benefits, features, testimonials } from '@/lib/copy';
@@ -12,6 +10,9 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { LoginForm } from '@/components/features/login-form';
+import { RegisterForm } from '@/components/features/register-form';
 
 
 export default function SobreNosotrosPage() {
@@ -33,6 +34,31 @@ export default function SobreNosotrosPage() {
            />
         </div>
       </section>
+
+      {/* Auth Section */}
+       <section className="max-w-4xl mx-auto">
+        <Card>
+          <CardContent className="p-0">
+            <Tabs defaultValue="login" className="w-full">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="login">Iniciar Sesión</TabsTrigger>
+                <TabsTrigger value="register">Crear Cuenta</TabsTrigger>
+              </TabsList>
+              <TabsContent value="login">
+                <div className="p-6">
+                    <LoginForm />
+                </div>
+              </TabsContent>
+              <TabsContent value="register">
+                <div className="p-6">
+                    <RegisterForm />
+                </div>
+              </TabsContent>
+            </Tabs>
+          </CardContent>
+        </Card>
+      </section>
+
 
       {/* Paradigm Shift Section */}
       <section className="max-w-6xl mx-auto text-center">
