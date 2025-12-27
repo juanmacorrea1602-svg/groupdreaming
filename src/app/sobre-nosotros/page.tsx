@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { CheckCircle, XCircle } from 'lucide-react';
+import { CheckCircle, XCircle, Clock, Rabbit, Turtle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -133,6 +133,54 @@ export default function SobreNosotrosPage() {
         </div>
       </section>
 
+      {/* Time Horizon Section */}
+      <section>
+        <div className="max-w-4xl mx-auto text-center mb-12">
+            <h2 className="text-3xl font-headline font-bold text-foreground">Un Sistema para Cada Horizonte de Tiempo</h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+                Group Dreaming es una herramienta versátil que se adapta a tus metas, ya sean a corto, mediano o largo plazo.
+            </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <Card>
+                <CardHeader className="items-center">
+                    <div className="p-3 bg-primary/10 rounded-full mb-2">
+                        <Rabbit className="h-8 w-8 text-primary" />
+                    </div>
+                    <CardTitle className="font-headline">Corto Plazo: La Agilidad</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground">Si necesitas el capital con urgencia, puedes usar la <strong>licitación</strong> para adelantar cuotas y aumentar tus chances de ser adjudicado rápidamente. Dependes de que tu oferta sea la más alta.</p>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader className="items-center">
+                    <div className="p-3 bg-primary/10 rounded-full mb-2">
+                        <Clock className="h-8 w-8 text-primary" />
+                    </div>
+                    <CardTitle className="font-headline">Mediano Plazo: La Constancia</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground">Participando en los <strong>sorteos</strong> mensuales, la constancia es tu aliada. Mientras esperas, tu ahorro en dólares se va acumulando y protegiendo. La adjudicación puede llegar en cualquier momento.</p>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader className="items-center">
+                    <div className="p-3 bg-primary/10 rounded-full mb-2">
+                        <Turtle className="h-8 w-8 text-primary" />
+                    </div>
+                    <CardTitle className="font-headline">Largo Plazo: La Paciencia</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground">Si tu meta no es inmediata, el sistema funciona como un ahorro disciplinado y seguro. La adjudicación puede tardar, pero está garantizada. La paciencia es una virtud que aquí tiene su recompensa.</p>
+                </CardContent>
+            </Card>
+        </div>
+        <div className="text-center mt-8 text-sm text-muted-foreground max-w-2xl mx-auto">
+          <strong>Importante:</strong> La velocidad de la adjudicación depende de factores como la rapidez con la que se completan los grupos, los resultados de los sorteos y la competitividad de las licitaciones.
+        </div>
+      </section>
+
       {/* Benefits Section */}
       <section>
         <div className="max-w-4xl mx-auto text-center mb-12">
@@ -221,3 +269,5 @@ export default function SobreNosotrosPage() {
     </div>
   );
 }
+
+    
