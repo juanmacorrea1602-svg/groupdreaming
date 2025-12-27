@@ -4,10 +4,8 @@
 import { useState } from 'react';
 import { PageHeader } from "@/components/shared/page-header";
 import { GroupList } from "@/components/pages/grupos/group-list";
-import { groups } from '@/lib/data';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import { LayoutGrid, List } from 'lucide-react';
 import { GroupTable } from '@/components/pages/grupos/group-table';
@@ -19,6 +17,17 @@ export type SortKey = 'capital' | 'term' | 'averageFee' | 'progress';
 
 type ViewMode = 'card' | 'list';
 
+// Mock data generation
+const allGroups: Group[] = [
+    { id: 'GR-001', capital: 50000, term: 60, status: 'Activo', statusDate: '01/01/2024', members: 120, totalMembers: 120, averageFee: 985.50 },
+    { id: 'GR-002', capital: 20000, term: 48, status: 'Pendiente', statusDate: '01/06/2024', members: 90, totalMembers: 96, averageFee: 490.25 },
+    { id: 'GR-003', capital: 100000, term: 60, status: 'Cerrado', statusDate: '01/12/2023', members: 120, totalMembers: 120, averageFee: 1950.00 },
+    { id: 'GR-004', capital: 75000, term: 50, status: 'Activo', statusDate: '15/03/2024', members: 100, totalMembers: 100, averageFee: 1750.00 },
+    { id: 'GR-005', capital: 10000, term: 24, status: 'Abierto', statusDate: '01/07/2024', members: 10, totalMembers: 48, averageFee: 510.00 },
+    { id: 'GR-006', capital: 10000, term: 36, status: 'Abierto', statusDate: '01/07/2024', members: 40, totalMembers: 72, averageFee: 340.50 },
+    { id: 'GR-007', capital: 25000, term: 40, status: 'Abierto', statusDate: '01/07/2024', members: 5, totalMembers: 80, averageFee: 700.00 },
+];
+
 export default function GruposPage() {
   const [sortKey, setSortKey] = useState<SortKey | null>('progress');
   const [viewMode, setViewMode] = useState<ViewMode>('card');
@@ -28,7 +37,7 @@ export default function GruposPage() {
     setSortKey('progress');
   };
   
-  let filteredGroups: Group[] = groups.filter(g => g.status === 'Abierto');
+  let filteredGroups: Group[] = allGroups.filter(g => g.status === 'Abierto');
 
 
   if (sortKey) {

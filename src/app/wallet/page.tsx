@@ -7,17 +7,43 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DollarSign, ArrowDown, ArrowUp, Banknote, CreditCard, Settings, Wallet as WalletIcon, ArrowRight, Shield } from "lucide-react";
-import { getCurrentUser } from "@/lib/data";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from '@/lib/utils';
-import type { Transaction } from '@/lib/definitions';
+import type { Transaction, User } from '@/lib/definitions';
 import { formatCurrency } from '@/lib/utils';
+import { format, subDays } from 'date-fns';
+
+// Mock data generation
+const generateTransactions = (): Transaction[] => {
+    const today = new Date();
+    return [
+        { id: 'tx-1', date: format(today, 'dd/MM/yyyy'), type: 'Pago de Cuota', amount: -985.50, description: 'Cuota #6 - Grupo GR-001' },
+        { id: 'tx-2', date: format(subDays(today, 5), 'dd/MM/yyyy'), type: 'Depósito', amount: 2000.00, description: 'Transferencia bancaria' },
+        { id: 'tx-3', date: format(subDays(today, 15), 'dd/MM/yyyy'), type: 'Comisión', amount: -50.00, description: 'Comisión de subasta - Plan #23' },
+        { id: 'tx-4', date: format(subDays(today, 32), 'dd/MM/yyyy'), type: 'Pago de Cuota', amount: -985.50, description: 'Cuota #5 - Grupo GR-001' },
+        { id: 'tx-5', date: format(subDays(today, 40), 'dd/MM/yyyy'), type: 'Adjudicación', amount: 50000.00, description: 'Capital Grupo GR-001' },
+    ];
+};
+
+const generateCurrentUser = (): User => ({
+    id: 'user-123',
+    name: 'Juan Perez',
+    avatarUrl: '/avatars/01.png',
+    wallet: {
+        balance: 8500.00,
+        transactions: generateTransactions(),
+        autoDebit: {
+            enabled: true,
+            paymentMethod: 'wallet',
+        }
+    }
+});
 
 
 export default function WalletPage() {
-    const user = getCurrentUser();
+    const user = generateCurrentUser();
     const [autoDebitEnabled, setAutoDebitEnabled] = useState(user.wallet.autoDebit.enabled);
     const [paymentMethod, setPaymentMethod] = useState(user.wallet.autoDebit.paymentMethod);
     const sortedTransactions = [...user.wallet.transactions].sort((a, b) => new Date(b.date.split('/').reverse().join('-')).getTime() - new Date(a.date.split('/').reverse().join('-')).getTime());
