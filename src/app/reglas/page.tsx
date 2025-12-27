@@ -21,7 +21,7 @@ const rules = [
     },
     {
         title: "Subasta de Planes (Mercado Secundario)",
-        content: "Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. La comisión por esta operación es del 2% + IVA sobre el valor final de la transacción, y se aplica tanto al vendedor como al comprador.<br/><br/><ul class='list-disc pl-5 space-y-2'><li><b>Para el vendedor:</b> La comisión se descuenta automáticamente del monto que recibe por la venta de su plan.</li><li><b>Para el comprador:</b> La comisión se puede abonar de dos formas:<ol class='list-decimal pl-5 mt-1'><li><b>De contado:</b> Se debita de su Sinergia Wallet junto con el monto de la oferta ganadora.</li><li><b>Financiada:</b> Se prorratea (divide) en las cuotas restantes del plan que ha adquirido.</li></ol></li></ul><br/>La plataforma actúa como intermediario para garantizar la seguridad y transparencia de la transacción."
+        content: "Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. La comisión por esta operación es del 2% + IVA sobre el valor final de la transacción, y se aplica tanto al vendedor como al comprador. A continuación, el desglose:<br/><br/><ul class='list-disc pl-5 space-y-3'><li><b>Para el vendedor:</b> La comisión se descuenta automáticamente del monto que recibe por la venta de su plan.</li><li><b>Para el comprador:</b> La comisión se puede abonar de dos formas:<ol class='list-decimal pl-5 mt-2 space-y-1'><li><b>De contado:</b> Se debita de su Sinergia Wallet junto con el monto de la oferta ganadora.</li><li><b>Financiada:</b> Se prorratea (divide) en las cuotas restantes del plan que ha adquirido.</li></ol></li></ul><br/>La plataforma actúa como intermediario para garantizar la seguridad y transparencia de la transacción."
     },
     {
         title: "Gestión de Mora y Consecuencias",
@@ -29,7 +29,7 @@ const rules = [
     },
     {
         title: "Desglose de Comisiones y Gastos",
-        content: "La plataforma es transparente en sus costos. Para asegurar la claridad, aquí tienes un desglose detallado:<br/><br/><ul class='list-disc pl-5 space-y-2'><li class='mb-2'><b>Cuota de Suscripción:</b> Se cobra una única vez y corresponde al 3% + IVA sobre el valor total del capital al que suscribes. Este monto se prorratea (divide) en las primeras cuotas de tu plan para facilitar el pago.</li><li class='mb-2'><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li><li class='mb-2'><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de deuda que te queda en el plan. Este seguro protege a tu familia y al grupo en caso de fallecimiento.</li><li class='mb-2'><b>Comisión de Subasta (Mercado Secundario):</b> Si decides vender o comprar un plan en la subasta, se aplica una comisión del 2% + IVA sobre el valor de la transacción, tanto para el vendedor como para el comprador.</li></ul>"
+        content: "La plataforma es transparente en sus costos. Para asegurar la claridad, aquí tienes un desglose detallado:<br/><br/><ul class='list-disc pl-5 space-y-3'><li><b>Cuota de Suscripción:</b> Se cobra una única vez y corresponde al 3% + IVA sobre el valor total del capital al que suscribes. Este monto se prorratea (divide) en las primeras cuotas de tu plan para facilitar el pago.</li><li><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li><li><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de deuda que te queda en el plan. Este seguro protege a tu familia y al grupo en caso de fallecimiento.</li><li><b>Comisión de Subasta (Mercado Secundario):</b> Si decides vender o comprar un plan en la subasta, se aplica una comisión del 2% + IVA sobre el valor de la transacción, tanto para el vendedor como para el comprador.</li></ul>"
     },
     {
         title: "Política de Privacidad y Uso de Datos",
@@ -51,7 +51,7 @@ export default function ReglasPage() {
                     <AccordionItem value={`item-${index}`} key={index}>
                         <AccordionTrigger className="font-headline text-lg text-left">{rule.title}</AccordionTrigger>
                         <AccordionContent>
-                           <div className="text-base text-muted-foreground" dangerouslySetInnerHTML={{ __html: rule.content }} />
+                           <div className="text-base text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: rule.content }} />
                         </AccordionContent>
                     </AccordionItem>
                 ))}
