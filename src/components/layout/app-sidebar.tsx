@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -11,7 +12,8 @@ import {
 import { Home, Users, BarChart, Handshake, UserCircle, LogOut, Rocket, LucideProps, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Button } from '../ui/button';
+import { useContext } from 'react';
+import { AuthContext } from '@/app/layout';
 
 export const DreamingIcon = (props: LucideProps) => (
   <svg 
@@ -37,15 +39,19 @@ const menuItems = [
   { href: '/wallet', label: 'Mi Wallet', icon: Wallet },
   { href: '/grupos', label: 'Explorar Grupos', icon: Users },
   { href: '/subastas', label: 'Subastas', icon: BarChart },
-  { href: '/reglas', label: 'Reglas', icon: Handshake },
-  { href: '/sobre-nosotros', label: 'Sobre Nosotros', icon: Rocket },
 ];
+
+const bottomMenuItems = [
+    { href: '/reglas', label: 'Reglas', icon: Handshake },
+    { href: '/sobre-nosotros', label: 'Sobre Nosotros', icon: Rocket },
+]
 
 export default function AppSidebar() {
   const pathname = usePathname();
+  const { logout } = useContext(AuthContext);
 
   return (
-    <Sidebar className="border-r hidden md:flex md:flex-col">
+    <Sidebar>
       <SidebarHeader className="p-4">
         <Link href="/mis-grupos" className="flex items-center gap-2">
           <DreamingIcon className="h-8 w-8 text-primary" />
@@ -60,7 +66,7 @@ export default function AppSidebar() {
             <SidebarMenuItem key={item.label}>
               <Link href={item.href} passHref>
                 <SidebarMenuButton
-                  isActive={pathname === item.href}
+                  isActive={pathname.startsWith(item.href)}
                   tooltip={{ children: item.label }}
                 >
                   <item.icon />
@@ -73,6 +79,19 @@ export default function AppSidebar() {
       </SidebarContent>
       <SidebarContent className="p-2 mb-2">
         <SidebarMenu>
+          {bottomMenuItems.map((item) => (
+            <SidebarMenuItem key={item.label}>
+              <Link href={item.href} passHref>
+                <SidebarMenuButton
+                  isActive={pathname.startsWith(item.href)}
+                  tooltip={{ children: item.label }}
+                >
+                  <item.icon />
+                  <span>{item.label}</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+          ))}
            <SidebarMenuItem>
               <Link href="#" passHref>
                 <SidebarMenuButton>
@@ -82,7 +101,7 @@ export default function AppSidebar() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton>
+                <SidebarMenuButton onClick={logout}>
                   <LogOut />
                   <span>Cerrar Sesión</span>
                 </SidebarMenuButton>

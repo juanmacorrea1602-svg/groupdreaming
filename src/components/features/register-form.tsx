@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -24,6 +25,8 @@ import {
 import { Progress } from '@/components/ui/progress';
 import { Checkbox } from '../ui/checkbox';
 import Link from 'next/link';
+import { AuthContext } from '@/app/layout';
+import { useRouter } from 'next/navigation';
 
 const personalInfoSchema = z.object({
   fullName: z.string().min(3, 'El nombre es requerido'),
@@ -67,6 +70,9 @@ type RegisterFormValues = z.infer<typeof formSchema>;
 
 export function RegisterForm() {
   const [step, setStep] = useState(1);
+  const { login } = useContext(AuthContext);
+  const router = useRouter();
+
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -114,6 +120,8 @@ export function RegisterForm() {
 
   const onSubmit = (data: RegisterFormValues) => {
     console.log(data);
+    login();
+    router.push('/mis-grupos');
   };
   
   const progressValue = (step / 3) * 100;

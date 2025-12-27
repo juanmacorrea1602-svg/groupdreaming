@@ -1,4 +1,8 @@
-import type { Metadata } from 'next';
+
+'use client';
+
+import * as React from 'react';
+import { useState, useEffect } from 'next';
 import './globals.css';
 import AppSidebar from '@/components/layout/app-sidebar';
 import Header from '@/components/layout/header';
@@ -6,16 +10,47 @@ import { Toaster } from '@/components/ui/toaster';
 import SupportChatbot from '@/components/features/support-chatbot';
 import { SidebarProvider } from '@/components/ui/sidebar';
 
-export const metadata: Metadata = {
-  title: 'Group Dreaming 1.0',
-  description: 'Plataforma de financiamiento colectivo de dólares a tasa 0%.',
-};
+// This is a mock context. In a real app, you'd use React Context with a provider.
+export const AuthContext = React.createContext<{
+  isAuthenticated: boolean;
+  login: () => void;
+  logout: () => void;
+}>({
+  isAuthenticated: false,
+  login: () => {},
+  logout: () => {},
+});
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+    // In a real app, you'd check a token here
+    const loggedIn = localStorage.getItem('isAuthenticated') === 'true';
+    setIsAuthenticated(loggedIn);
+  }, []);
+
+
+  const login = () => {
+    localStorage.setItem('isAuthenticated', 'true');
+    setIsAuthenticated(true);
+  };
+
+  const logout = () => {
+    localStorage.removeItem('isAuthenticated');
+    setIsAuthenticated(false);
+  };
+  
+  if (!isClient) {
+    // Render nothing or a loading spinner on the server
+    return null;
+  }
 
   return (
     <html lang="es">
@@ -26,11 +61,13 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        <title>Group Dreaming 1.0</title>
       </head>
       <body className="font-body antialiased bg-background">
+        <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
           <SidebarProvider>
             <div className="flex min-h-screen">
-              <AppSidebar />
+              {isAuthenticated && <AppSidebar />}
               <div className="flex-1 flex flex-col w-full">
                 <Header />
                 <main className="flex-1 p-8">
@@ -41,6 +78,7 @@ export default function RootLayout({
             <SupportChatbot />
             <Toaster />
           </SidebarProvider>
+        </AuthContext.Provider>
       </body>
     </html>
   );

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -13,6 +14,9 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { useContext } from 'react';
+import { AuthContext } from '@/app/layout';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   email: z.string().email('Email inválido'),
@@ -22,6 +26,9 @@ const formSchema = z.object({
 type LoginFormValues = z.infer<typeof formSchema>;
 
 export function LoginForm() {
+  const { login } = useContext(AuthContext);
+  const router = useRouter();
+  
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -33,6 +40,8 @@ export function LoginForm() {
   const onSubmit = (data: LoginFormValues) => {
     console.log(data);
     // Here you would typically call your authentication function
+    login();
+    router.push('/mis-grupos');
   };
 
   return (
