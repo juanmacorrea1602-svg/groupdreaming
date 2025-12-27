@@ -53,17 +53,8 @@ const rules = [
         content: "A los 15 días corridos de la fecha de vencimiento de una cuota, se suspenden los derechos del miembro a participar en sorteos y licitaciones. Si un miembro acumula 3 cuotas impagas (consecutivas o no), su plan será subastado forzosamente en el mercado secundario. El monto recaudado se utilizará para cubrir la deuda pendiente (cuotas, mora, gastos) y el remanente, si lo hubiera, quedará a disposición del miembro para su retiro."
     },
     {
-        id: 'cancellation',
-        title: "6. Política de Baja de Plan",
-        content: `<p>Un miembro puede solicitar la baja de su plan bajo las siguientes condiciones:</p>
-                   <ul class='list-disc pl-6 space-y-3 mt-4'>
-                    <li><b>Planes No Adjudicados:</b> Se puede solicitar la baja en cualquier momento. El capital aportado en concepto de alícuotas puras (la parte de la cuota que va al fondo del grupo) quedará retenido hasta la finalización del plazo original del grupo. Al momento de la devolución, se aplicará un descuento del 5% + IVA sobre dicho capital en concepto de gastos por rescisión de contrato.</li>
-                    <li><b>Planes Adjudicados:</b> Un plan que ya ha sido adjudicado (o está en proceso de ello) <b>no puede darse de baja</b>, ya que el miembro ha recibido o está por recibir el capital del grupo. La única vía de salida para un plan adjudicado es continuar hasta el final o, si no fue adquirido por subasta, venderlo en el mercado secundario.</li>
-                   </ul>`
-    },
-    {
         id: 'auction',
-        title: "7. Subasta de Planes (Mercado Secundario)",
+        title: "6. Subasta de Planes (Mercado Secundario)",
         content: `<p>Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas, garantizando una salida flexible y segura. El funcionamiento es el siguiente:</p>
                    <div class='mt-4 space-y-4'>
                      <div class='space-y-2'>
@@ -91,6 +82,15 @@ const rules = [
                      </div>
                    </div>
                    `
+    },
+    {
+        id: 'cancellation',
+        title: "7. Política de Baja de Plan",
+        content: `<p>Un miembro puede solicitar la baja de su plan bajo las siguientes condiciones:</p>
+                   <ul class='list-disc pl-6 space-y-3 mt-4'>
+                    <li><b>Planes No Adjudicados:</b> Se puede solicitar la baja en cualquier momento. El capital aportado en concepto de alícuotas puras (la parte de la cuota que va al fondo del grupo) quedará retenido hasta la finalización del plazo original del grupo. Al momento de la devolución, se aplicará un descuento del 5% + IVA sobre dicho capital en concepto de gastos por rescisión de contrato.</li>
+                    <li><b>Planes Adjudicados:</b> Un plan que ya ha sido adjudicado (o está en proceso de ello) <b>no puede darse de baja</b>, ya que el miembro ha recibido o está por recibir el capital del grupo. La única vía de salida para un plan adjudicado es continuar hasta el final o, si no fue adquirido por subasta, venderlo en el mercado secundario.</li>
+                   </ul>`
     },
     {
         id: 'privacy',
