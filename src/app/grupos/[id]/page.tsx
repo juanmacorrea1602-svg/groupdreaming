@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -182,6 +183,12 @@ export default function GroupDetailPage() {
     </Button>
   );
 
+  const isBidDisabled = group.status !== 'Activo' || !!plan?.adjudicationStatus;
+
+  const bidButton = (
+      <Button disabled={isBidDisabled}><HandCoins className="mr-2 h-4 w-4" /> Licitar</Button>
+  );
+
   return (
     <div className="container mx-auto px-0 space-y-8">
         <div className="flex justify-between items-start">
@@ -234,9 +241,25 @@ export default function GroupDetailPage() {
                         </div>
                         <div className="border-t pt-4 flex gap-2">
                              <AlertDialog>
-                                <AlertDialogTrigger asChild>
-                                    <Button disabled={group.status !== 'Activo'}><HandCoins className="mr-2 h-4 w-4" /> Licitar</Button>
-                                </AlertDialogTrigger>
+                                <TooltipProvider>
+                                    <Tooltip>
+                                        <TooltipTrigger asChild>
+                                            <div className="inline-block">
+                                                <AlertDialogTrigger asChild>
+                                                    {bidButton}
+                                                </AlertDialogTrigger>
+                                            </div>
+                                        </TooltipTrigger>
+                                        {isBidDisabled && (
+                                            <TooltipContent>
+                                                {group.status !== 'Activo' 
+                                                    ? <p>Solo puedes licitar en grupos activos.</p>
+                                                    : <p>No puedes licitar en un plan que ya ha sido adjudicado.</p>
+                                                }
+                                            </TooltipContent>
+                                        )}
+                                    </Tooltip>
+                                </TooltipProvider>
                                 <AlertDialogContent>
                                     <AlertDialogHeader>
                                     <AlertDialogTitle>Licitar para Adjudicación</AlertDialogTitle>
@@ -599,6 +622,3 @@ export default function GroupDetailPage() {
     </div>
   );
 }
-
-    
-    
