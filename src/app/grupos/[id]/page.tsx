@@ -89,21 +89,10 @@ export default function GroupDetailPage() {
     });
   };
 
-  const getAdjudicationMonths = () => {
-    if (group.status !== 'Activo' || !group.statusDate) return [];
+  const adjudicationMonths = group.status === 'Activo' && group.adjudicationHistory
+    ? group.adjudicationHistory.map(h => h.month.toLowerCase())
+    : [];
 
-    const startDate = parse(group.statusDate, 'dd/MM/yyyy', new Date());
-    if (!isValid(startDate)) return [];
-    
-    const now = new Date();
-    
-    if (startDate > now) return [];
-
-    const interval = { start: startDate, end: now };
-    return eachMonthOfInterval(interval);
-  };
-
-  const adjudicationMonths = getAdjudicationMonths();
   const genericPayments = !plan ? generateGenericPayments(group) : [];
 
   const handleJoin = () => {
@@ -258,25 +247,25 @@ export default function GroupDetailPage() {
                 <AlertDialogDescription>
                    Tu plan se publicará en el mercado secundario. Para garantizar una venta transparente, la plataforma calcula un <strong>Precio Base</strong>. Este es el punto de partida para las ofertas.
                 </AlertDialogDescription>
-                <div className="text-sm space-y-3 rounded-lg border bg-background p-4 mt-4">
-                    <h4 className="font-semibold text-foreground">Ejemplo de Cálculo del Precio Base:</h4>
-                    <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
-                    <div className="flex justify-between"><span>Cuotas Vencidas:</span> <span className="font-medium">- USD {formatCurrency(cuotasVencidasEjemplo)}</span></div>
-                    <div className="flex justify-between"><span>Intereses por Mora:</span> <span className="font-medium">- USD {formatCurrency(moraEjemplo)}</span></div>
-                    <Separator />
-                    <div className="flex justify-between font-bold text-foreground"><span>Precio Base (Punto de partida):</span> <span>USD {formatCurrency(precioBaseEjemplo)}</span></div>
-                </div>
-                <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
-                    <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Mínima (si se vende al Precio Base):</h4>
-                    <div className="flex justify-between"><span>Precio Base de Venta:</span> <span className="font-medium">+ USD {formatCurrency(precioBaseEjemplo)}</span></div>
-                    <div className="flex justify-between"><span>Comisión por Venta (2% + IVA):</span> <span className="font-medium">- USD {formatCurrency(comisionVentaEjemplo)}</span></div>
-                    <Separator />
-                    <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (Estimado):</span> <span>USD {formatCurrency(liquidacionMinimaEjemplo)}</span></div>
-                </div>
-                <div className="text-sm text-muted-foreground pt-2">
-                    Los compradores ofertarán a partir del Precio Base. Esta acción es irreversible una vez que se confirma la subasta.
-                </div>
             </AlertDialogHeader>
+            <div className="text-sm space-y-3 rounded-lg border bg-background p-4 mt-4">
+                <h4 className="font-semibold text-foreground">Ejemplo de Cálculo del Precio Base:</h4>
+                <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
+                <div className="flex justify-between"><span>Cuotas Vencidas:</span> <span className="font-medium">- USD {formatCurrency(cuotasVencidasEjemplo)}</span></div>
+                <div className="flex justify-between"><span>Intereses por Mora:</span> <span className="font-medium">- USD {formatCurrency(moraEjemplo)}</span></div>
+                <Separator />
+                <div className="flex justify-between font-bold text-foreground"><span>Precio Base (Punto de partida):</span> <span>USD {formatCurrency(precioBaseEjemplo)}</span></div>
+            </div>
+            <div className="text-sm space-y-3 rounded-lg border bg-background p-4">
+                <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Mínima (si se vende al Precio Base):</h4>
+                <div className="flex justify-between"><span>Precio Base de Venta:</span> <span className="font-medium">+ USD {formatCurrency(precioBaseEjemplo)}</span></div>
+                <div className="flex justify-between"><span>Comisión por Venta (2% + IVA):</span> <span className="font-medium">- USD {formatCurrency(comisionVentaEjemplo)}</span></div>
+                <Separator />
+                <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (Estimado):</span> <span>USD {formatCurrency(liquidacionMinimaEjemplo)}</span></div>
+            </div>
+            <div className="text-sm text-muted-foreground pt-2">
+                Los compradores ofertarán a partir del Precio Base. Esta acción es irreversible una vez que se confirma la subasta.
+            </div>
             <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
                 <AlertDialogAction onClick={handleConfirmAuction}>Confirmar y Subastar</AlertDialogAction>
@@ -311,20 +300,20 @@ export default function GroupDetailPage() {
                 <AlertDialogDescription>
                     Esta acción es irreversible. El capital que aportaste en <strong>alícuotas puras</strong> será retenido y se te devolverá al finalizar el plazo original del grupo, con los descuentos correspondientes.
                 </AlertDialogDescription>
-                <div className="text-sm space-y-3 rounded-lg border bg-background p-4 mt-4">
-                    <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Final (Estimado):</h4>
-                    <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
-                    <div className="flex justify-between"><span>Penalidad por Rescisión (5% + IVA):</span> <span className="font-medium">- USD {formatCurrency(penalidadRescisionEjemplo)}</span></div>
-                    {plan?.acquiredViaAuction && (
-                        <div className="flex justify-between"><span>Comisión de Compra Pendiente:</span> <span className="font-medium">- USD {formatCurrency(comisionCompraPendienteEjemplo)}</span></div>
-                    )}
-                    <Separator />
-                    <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (al final del plazo):</span> <span>USD {formatCurrency(montoARecibirEjemplo)}</span></div>
-                </div>
-                <div className="text-sm text-muted-foreground pt-2">
-                   Recibirás la liquidación final en tu wallet una vez que el grupo haya finalizado.
-                </div>
             </AlertDialogHeader>
+            <div className="text-sm space-y-3 rounded-lg border bg-background p-4 mt-4">
+                <h4 className="font-semibold text-foreground">Ejemplo de Liquidación Final (Estimado):</h4>
+                <div className="flex justify-between"><span>Capital aportado (Alícuotas Puras):</span> <span className="font-medium">+ USD {formatCurrency(capitalAportadoEjemplo)}</span></div>
+                <div className="flex justify-between"><span>Penalidad por Rescisión (5% + IVA):</span> <span className="font-medium">- USD {formatCurrency(penalidadRescisionEjemplo)}</span></div>
+                {plan?.acquiredViaAuction && (
+                    <div className="flex justify-between"><span>Comisión de Compra Pendiente:</span> <span className="font-medium">- USD {formatCurrency(comisionCompraPendienteEjemplo)}</span></div>
+                )}
+                <Separator />
+                <div className="flex justify-between font-bold text-foreground"><span>Monto a Recibir (al final del plazo):</span> <span>USD {formatCurrency(montoARecibirEjemplo)}</span></div>
+            </div>
+            <div className="text-sm text-muted-foreground pt-2">
+               Recibirás la liquidación final en tu wallet una vez que el grupo haya finalizado.
+            </div>
             <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
                 <AlertDialogAction onClick={handleConfirmCancellation} className="bg-destructive hover:bg-destructive/90">Confirmar Baja</AlertDialogAction>
@@ -564,9 +553,9 @@ export default function GroupDetailPage() {
                         <AlertDialogContent>
                             <AlertDialogHeader>
                             <AlertDialogTitle>Confirmar Suscripción</AlertDialogTitle>
-                            <AlertDialogDescription className="space-y-4">
+                            <AlertDialogDescription>
                                 <div>Para unirte, debes tener el monto de la primera cuota (aprox. USD {formatCurrency(genericPayments[0]?.total || 0)}) disponible en tu wallet o un método de pago válido configurado. Una vez que el grupo se complete, el débito se realizará automáticamente.</div>
-                                <div className='text-foreground text-left'>
+                                <div className='text-foreground text-left mt-4'>
                                     <Label className='font-medium'>Seleccionar método de pago para débito automático:</Label>
                                     <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
                                         <div className="flex items-center space-x-2">
@@ -605,27 +594,48 @@ export default function GroupDetailPage() {
                                         <TableHead className="w-[80px]">Cuota</TableHead>
                                         {plan && <TableHead className="min-w-[100px]">Vencimiento</TableHead>}
                                         <TableHead className="min-w-[100px]">Estado</TableHead>
-                                        {!plan && <TableHead className="text-right min-w-[110px]">Alícuota</TableHead>}
-                                        {!plan && <TableHead className="text-right min-w-[110px]">G. Admin</TableHead>}
-                                        {!plan && <TableHead className="text-right min-w-[90px]">Seguro</TableHead>}
-                                        {!plan && <TableHead className="text-right min-w-[110px]">Suscrip.</TableHead>}
                                         <TableHead className="text-right font-bold min-w-[120px]">Total</TableHead>
-                                        {plan && <TableHead className="text-center w-[120px]">Acciones</TableHead>}
+                                        <TableHead className="text-center w-[250px]">Info Adjudicación</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
-                                    {(plan?.payments || genericPayments).map(fee => (
+                                    {(plan?.payments || genericPayments).map(fee => {
+                                        let adjudicationInfo = null;
+                                        if (plan && group.status === 'Activo') {
+                                            const feeDate = parse(fee.date, 'dd/MM/yyyy', new Date());
+                                            if (isValid(feeDate)) {
+                                                const monthString = format(feeDate, 'MMMM yyyy', { locale: es });
+                                                if (adjudicationMonths.includes(monthString.toLowerCase())) {
+                                                    const historyItem = group.adjudicationHistory?.find(item => item.month.toLowerCase() === monthString.toLowerCase());
+                                                    if (historyItem) {
+                                                        adjudicationInfo = (
+                                                            <div className="flex items-center justify-center gap-4">
+                                                                <div className="flex items-center gap-1">
+                                                                    <Ticket className="h-4 w-4 text-blue-500" />
+                                                                    <Badge variant="secondary">#{historyItem.lotteryWinner}</Badge>
+                                                                </div>
+                                                                <div className="flex items-center gap-1">
+                                                                    <HandCoins className="h-4 w-4 text-green-500" />
+                                                                    <Badge variant="secondary">#{historyItem.bidWinner}</Badge>
+                                                                </div>
+                                                            </div>
+                                                        );
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        return (
                                         <TableRow key={fee.feeNumber}>
                                             <TableCell className="font-medium">{fee.feeNumber}</TableCell>
                                             {plan && <TableCell>{fee.date}</TableCell>}
                                             <TableCell>
                                                 <Badge variant={fee.status === 'Pagado' ? 'secondary' : fee.status === 'Pendiente' ? 'outline' : 'destructive'}>{fee.status}</Badge>
                                             </TableCell>
-                                            {!plan && <TableCell className="text-right">{formatCurrency(fee.alicuota)}</TableCell>}
-                                            {!plan && <TableCell className="text-right">{formatCurrency(fee.gastosAdmin)}</TableCell>}
-                                            {!plan && <TableCell className="text-right">{formatCurrency(fee.seguroVida)}</TableCell>}
-                                            {!plan && <TableCell className="text-right">{formatCurrency(fee.suscripcion)}</TableCell>}
                                             <TableCell className="text-right font-bold">{formatCurrency(fee.total)}</TableCell>
+                                            <TableCell className="text-center">
+                                                {adjudicationInfo || <span className="text-xs text-muted-foreground">-</span>}
+                                            </TableCell>
                                             {plan && (
                                                 <TableCell className="text-center">
                                                     <AlertDialogTrigger asChild>
@@ -637,7 +647,8 @@ export default function GroupDetailPage() {
                                                 </TableCell>
                                             )}
                                         </TableRow>
-                                    ))}
+                                    )})
+                                    }
                                 </TableBody>
                             </Table>
                         </div>
@@ -739,57 +750,8 @@ export default function GroupDetailPage() {
                     </div>
                 </CardContent>
             </Card>
-             <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl">Historial de Adjudicaciones</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    {adjudicationMonths.length > 0 ? (
-                        <div className="space-y-4">
-                            {adjudicationMonths.map(month => {
-                                const monthString = format(month, 'MMMM yyyy', { locale: es });
-                                const historyItem = group.adjudicationHistory?.find(item => item.month.toLowerCase() === monthString.toLowerCase());
-
-                                return (
-                                <div key={monthString} className="flex justify-between items-center text-sm">
-                                    <span className="text-muted-foreground capitalize">{monthString}</span>
-                                    {historyItem ? (
-                                        <div className="flex items-center gap-4">
-                                            <div className="flex items-center gap-2">
-                                                <Badge variant="secondary">#{historyItem.lotteryWinner}</Badge>
-                                                <Ticket className="h-4 w-4 text-blue-500" />
-                                            </div>
-                                            <div className="flex items-center gap-2">
-                                                <Badge variant="secondary">#{historyItem.bidWinner}</Badge>
-                                                <HandCoins className="h-4 w-4 text-green-500" />
-                                            </div>
-                                        </div>
-                                    ) : (
-                                        <Badge variant="outline" className="font-normal">Pendiente</Badge>
-                                    )}
-                                </div>
-                            )})}
-                        </div>
-                    ) : (
-                         <div className="text-center py-8">
-                            <UserCheck className="h-10 w-10 mx-auto text-muted-foreground/50" />
-                            <p className="mt-4 text-sm text-muted-foreground">
-                                {group.status === 'Activo' ? 'El historial de adjudicaciones aparecerá aquí una vez que comiencen.' : 'Aún no hay adjudicaciones en este grupo.'}
-                            </p>
-                        </div>
-                    )}
-                </CardContent>
-            </Card>
         </div>
       </div>
     </div>
   );
 }
-
-    
-
-    
-
-    
-
-    
