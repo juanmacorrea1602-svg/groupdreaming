@@ -8,7 +8,7 @@ import {
   GoogleAuthProvider,
   updateProfile,
 } from 'firebase/auth';
-import { doc, setDoc, getFirestore } from 'firebase/firestore';
+import { doc, setDoc, getFirestore, getDoc } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 
 // Initialize Firebase services
@@ -64,10 +64,3 @@ export const signInWithGoogle = async () => {
 
   return result;
 };
-
-// Helper function to get a document, needed for Google Sign In logic
-async function getDoc(ref: any) {
-    const firestore = getFirestore(getApp());
-    const { getDoc } = await import('firebase/firestore');
-    return getDoc(ref);
-}
