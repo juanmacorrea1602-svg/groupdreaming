@@ -107,7 +107,7 @@ export default function ContratoDeAdhesionPage() {
             <p>
                 Este Contrato de Adhesión (en adelante, el "Contrato") se celebra entre el usuario (en adelante, el "USUARIO") y la plataforma Group Dreaming 1.0 (en adelante, "la PLATAFORMA"). Al registrarse y utilizar los servicios de la PLATAFORMA, el USUARIO acepta y se obliga a cumplir los siguientes términos y condiciones.
             </p>
-            <p className="border-l-4 border-destructive pl-4 text-destructive-foreground bg-destructive/10 p-4 rounded-md">
+            <p className="border-l-4 border-destructive pl-4 text-destructive-foreground/90 bg-destructive/10 p-4 rounded-md">
                 <strong>AVISO IMPORTANTE:</strong> Este documento es un modelo generado por una IA y no constituye asesoramiento legal. Se recomienda encarecidamente que sea revisado por un profesional del derecho para garantizar su validez y adecuación a la legislación vigente.
             </p>
 
