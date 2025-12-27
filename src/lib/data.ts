@@ -186,7 +186,6 @@ const existingGroups: Group[] = [
   createGroup('2025052200001', 50000, 60, 'Activo', 120, '20/05/2024'),
   createGroup('2025052200002', 25000, 48, 'Abierto', 90, '15/06/2024'),
   createGroup('2025052200003', 100000, 120, 'Activo', 240, '01/07/2024'),
-  createGroup('2025052200005', 75000, 84, 'Activo', 168, '01/01/2023'),
   createGroup('2025052200006', 15000, 36, 'Cerrado', 72, '01/01/2020'),
 ];
 
@@ -206,9 +205,9 @@ if (group3) {
     ];
 }
 
-const group5 = existingGroups.find(g => g.id === '2025052200005');
-if (group5) {
-    group5.adjudicationHistory = [
+const groupWithOverduePlan = existingGroups.find(g => g.id === '2025052200005');
+if (groupWithOverduePlan) {
+    groupWithOverduePlan.adjudicationHistory = [
         { month: 'Enero 2023', lotteryWinner: 1, bidWinner: 80 },
         { month: 'Febrero 2023', lotteryWinner: 22, bidWinner: 5 },
         { month: 'Marzo 2023', lotteryWinner: 43, bidWinner: 150 },
@@ -337,11 +336,11 @@ const planForForcedAuction = {
     }),
     pendingSubscriptionFee: 550, // Example of pending fee
 };
-userPlans.push(planForForcedAuction);
-const unpaidCount = planForForcedAuction.payments.filter(p => p.status === 'Vencido').length;
-if (unpaidCount >= 3) {
+if (planForForcedAuction.payments.filter(p => p.status === 'Vencido').length >= 3) {
     planForForcedAuction.forcedAuction = true;
 }
+userPlans.push(planForForcedAuction);
+
 
 
 export const auctionPlans: AuctionPlan[] = [
