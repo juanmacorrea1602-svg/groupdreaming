@@ -4,35 +4,43 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const rules = [
     {
-        title: "Verificación de Identidad (KYC/AML)",
-        content: "Para cumplir con las regulaciones de Prevención de Lavado de Dinero (AML), todos los usuarios deben completar un proceso de Verificación de Identidad (KYC) antes de unirse a su primer grupo o participar en subastas. Esto incluye la presentación de un documento de identidad válido y, en algunos casos, una prueba de domicilio. La información se maneja de forma segura y confidencial."
+        id: 'kyc',
+        title: "1. Verificación de Identidad (KYC/AML)",
+        content: "Para cumplir con las regulaciones de Prevención de Lavado de Dinero (AML), todos los usuarios deben completar un proceso de Verificación de Identidad (KYC) antes de unirse a su primer grupo. Esto incluye la presentación de un documento de identidad válido y, en algunos casos, una prueba de domicilio. La información se maneja de forma segura y confidencial."
     },
     {
-        title: "Adjudicación y Presentación de Garantías",
-        content: "El sorteo se realiza en vivo y es transmitido a todos los miembros del grupo. Tras resultar adjudicado (por sorteo o licitación), el miembro tiene 48 horas corridas para aceptar la adjudicación a través de la plataforma. Una vez aceptada, dispone de 72 horas hábiles para presentar las garantías solicitadas (ej. recibo de sueldo, garantía propietaria o seguro de caución). El incumplimiento de estos plazos puede resultar en la pérdida del derecho de adjudicación para el mes en curso. En caso de una adjudicación por licitación, una vez aprobadas las garantías, el miembro dispone de 24 horas para la integración del capital licitado."
-    },
-    {
-        title: "Incumplimiento de Licitación Ganadora",
-        content: "Si un miembro gana una licitación y no integra el monto ofertado en las 72 horas hábiles estipuladas, se aplicará una multa del 2% + IVA sobre el valor total de la oferta. Además, el miembro quedará inhabilitado para participar en licitaciones por los siguientes 5 meses."
-    },
-    {
-        title: "Modelo de Baja y Recupero de Capital",
-        content: "Si un miembro decide darse de baja de un grupo, deja de pagar las cuotas futuras. El capital aportado en concepto de alícuotas puras (la parte de la cuota que va al fondo del grupo) quedará retenido hasta la finalización del plazo original del grupo. Al momento de la devolución, se aplicará un descuento del 5% + IVA sobre el total de alícuotas puras en concepto de gastos por rescisión de contrato."
-    },
-    {
-        title: "Subasta de Planes (Mercado Secundario)",
-        content: "Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. La comisión por esta operación es del 2% + IVA sobre el valor final de la transacción, y se aplica tanto al vendedor como al comprador. A continuación, el desglose:<br/><br/><ul class='list-disc pl-5 space-y-3'><li><b>Para el vendedor:</b> La comisión se descuenta automáticamente del monto que recibe por la venta de su plan.</li><li><b>Para el comprador:</b> La comisión se puede abonar de dos formas:<ol class='list-decimal pl-5 mt-2 space-y-1'><li><b>De contado:</b> Se debita de su Sinergia Wallet junto con el monto de la oferta ganadora.</li><li><b>Financiada:</b> Se prorratea (divide) en las cuotas restantes del plan que ha adquirido.</li></ol></li></ul><br/>La plataforma actúa como intermediario para garantizar la seguridad y transparencia de la transacción."
-    },
-    {
-        title: "Gestión de Mora y Consecuencias",
-        content: "A los 15 días corridos de la fecha de vencimiento de una cuota, se suspenden los derechos del miembro a participar en sorteos y licitaciones. Si un miembro acumula 3 cuotas impagas (consecutivas o no), su plan será subastado forzosamente en el mercado secundario. El monto recaudado se utilizará para cubrir la deuda pendiente (cuotas, mora, gastos) y el remanente, si lo hubiera, quedará a disposición del miembro para su retiro."
-    },
-    {
-        title: "Desglose de Comisiones y Gastos",
+        id: 'fees',
+        title: "2. Desglose de Comisiones y Gastos",
         content: "La plataforma es transparente en sus costos. Para asegurar la claridad, aquí tienes un desglose detallado:<br/><br/><ul class='list-disc pl-5 space-y-3'><li><b>Cuota de Suscripción:</b> Se cobra una única vez y corresponde al 3% + IVA sobre el valor total del capital al que suscribes. Este monto se prorratea (divide) en las primeras cuotas de tu plan para facilitar el pago.</li><li><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li><li><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de deuda que te queda en el plan. Este seguro protege a tu familia y al grupo en caso de fallecimiento.</li><li><b>Comisión de Subasta (Mercado Secundario):</b> Si decides vender o comprar un plan en la subasta, se aplica una comisión del 2% + IVA sobre el valor de la transacción, tanto para el vendedor como para el comprador.</li></ul>"
     },
     {
-        title: "Política de Privacidad y Uso de Datos",
+        id: 'adjudication',
+        title: "3. Adjudicación y Presentación de Garantías",
+        content: "El sorteo se realiza en vivo y es transmitido a todos los miembros del grupo. El proceso post-adjudicación es el siguiente:<br/><br/><ul class='list-disc pl-5 space-y-3'><li><b>Aceptación:</b> Tras resultar adjudicado (por sorteo o licitación), el miembro tiene <b>48 horas corridas</b> para aceptar la adjudicación a través de la plataforma.</li><li><b>Presentación de Garantías:</b> Una vez aceptada, dispone de <b>72 horas hábiles</b> para presentar las garantías solicitadas (ej. recibo de sueldo, garantía propietaria o seguro de caución).</li><li><b>Integración de Capital (Licitación):</b> En caso de una adjudicación por licitación, una vez aprobadas las garantías, el miembro dispone de <b>24 horas</b> para la integración del capital licitado.</li></ul><br/>El incumplimiento de estos plazos puede resultar en la pérdida del derecho de adjudicación para el mes en curso."
+    },
+    {
+        id: 'bid-failure',
+        title: "4. Incumplimiento de Licitación Ganadora",
+        content: "Si un miembro gana una licitación pero no integra el monto ofertado en el plazo estipulado tras la aprobación de garantías, se aplicará una multa del 2% + IVA sobre el valor total de la oferta. Además, el miembro quedará inhabilitado para participar en licitaciones por los siguientes 5 meses."
+    },
+    {
+        id: 'late-payment',
+        title: "5. Gestión de Mora y Consecuencias",
+        content: "A los 15 días corridos de la fecha de vencimiento de una cuota, se suspenden los derechos del miembro a participar en sorteos y licitaciones. Si un miembro acumula 3 cuotas impagas (consecutivas o no), su plan será subastado forzosamente en el mercado secundario. El monto recaudado se utilizará para cubrir la deuda pendiente (cuotas, mora, gastos) y el remanente, si lo hubiera, quedará a disposición del miembro para su retiro."
+    },
+    {
+        id: 'cancellation',
+        title: "6. Modelo de Baja y Recupero de Capital",
+        content: "Si un miembro decide darse de baja de un grupo, deja de pagar las cuotas futuras. El capital aportado en concepto de alícuotas puras (la parte de la cuota que va al fondo del grupo) quedará retenido hasta la finalización del plazo original del grupo. Al momento de la devolución, se aplicará un descuento del 5% + IVA sobre el total de alícuotas puras en concepto de gastos por rescisión de contrato."
+    },
+    {
+        id: 'auction',
+        title: "7. Subasta de Planes (Mercado Secundario)",
+        content: "Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. La comisión por esta operación es del 2% + IVA sobre el valor final de la transacción.<br/><br/><ul class='list-disc pl-5 space-y-3'><li><b>Para el vendedor:</b> La comisión se descuenta automáticamente del monto que recibe por la venta de su plan.</li><li><b>Para el comprador:</b> La comisión se puede abonar de dos formas:<ol class='list-decimal pl-5 mt-2 space-y-1'><li><b>De contado:</b> Se debita de su Sinergia Wallet junto con el monto de la oferta ganadora.</li><li><b>Financiada:</b> Se prorratea (divide) en las cuotas restantes del plan que ha adquirido.</li></ol></li></ul><br/>La plataforma actúa como intermediario para garantizar la seguridad y transparencia de la transacción."
+    },
+    {
+        id: 'privacy',
+        title: "8. Política de Privacidad y Uso de Datos",
         content: "Group Dreaming 1.0 se compromete a proteger tu privacidad. Los datos personales recopilados se utilizan exclusivamente para la gestión de la plataforma, verificación de identidad y comunicación. No compartimos tu información con terceros para fines comerciales. Puedes consultar nuestra política de privacidad completa para obtener más detalles sobre cómo manejamos tus datos."
     }
 ]
@@ -47,11 +55,11 @@ export default function ReglasPage() {
       <Card>
         <CardContent className="p-6">
             <Accordion type="single" collapsible className="w-full" defaultValue="item-0">
-                {rules.sort((a,b) => a.title.localeCompare(b.title)).map((rule, index) => (
-                    <AccordionItem value={`item-${index}`} key={index}>
+                {rules.map((rule, index) => (
+                    <AccordionItem value={`item-${index}`} key={rule.id}>
                         <AccordionTrigger className="font-headline text-lg text-left">{rule.title}</AccordionTrigger>
                         <AccordionContent>
-                           <div className="text-base text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: rule.content }} />
+                           <div className="text-base text-muted-foreground leading-relaxed prose" dangerouslySetInnerHTML={{ __html: rule.content }} />
                         </AccordionContent>
                     </AccordionItem>
                 ))}
