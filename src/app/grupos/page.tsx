@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -6,7 +7,6 @@ import { GroupList } from "@/components/pages/grupos/group-list";
 import { groups } from '@/lib/data';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import { LayoutGrid, List } from 'lucide-react';
@@ -15,73 +15,21 @@ import type { Group } from '@/lib/definitions';
 import { cn } from '@/lib/utils';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
-const capitalOptions = Array.from(new Set(groups.map(g => g.capital))).sort((a, b) => a - b);
-const termOptions = Array.from(new Set(groups.map(g => g.term))).sort((a, b) => a - b);
-
-const maxAverageFee = Math.max(...groups.map(g => g.averageFee));
-const feeRangeStep = 250;
-const feeRanges = Array.from({ length: Math.ceil(maxAverageFee / feeRangeStep) }, (_, i) => {
-  const min = i * feeRangeStep;
-  const max = (i + 1) * feeRangeStep - 1;
-  return { 
-    id: `fee-range-${min}-${max}`,
-    label: `$${min.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} - $${max.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 
-    min, 
-    max 
-  };
-});
-
 export type SortKey = 'capital' | 'term' | 'averageFee' | 'progress';
 
 type ViewMode = 'card' | 'list';
 
 export default function GruposPage() {
-  const [capitalFilters, setCapitalFilters] = useState<number[]>([]);
-  const [termFilters, setTermFilters] = useState<number[]>([]);
-  const [feeRangeFilters, setFeeRangeFilters] = useState<{min: number, max: number}[]>([]);
   const [sortKey, setSortKey] = useState<SortKey | null>('progress');
   const [viewMode, setViewMode] = useState<ViewMode>('card');
 
-  const handleCapitalChange = (capital: number) => {
-    setCapitalFilters(prev => 
-      prev.includes(capital) ? prev.filter(c => c !== capital) : [...prev, capital]
-    );
-  };
-
-  const handleTermChange = (term: number) => {
-    setTermFilters(prev =>
-      prev.includes(term) ? prev.filter(t => t !== term) : [...prev, term]
-    );
-  };
-  
-  const handleFeeRangeChange = (range: {min: number, max: number}) => {
-    setFeeRangeFilters(prev =>
-        prev.some(r => r.min === range.min)
-            ? prev.filter(r => r.min !== range.min)
-            : [...prev, range]
-    );
-  };
 
   const handleClearFilters = () => {
-    setCapitalFilters([]);
-    setTermFilters([]);
-    setFeeRangeFilters([]);
     setSortKey('progress');
   };
   
   let filteredGroups: Group[] = groups.filter(g => g.status === 'Abierto');
 
-  if (capitalFilters.length > 0) {
-    filteredGroups = filteredGroups.filter(g => capitalFilters.includes(g.capital));
-  }
-  if (termFilters.length > 0) {
-    filteredGroups = filteredGroups.filter(g => termFilters.includes(g.term));
-  }
-  if (feeRangeFilters.length > 0) {
-    filteredGroups = filteredGroups.filter(g => 
-        feeRangeFilters.some(range => g.averageFee >= range.min && g.averageFee <= range.max)
-    );
-  }
 
   if (sortKey) {
     filteredGroups.sort((a, b) => {
@@ -111,66 +59,9 @@ export default function GruposPage() {
           <Button variant="ghost" onClick={handleClearFilters}>Limpiar filtros</Button>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="space-y-2">
-            <h3 className="font-semibold mb-3">Capital (USD)</h3>
-            <ScrollArea className="h-48">
-              <div className="space-y-2">
-                {capitalOptions.map(option => (
-                  <div key={option} className="flex items-center space-x-2">
-                    <Checkbox
-                      id={`capital-${option}`}
-                      checked={capitalFilters.includes(option)}
-                      onCheckedChange={() => handleCapitalChange(option)}
-                    />
-                    <Label htmlFor={`capital-${option}`} className="font-normal">
-                      {option.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                    </Label>
-                  </div>
-                ))}
-              </div>
-            </ScrollArea>
-          </div>
-          <div className="space-y-2">
-            <h3 className="font-semibold mb-3">Plazo (Cuotas)</h3>
-            <ScrollArea className="h-48">
-              <div className="space-y-2">
-                {termOptions.map(option => (
-                  <div key={option} className="flex items-center space-x-2">
-                    <Checkbox
-                      id={`term-${option}`}
-                      checked={termFilters.includes(option)}
-                      onCheckedChange={() => handleTermChange(option)}
-                    />
-                    <Label htmlFor={`term-${option}`} className="font-normal">
-                      {option}
-                    </Label>
-                  </div>
-                ))}
-              </div>
-            </ScrollArea>
-          </div>
-          <div className="space-y-2">
-            <h3 className="font-semibold mb-3">Cuota Promedio (USD)</h3>
-             <ScrollArea className="h-48">
-              <div className="space-y-2">
-                {feeRanges.map(range => (
-                  <div key={range.id} className="flex items-center space-x-2">
-                    <Checkbox
-                      id={range.id}
-                      checked={feeRangeFilters.some(r => r.min === range.min)}
-                      onCheckedChange={() => handleFeeRangeChange(range)}
-                    />
-                    <Label htmlFor={range.id} className="font-normal">
-                      {range.label}
-                    </Label>
-                  </div>
-                ))}
-              </div>
-            </ScrollArea>
-          </div>
-           <div className="space-y-2">
+           <div className="space-y-2 lg:col-span-4">
               <h3 className="font-semibold mb-3">Ordenar por</h3>
-              <RadioGroup value={sortKey || ''} onValueChange={(value) => setSortKey(value as SortKey)}>
+              <RadioGroup value={sortKey || ''} onValueChange={(value) => setSortKey(value as SortKey)} className="flex flex-wrap gap-4">
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="progress" id="sort-progress" />
                   <Label htmlFor="sort-progress">Progreso (más avanzados)</Label>

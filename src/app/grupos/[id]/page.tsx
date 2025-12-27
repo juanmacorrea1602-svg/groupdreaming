@@ -26,16 +26,16 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
 import { useState } from 'react';
 import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { UserCheck } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { JoinGroupDialog } from '@/components/features/join-group-dialog';
+
 
 const formatCurrency = (value: number) => {
     return value.toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
@@ -47,7 +47,6 @@ export default function GroupDetailPage() {
   const router = useRouter();
   const { toast } = useToast();
   const id = params.id as string;
-  const [paymentMethod, setPaymentMethod] = useState("wallet");
   const [bidInstallments, setBidInstallments] = useState([1]);
   const [selectedFees, setSelectedFees] = useState<number[]>([]);
   const [selectedFeeDetail, setSelectedFeeDetail] = useState<FeePayment | null>(null);
@@ -57,7 +56,6 @@ export default function GroupDetailPage() {
 
   const group = getGroupById(id);
   const plan = getPlanDetails(id); // This will be undefined if user is not a member
-  const myGroups = getMyGroups();
 
   if (!group) {
     return (
@@ -91,41 +89,13 @@ export default function GroupDetailPage() {
 
   const genericPayments = !plan ? generateGenericPayments(group) : [];
 
-  const handleJoin = () => {
-    const activeGroups = myGroups.filter(g => g.status !== 'Cerrado');
-    const activeGroupsCount = activeGroups.length;
-
-    if (activeGroupsCount >= 5) {
-      toast({
-        variant: "destructive",
-        title: "Límite de grupos alcanzado",
-        description: "Ya eres miembro de 5 grupos activos o pendientes. Los grupos cerrados no cuentan para el límite.",
-      });
-      return false;
-    }
-
-    const totalCapital = activeGroups.reduce((sum, g) => sum + g.capital, 0);
-    const newTotalCapital = totalCapital + group.capital;
-
-    if (newTotalCapital > 200000) {
-        toast({
-            variant: "destructive",
-            title: "Límite de capital excedido",
-            description: `No puedes unirte. El capital total de tus grupos activos (USD ${totalCapital.toLocaleString('es-AR')}) más este grupo (USD ${group.capital.toLocaleString('es-AR')}) excede el límite de USD 200.000.`,
-        });
-        return false;
-    }
-    
-    // Here you would add logic to add the user to the group.
-    // For now, we just simulate success and navigate.
+  const handleJoinSuccess = (groupId: string) => {
     toast({
         title: "¡Suscripción confirmada!",
-        description: `Te has unido al grupo ${group.id}. Cuando el grupo se complete, recibirás una notificación.`,
+        description: `Te has unido al grupo ${groupId}. Cuando el grupo se complete, recibirás una notificación.`,
     });
-    router.push('/?newGroupId=' + group.id); // A real app would update state, not just navigate
-    
-    return true;
-  };
+    router.push('/?newGroupId=' + groupId);
+  }
   
   const handleConfirmBid = () => {
     if (isAutoBid) {
@@ -542,36 +512,9 @@ export default function GroupDetailPage() {
                         <CardDescription>Confirma tu suscripción para asegurar tu lugar en este grupo.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                       <AlertDialog>
-                        <AlertDialogTrigger asChild>
+                        <JoinGroupDialog group={group} onJoinSuccess={handleJoinSuccess}>
                             <Button size="lg" className="w-full">Unirme al Grupo</Button>
-                        </AlertDialogTrigger>
-                        <AlertDialogContent>
-                            <AlertDialogHeader>
-                            <AlertDialogTitle>Confirmar Suscripción</AlertDialogTitle>
-                            <AlertDialogDescription>
-                                <div>Para unirte, debes tener el monto de la primera cuota (aprox. USD {formatCurrency(genericPayments[0]?.total || 0)}) disponible en tu wallet o un método de pago válido configurado. Una vez que el grupo se complete, el débito se realizará automáticamente.</div>
-                                <div className='text-foreground text-left mt-4'>
-                                    <Label className='font-medium'>Seleccionar método de pago para débito automático:</Label>
-                                    <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
-                                        <div className="flex items-center space-x-2">
-                                            <RadioGroupItem value="wallet" id="r-wallet" />
-                                            <Label htmlFor="r-wallet">Group Dreaming Wallet (Saldo disponible: USD 8.500,00)</Label>
-                                        </div>
-                                        <div className="flex items-center space-x-2">
-                                            <RadioGroupItem value="bank" id="r-bank" />
-                                            <Label htmlFor="r-bank">Cuenta Bancaria (CBU/Alias: **** 1234)</Label>
-                                        </div>
-                                    </RadioGroup>
-                                </div>
-                            </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                            <AlertDialogAction onClick={handleJoin}>Confirmar y Unirme</AlertDialogAction>
-                            </AlertDialogFooter>
-                        </AlertDialogContent>
-                        </AlertDialog>
+                        </JoinGroupDialog>
                     </CardContent>
                 </Card>
             )}
@@ -607,11 +550,21 @@ export default function GroupDetailPage() {
                                                     adjudicationInfo = (
                                                         <div className="flex items-center justify-center gap-4">
                                                             <div className="flex items-center gap-1">
-                                                                <Ticket className="h-4 w-4 text-blue-500" />
+                                                                <TooltipProvider>
+                                                                    <Tooltip>
+                                                                        <TooltipTrigger><Ticket className="h-4 w-4 text-blue-500" /></TooltipTrigger>
+                                                                        <TooltipContent><p>Sorteo</p></TooltipContent>
+                                                                    </Tooltip>
+                                                                </TooltipProvider>
                                                                 <Badge variant="secondary">#{historyItem.lotteryWinner}</Badge>
                                                             </div>
                                                             <div className="flex items-center gap-1">
-                                                                <HandCoins className="h-4 w-4 text-green-500" />
+                                                                <TooltipProvider>
+                                                                    <Tooltip>
+                                                                        <TooltipTrigger><HandCoins className="h-4 w-4 text-green-500" /></TooltipTrigger>
+                                                                        <TooltipContent><p>Licitación</p></TooltipContent>
+                                                                    </Tooltip>
+                                                                </TooltipProvider>
                                                                 <Badge variant="secondary">#{historyItem.bidWinner}</Badge>
                                                             </div>
                                                         </div>
