@@ -11,7 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { HandCoins, Landmark, MinusCircle, DollarSign, Download, Clock, CheckCircle, Users, Calendar, Target, Award, Ticket, ShieldQuestion, CircleSlash, Eye, Bot, AlertTriangle } from 'lucide-react';
 import type { FeePayment } from '@/lib/definitions';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { eachMonthOfInterval, format, isValid, parse } from 'date-fns';
+import { format, isValid, parse } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { statusConfig } from '@/lib/config';
 import { useToast } from '@/hooks/use-toast';
