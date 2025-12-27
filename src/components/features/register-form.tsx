@@ -1,7 +1,6 @@
 
 'use client';
 
-import { useContext } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -15,7 +14,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { AuthContext } from '@/app/layout';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 
@@ -28,7 +26,6 @@ const formSchema = z.object({
 type RegisterFormValues = z.infer<typeof formSchema>;
 
 export function RegisterForm() {
-  const { login } = useContext(AuthContext);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -44,12 +41,13 @@ export function RegisterForm() {
 
   const onSubmit = (data: RegisterFormValues) => {
     console.log(data);
-    login();
+    localStorage.setItem('isAuthenticated', 'true');
     toast({
         title: "¡Registro exitoso!",
         description: "Tu cuenta ha sido creada y has iniciado sesión."
     });
     router.push('/mis-grupos');
+    router.refresh(); // Force a refresh to re-evaluate the layout
   };
 
   return (

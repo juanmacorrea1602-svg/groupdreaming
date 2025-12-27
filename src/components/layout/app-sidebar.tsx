@@ -11,9 +11,8 @@ import {
 } from '@/components/ui/sidebar';
 import { Home, Users, BarChart, Handshake, UserCircle, LogOut, Rocket, LucideProps, Wallet, Briefcase, Gavel } from 'lucide-react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useContext } from 'react';
-import { AuthContext } from '@/app/layout';
+import { usePathname, useRouter } from 'next/navigation';
+import { useUser } from '@/hooks/use-user';
 
 export const DreamingIcon = (props: LucideProps) => (
   <svg 
@@ -50,7 +49,13 @@ const bottomMenuItems = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
-  const { logout } = useContext(AuthContext);
+  const router = useRouter();
+
+  const handleLogout = () => {
+    localStorage.removeItem('isAuthenticated');
+    router.push('/sobre-nosotros');
+    router.refresh();
+  };
 
   return (
     <Sidebar>
@@ -103,7 +108,7 @@ export default function AppSidebar() {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton onClick={logout}>
+                <SidebarMenuButton onClick={handleLogout}>
                   <LogOut />
                   <span>Cerrar Sesión</span>
                 </SidebarMenuButton>

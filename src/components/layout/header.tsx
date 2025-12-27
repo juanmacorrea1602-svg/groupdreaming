@@ -1,11 +1,11 @@
 
 'use client';
 
-import React, { useContext } from 'react';
+import React from 'react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { DreamingIcon } from './app-sidebar';
-import { AuthContext } from '@/app/layout';
+import { useUser } from '@/hooks/use-user';
 import { SidebarTrigger } from '../ui/sidebar';
 import { UserCircle, LogOut } from 'lucide-react';
 import {
@@ -15,9 +15,18 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator
 } from '../ui/dropdown-menu';
+import { useRouter } from 'next/navigation';
 
 export default function Header() {
-  const { isAuthenticated, logout } = useContext(AuthContext);
+  const { isAuthenticated } = useUser();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    localStorage.removeItem('isAuthenticated');
+    router.push('/sobre-nosotros');
+    router.refresh();
+  };
+
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
@@ -41,7 +50,7 @@ export default function Header() {
           <DropdownMenuContent align="end">
             <DropdownMenuItem>Mi Perfil</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={logout} className="text-destructive focus:text-destructive">
+            <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive">
                 <LogOut className="mr-2 h-4 w-4" />
                 <span>Cerrar Sesión</span>
             </DropdownMenuItem>

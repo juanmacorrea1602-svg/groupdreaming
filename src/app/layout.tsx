@@ -9,45 +9,32 @@ import Header from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
 import SupportChatbot from '@/components/features/support-chatbot';
 import { SidebarProvider } from '@/components/ui/sidebar';
+import { useUser } from '@/hooks/use-user';
 
-// This is a mock context. In a real app, you'd use React Context with a provider.
-export const AuthContext = React.createContext<{
-  isAuthenticated: boolean;
-  login: () => void;
-  logout: () => void;
-}>({
-  isAuthenticated: false,
-  login: () => {},
-  logout: () => {},
-});
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const { isAuthenticated, isLoading } = useUser();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
-    // In a real app, you'd check a token here
-    const loggedIn = localStorage.getItem('isAuthenticated') === 'true';
-    setIsAuthenticated(loggedIn);
   }, []);
-
-
-  const login = () => {
-    localStorage.setItem('isAuthenticated', 'true');
-    setIsAuthenticated(true);
-  };
-
-  const logout = () => {
-    localStorage.removeItem('isAuthenticated');
-    setIsAuthenticated(false);
-    // Redirect to a public page on logout might be a good idea
-    window.location.href = '/sobre-nosotros';
-  };
+  
+  if (!isClient || isLoading) {
+    return (
+       <html lang="es">
+        <body className="font-body antialiased bg-background">
+          <div className="flex min-h-screen w-full items-center justify-center">
+            {/* You can add a loading spinner here */}
+          </div>
+        </body>
+       </html>
+    );
+  }
   
   return (
     <html lang="es">
@@ -61,27 +48,19 @@ export default function RootLayout({
         <title>Group Dreaming</title>
       </head>
       <body className="font-body antialiased bg-background">
-        {!isClient ? (
-           <div className="flex min-h-screen w-full items-center justify-center">
-             {/* You can add a loading spinner here */}
-           </div>
-        ) : (
-          <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
-            <SidebarProvider>
-              <div className="flex min-h-screen">
-                {isAuthenticated && <AppSidebar />}
-                <div className="flex-1 flex flex-col w-full">
-                  <Header />
-                  <main className="flex-1 p-8">
-                    {children}
-                  </main>
-                </div>
-              </div>
-              <SupportChatbot />
-              <Toaster />
-            </SidebarProvider>
-          </AuthContext.Provider>
-        )}
+        <SidebarProvider>
+          <div className="flex min-h-screen">
+            {isAuthenticated && <AppSidebar />}
+            <div className="flex-1 flex flex-col w-full">
+              <Header />
+              <main className="flex-1 p-8">
+                {children}
+              </main>
+            </div>
+          </div>
+          <SupportChatbot />
+          <Toaster />
+        </SidebarProvider>
       </body>
     </html>
   );

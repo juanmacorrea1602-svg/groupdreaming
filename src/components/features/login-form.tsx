@@ -14,8 +14,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { useContext } from 'react';
-import { AuthContext } from '@/app/layout';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 
@@ -27,7 +25,6 @@ const formSchema = z.object({
 type LoginFormValues = z.infer<typeof formSchema>;
 
 export function LoginForm() {
-  const { login } = useContext(AuthContext);
   const router = useRouter();
   const { toast } = useToast();
   
@@ -40,14 +37,15 @@ export function LoginForm() {
   });
 
   const onSubmit = (data: LoginFormValues) => {
-    // Here you would typically call your authentication function
+    // In a real app, you would call your authentication function
     // For this mock, we just log in successfully
-    login();
+    localStorage.setItem('isAuthenticated', 'true');
     toast({
         title: "¡Bienvenido de nuevo!",
         description: "Has iniciado sesión correctamente.",
     })
     router.push('/mis-grupos');
+    router.refresh(); // Force a refresh to re-evaluate the layout
   };
 
   return (

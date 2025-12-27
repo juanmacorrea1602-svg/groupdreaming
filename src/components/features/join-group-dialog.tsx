@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { Group, FeePayment } from '@/lib/definitions';
+import type { Group } from '@/lib/definitions';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,7 +16,6 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { format, addMonths } from 'date-fns';
 
 interface JoinGroupDialogProps {
     group: Group;
@@ -24,34 +23,14 @@ interface JoinGroupDialogProps {
     onJoinSuccess: (groupId: string) => void;
 }
 
-// Mock data generation - In a real app, this would come from an API
-const generateMockMyGroups = (): Group[] => [
-    { id: 'GR-001', capital: 50000, term: 60, status: 'Activo', statusDate: '01/01/2024', members: 120, totalMembers: 120, averageFee: 985.50 },
-    { id: 'GR-002', capital: 20000, term: 48, status: 'Pendiente', statusDate: '01/06/2024', members: 90, totalMembers: 96, averageFee: 490.25 },
-];
-
-function generateGenericPayments(group: Group): FeePayment[] {
-    const alicuota = group.capital / group.term;
-    return Array.from({ length: group.term }, (_, i) => {
-        const feeNumber = i + 1;
-        const date = format(addMonths(new Date(2024, 0, 15), i), 'dd/MM/yyyy');
-        const status = 'Pendiente';
-        const gastosAdmin = alicuota * 0.1;
-        const seguroVida = (group.capital - (i * alicuota)) * 0.0009;
-        const suscripcion = i < group.term * 0.25 ? (group.capital * 0.03) / (group.term * 0.25) : 0;
-        const total = alicuota + gastosAdmin + seguroVida + suscripcion;
-        return { feeNumber, date, status, alicuota, gastosAdmin, seguroVida, suscripcion, total };
-    });
-}
-
-
 export function JoinGroupDialog({ group, children, onJoinSuccess }: JoinGroupDialogProps) {
     const { toast } = useToast();
-    const myGroups = generateMockMyGroups();
     const [isOpen, setIsOpen] = useState(false);
     const [paymentMethod, setPaymentMethod] = useState("wallet");
 
     const handleJoinAttempt = () => {
+        // Here you would fetch the user's current groups and capital
+        const myGroups: Group[] = []; // Mocked for now
         const activeGroups = myGroups.filter(g => g.status !== 'Cerrado');
         const activeGroupsCount = activeGroups.length;
 
@@ -84,7 +63,7 @@ export function JoinGroupDialog({ group, children, onJoinSuccess }: JoinGroupDia
         onJoinSuccess(group.id);
     }
 
-    const firstFee = generateGenericPayments(group)[0]?.total || 0;
+    const firstFee = group.averageFee;
 
     return (
         <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
