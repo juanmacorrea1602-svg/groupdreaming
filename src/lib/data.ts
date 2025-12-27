@@ -63,9 +63,11 @@ export const allGroups: Group[] = [
 ];
 
 export const allPlans: { [key: string]: UserPlan } = {
-    'GR-001': { orderId: 42, groupId: 'GR-001', userId: 'user-123', payments: generatePayments(60, 50000, monthsSinceGroup1Start), adjudicationStatus: 'Adjudicado', adjudicationMethod: 'Sorteo', adjudicationDate: '15/05/2024' },
+    // Total Capital: 20k + 10k + 25k + 30k = 85k (under 150k limit)
+    // Total Groups: 4 (under 5 limit)
     'GR-002': { orderId: 15, groupId: 'GR-002', userId: 'user-123', payments: generatePayments(48, 20000, 0) },
     'GR-006': { orderId: 21, groupId: 'GR-006', userId: 'user-123', payments: generatePayments(36, 10000, 0) },
+    'GR-007': { orderId: 7, groupId: 'GR-007', userId: 'user-123', payments: generatePayments(40, 25000, 0) },
     'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, monthsSinceGroup8Start), adjudicationStatus: 'Pendiente de Garantía', adjudicationMethod: 'Licitación', adjudicationDate: format(addMonths(parse(group8StartDate, 'dd/MM/yyyy', new Date()), monthsSinceGroup8Start-1), 'dd/MM/yyyy') },
 };
 
