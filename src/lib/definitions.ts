@@ -42,6 +42,7 @@ export type UserPlan = {
   adjudicationMethod?: 'Sorteo' | 'Licitación';
   adjudicationDate?: string; // "dd/MM/yyyy"
   buyerCommissionOnAdjudication?: number;
+  acquiredViaAuction?: boolean;
 };
 
 export type AuctionPlan = {

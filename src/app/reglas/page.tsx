@@ -48,19 +48,21 @@ const rules = [
     {
         id: 'auction',
         title: "7. Subasta de Planes (Mercado Secundario)",
-        content: `<p>Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. La comisión por esta operación es del 2% + IVA sobre el valor final de la transacción.</p>
+        content: `<p>Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. El funcionamiento es el siguiente:</p>
                    <div class='mt-4 space-y-4'>
                      <div class='space-y-2'>
                        <b>Para el vendedor:</b>
                        <ul class='list-disc pl-6 mt-2'>
-                         <li>La comisión se descuenta automáticamente del monto que recibe por la venta de su plan.</li>
+                         <li>La comisión por la venta (2% + IVA) se descuenta automáticamente del monto que recibe por la transacción.</li>
                        </ul>
                      </div>
                      <div class='space-y-2'>
                        <b>Para el comprador:</b>
-                       <ul class='list-disc pl-6 mt-2 space-y-1'>
-                         <li>La comisión se descontará del capital que reciba al momento de resultar adjudicado en el futuro.</li>
-                       </ol>
+                       <ul class='list-disc pl-6 mt-2 space-y-2'>
+                         <li>La comisión por la compra (2% + IVA) se descontará del capital que reciba al momento de resultar adjudicado en el futuro.</li>
+                         <li>Un plan adquirido en subasta <b>no puede volver a subastarse</b>. La única opción de salida es el modelo de baja del plan.</li>
+                         <li>En caso de solicitar la baja, en la liquidación final se descontará tanto la comisión de compra pendiente (si aún no fue adjudicado) como la multa por rescisión de contrato.</li>
+                       </ul>
                      </div>
                    </div>
                    <p class='mt-4'>La plataforma actúa como intermediario para garantizar la seguridad y transparencia de la transacción.</p>`

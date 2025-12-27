@@ -164,6 +164,12 @@ export default function GroupDetailPage() {
       setSelectedFees([]);
   }
 
+  const isAuctionDisabled = group.status === 'Pendiente' || plan?.acquiredViaAuction;
+
+  const auctionButton = (
+    <Button disabled={isAuctionDisabled} variant="outline"><Landmark className="mr-2 h-4 w-4" /> Subastar Plan</Button>
+  );
+
   return (
     <div className="container mx-auto px-0 space-y-8">
         <div className="flex justify-between items-start">
@@ -315,7 +321,19 @@ export default function GroupDetailPage() {
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
                             </AlertDialog>
-                            <Button disabled={group.status === 'Pendiente'} variant="outline"><Landmark className="mr-2 h-4 w-4" /> Subastar Plan</Button>
+                             <TooltipProvider>
+                                <Tooltip>
+                                    <TooltipTrigger asChild>
+                                        {/* This div is necessary to make the tooltip work on a disabled button */}
+                                        <div className="inline-block">{auctionButton}</div>
+                                    </TooltipTrigger>
+                                    {plan?.acquiredViaAuction && (
+                                        <TooltipContent>
+                                            <p>Los planes adquiridos en subasta no pueden ser revendidos.</p>
+                                        </TooltipContent>
+                                    )}
+                                </Tooltip>
+                            </TooltipProvider>
                             <Button variant="destructive" className="ml-auto"><MinusCircle className="mr-2 h-4 w-4" /> Dar de Baja</Button>
                         </div>
                     </CardContent>
