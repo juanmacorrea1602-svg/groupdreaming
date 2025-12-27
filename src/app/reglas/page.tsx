@@ -4,24 +4,36 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const rules = [
     {
-        title: "Adjudicación y Garantías",
-        content: "El sorteo se realiza en vivo. Tras ganar, tienes 48hs para aceptar y 72hs para presentar garantías (recibo de sueldo, garantía propietaria o caución)."
+        title: "Verificación de Identidad (KYC/AML)",
+        content: "Para cumplir con las regulaciones de Prevención de Lavado de Dinero (AML), todos los usuarios deben completar un proceso de Verificación de Identidad (KYC) antes de unirse a su primer grupo o participar en subastas. Esto incluye la presentación de un documento de identidad válido y, en algunos casos, una prueba de domicilio. La información se maneja de forma segura y confidencial."
     },
     {
-        title: "Incumplimiento de Licitación",
-        content: "Si ganas una licitación y no integras el monto ofertado en 72hs, se aplicará una multa del 2% + IVA del valor propuesto y no podrás licitar por 5 meses."
+        title: "Adjudicación y Presentación de Garantías",
+        content: "El sorteo se realiza en vivo y es transmitido a todos los miembros del grupo. Tras resultar adjudicado (por sorteo o licitación), el miembro tiene 48 horas hábiles para aceptar la adjudicación a través de la plataforma. Una vez aceptada, dispone de 72 horas hábiles para presentar las garantías solicitadas (ej. recibo de sueldo, garantía propietaria o seguro de caución). El incumplimiento de estos plazos puede resultar en la pérdida del derecho de adjudicación para el mes en curso."
     },
     {
-        title: "Modelo de Baja y Recupero",
-        content: "Si te das de baja, dejas de pagar cuotas. El capital de tus alícuotas puras queda retenido hasta el fin del grupo, con un descuento del 5% + IVA por rescisión."
+        title: "Incumplimiento de Licitación Ganadora",
+        content: "Si un miembro gana una licitación y no integra el monto ofertado en las 72 horas hábiles estipuladas, se aplicará una multa del 2% + IVA sobre el valor total de la oferta. Además, el miembro quedará inhabilitado para participar en licitaciones por los siguientes 5 meses."
+    },
+    {
+        title: "Modelo de Baja y Recupero de Capital",
+        content: "Si un miembro decide darse de baja de un grupo, deja de pagar las cuotas futuras. El capital aportado en concepto de alícuotas puras (la parte de la cuota que va al fondo del grupo) quedará retenido hasta la finalización del plazo original del grupo. Al momento de la devolución, se aplicará un descuento del 5% + IVA sobre el total de alícuotas puras en concepto de gastos por rescisión de contrato."
     },
     {
         title: "Subasta de Planes (Mercado Secundario)",
-        content: "Puedes vender tu plan a otro inversor. La comisión es del 2% + IVA para vendedor y comprador. El comprador puede financiar su comisión."
+        content: "Los miembros pueden vender su plan a otro inversor a través de nuestra plataforma de subastas. La comisión por esta operación es del 2% + IVA para el vendedor y del 2% + IVA para el comprador. El comprador puede optar por financiar el costo de su comisión en las cuotas restantes del plan adquirido. La plataforma actúa como intermediario para garantizar la seguridad de la transacción."
     },
     {
-        title: "Gestión de Mora",
-        content: "A los 15 días de mora, se suspenden tus derechos a sorteos/licitaciones. Con 3 cuotas impagas, tu plan se subasta forzosamente para cubrir la deuda."
+        title: "Gestión de Mora y Consecuencias",
+        content: "A los 15 días corridos de la fecha de vencimiento de una cuota, se suspenden los derechos del miembro a participar en sorteos y licitaciones. Si un miembro acumula 3 cuotas impagas (consecutivas o no), su plan será subastado forzosamente en el mercado secundario. El monto recaudado se utilizará para cubrir la deuda pendiente (cuotas, mora, gastos) y el remanente, si lo hubiera, quedará a disposición del miembro para su retiro."
+    },
+    {
+        title: "Desglose de Comisiones y Gastos",
+        content: "La plataforma es transparente en sus costos. Se cobra una cuota de suscripción del 3% + IVA sobre el valor del capital, prorrateada en las primeras cuotas. Cada cuota mensual incluye un 10% + IVA sobre la alícuota pura en concepto de gastos administrativos. El seguro de vida tiene un costo del 0.09% sobre el saldo de deuda. Las comisiones de subasta son del 2% + IVA para cada parte."
+    },
+    {
+        title: "Política de Privacidad y Uso de Datos",
+        content: "Group Dreaming 1.0 se compromete a proteger tu privacidad. Los datos personales recopilados se utilizan exclusivamente para la gestión de la plataforma, verificación de identidad y comunicación. No compartimos tu información con terceros para fines comerciales. Puedes consultar nuestra política de privacidad completa para obtener más detalles sobre cómo manejamos tus datos."
     }
 ]
 
@@ -34,10 +46,10 @@ export default function ReglasPage() {
       />
       <Card>
         <CardContent className="p-6">
-            <Accordion type="single" collapsible className="w-full">
-                {rules.map((rule, index) => (
+            <Accordion type="single" collapsible className="w-full" defaultValue="item-0">
+                {rules.sort((a,b) => a.title.localeCompare(b.title)).map((rule, index) => (
                     <AccordionItem value={`item-${index}`} key={index}>
-                        <AccordionTrigger className="font-headline text-lg">{rule.title}</AccordionTrigger>
+                        <AccordionTrigger className="font-headline text-lg text-left">{rule.title}</AccordionTrigger>
                         <AccordionContent className="text-base text-muted-foreground">
                             {rule.content}
                         </AccordionContent>
