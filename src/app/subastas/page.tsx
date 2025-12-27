@@ -48,12 +48,12 @@ export default function SubastasPage() {
   }
   
   const handleOpenBidModal = (plan: AuctionPlan) => {
-    const nextBid = plan.currentBid + 1; // Simplistic next bid
     const alicuota = plan.group.capital / plan.group.term;
     const minIncrement = alicuota * 0.5;
+    const nextMinBid = plan.currentBid + minIncrement;
 
-    setBidAmount(nextBid);
-    setMaxBidAmount(nextBid);
+    setBidAmount(nextMinBid);
+    setMaxBidAmount(nextMinBid);
     setIncrementAmount(minIncrement);
     setIsAutoBid(false);
     setSelectedPlan(plan);
@@ -61,6 +61,8 @@ export default function SubastasPage() {
 
   const handleConfirmBid = () => {
     if (!selectedPlan) return;
+    const alicuota = selectedPlan.group.capital / selectedPlan.group.term;
+    const minIncrement = alicuota * 0.5;
 
     if (isAutoBid) {
          if (maxBidAmount <= selectedPlan.currentBid) {
@@ -71,16 +73,25 @@ export default function SubastasPage() {
             });
             return;
         }
+        if (incrementAmount < minIncrement) {
+             toast({
+                variant: 'destructive',
+                title: "Incremento inválido",
+                description: `El incremento automático debe ser de al menos USD ${formatCurrency(minIncrement)}.`,
+            });
+            return;
+        }
         toast({
             title: "Oferta Automática configurada",
             description: `El sistema ofertará por ti hasta un máximo de USD ${formatCurrency(maxBidAmount)} con incrementos de USD ${formatCurrency(incrementAmount)}.`,
         });
     } else {
-        if (bidAmount <= selectedPlan.currentBid) {
+        const requiredMinBid = selectedPlan.currentBid + minIncrement;
+        if (bidAmount < requiredMinBid) {
             toast({
                 variant: 'destructive',
                 title: "Oferta inválida",
-                description: `Tu oferta debe ser mayor que la oferta actual de USD ${formatCurrency(selectedPlan.currentBid)}.`,
+                description: `Tu oferta debe ser de al menos USD ${formatCurrency(requiredMinBid)} (oferta actual + 50% de la alícuota).`,
             });
             return;
         }
@@ -141,7 +152,7 @@ export default function SubastasPage() {
                         <div>
                           <Badge variant="secondary" className="mb-2">ID Plan: {plan.plan.orderId}</Badge>
                           <CardTitle className="font-headline text-2xl">
-                            USD {plan.group.capital.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            USD {formatCurrency(plan.group.capital)}
                           </CardTitle>
                           <CardDescription>
                             Grupo ID {plan.group.id} - {plan.group.term} cuotas
@@ -149,7 +160,7 @@ export default function SubastasPage() {
                         </div>
                         <div className="text-right">
                           <div className="text-sm text-muted-foreground">Oferta actual</div>
-                          <div className="text-2xl font-bold text-primary">USD {plan.currentBid.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                          <div className="text-2xl font-bold text-primary">USD {formatCurrency(plan.currentBid)}</div>
                           <div className="text-xs text-muted-foreground">{plan.bidders} ofertantes</div>
                         </div>
                       </div>
@@ -178,11 +189,11 @@ export default function SubastasPage() {
                       <div className={cn("grid grid-cols-2 md:grid-cols-3 gap-4 text-sm", plan.plan.adjudicationStatus && "pt-4")}>
                           <div className="flex items-center gap-2"><Hourglass className="h-4 w-4 text-muted-foreground" /> <span>Progreso: {monthsElapsed} / {plan.group.term} meses</span></div>
                           <div className="flex items-center gap-2"><FileText className="h-4 w-4 text-muted-foreground" /> <span>{issuedFees} cuotas emitidas</span></div>
-                          <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${Math.round(alicuota).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></div>
+                          <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${formatCurrency(Math.round(alicuota))}</span></div>
                           <TooltipProvider>
                             <Tooltip>
                                 <TooltipTrigger asChild>
-                                    <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${plan.minPrice.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></div>
+                                    <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${formatCurrency(plan.minPrice)}</span></div>
                                 </TooltipTrigger>
                                 <TooltipContent>
                                     <p>El precio mínimo cubre las deudas pendientes del vendedor.</p>
@@ -290,8 +301,11 @@ export default function SubastasPage() {
                                     type="number" 
                                     value={bidAmount}
                                     onChange={(e) => setBidAmount(parseFloat(e.target.value))}
-                                    placeholder={`Mayor a ${formatCurrency(selectedPlan.currentBid)}`} 
+                                    placeholder={`Mínimo ${formatCurrency(selectedPlan.currentBid + minIncrement)}`} 
                                 />
+                                <p className="text-xs text-muted-foreground">
+                                    La oferta mínima es de USD {formatCurrency(selectedPlan.currentBid + minIncrement)}
+                                </p>
                             </div>
                         )}
                     </div>
