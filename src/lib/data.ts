@@ -53,13 +53,19 @@ export const users: User[] = [
     },
 ];
 
+const IVA = 1.21;
+
 const generateBasePayment = (group: Group, feeNumber: number): Omit<FeePayment, 'feeNumber' | 'date' | 'status' | 'total'> => {
     const alicuota = group.capital / group.term;
-    const gastosAdmin = alicuota * 0.10 * 1.21;
-    const seguroVida = (group.capital - (alicuota * (feeNumber -1))) * 0.0009;
-    const suscripcionFeeTotal = group.capital * 0.03 * 1.21;
-    const suscripcionInstallments = Math.max(1, Math.floor(group.term * 0.25)); // e.g., first 25% of installments
-    const suscripcion = feeNumber <= suscripcionInstallments ? (suscripcionFeeTotal / suscripcionInstallments) : 0;
+    const gastosAdmin = alicuota * 0.10 * IVA;
+    
+    // El seguro de vida se calcula sobre el saldo de deuda de alícuotas puras.
+    const saldoDeuda = group.capital - (alicuota * (feeNumber - 1));
+    const seguroVida = saldoDeuda * 0.0009;
+
+    const suscripcionFeeTotal = group.capital * 0.03 * IVA;
+    // La comisión de suscripción se prorratea en las primeras 6 cuotas.
+    const suscripcion = feeNumber <= 6 ? (suscripcionFeeTotal / 6) : 0;
 
     return {
         alicuota,
@@ -70,7 +76,7 @@ const generateBasePayment = (group: Group, feeNumber: number): Omit<FeePayment, 
 };
 
 
-export const generatePaymentsForPlan = (group: Group): FeePayment[] => {
+export const generatePaymentsForPlan = (group: Group, plan: Partial<UserPlan> = {}): FeePayment[] => {
     const payments: FeePayment[] = [];
     const startDate = new Date(); // Mock start date
     if (group.status === 'Activo' && group.statusDate) {
@@ -85,26 +91,23 @@ export const generatePaymentsForPlan = (group: Group): FeePayment[] => {
         const basePayment = generateBasePayment(group, i + 1);
         let total = basePayment.alicuota + basePayment.gastosAdmin + basePayment.seguroVida + basePayment.suscripcion;
         
+        const isPaid = paymentDate < new Date();
+        const isOverdue = !isPaid && paymentDate < new Date(new Date().setDate(new Date().getDate() - 15));
+
         let payment: FeePayment = {
             ...basePayment,
             feeNumber: i + 1,
             date: paymentDate.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'}),
-            status: paymentDate < new Date() ? 'Pagado' : 'Pendiente',
+            status: isPaid ? 'Pagado' : isOverdue ? 'Vencido' : 'Pendiente',
             total,
         };
 
-        // Add special conditions for mock data
         if (group.id === '2025052200001' && i === 1) { // Late fee
             payment.mora = 150.50;
-            payment.status = 'Pagado'; // Was late, but now paid
+            payment.status = 'Pagado'; 
             payment.total += 150.50;
         }
         
-        if (i === 5 && group.id === '2025052200002') {
-            payment.licitacion = 5000;
-        }
-
-
         payments.push(payment);
     }
     return payments;
@@ -248,20 +251,19 @@ export const userPlans: UserPlan[] = [
 
 const calculateMinPrice = (plan: UserPlan, seller: User): number => {
     const totalMora = plan.payments.reduce((acc, p) => acc + (p.mora || 0), 0);
-    const paidAlicuotasTotal = plan.payments
-        .filter(p => p.status === 'Pagado')
-        .reduce((acc, p) => acc + p.alicuota, 0);
-
-    const bidDefaultPenalty = seller.hasDefaultedOnBid 
-        ? (plan.group.capital / plan.group.term) * 0.02 * 1.21
-        : 0;
-    
-    // As per rule 7: "El monto mínimo de la subasta ya incluye cualquier concepto adeudado por el vendedor"
-    // And rule 5: "su plan será subastado forzosamente... El monto recaudado se utilizará para cubrir la deuda pendiente"
-    // So, we ensure the min price covers outstanding debts.
     const unpaidFees = plan.payments.filter(p => p.status === 'Vencido').reduce((sum, fee) => sum + fee.total, 0);
 
-    return unpaidFees + totalMora + bidDefaultPenalty;
+    let penalty = 0;
+    if (seller.hasDefaultedOnBid) {
+        const group = groups.find(g => g.id === plan.groupId);
+        if (group) {
+            // Simplified bid amount for penalty calculation
+            const estimatedBidAmount = (group.capital / group.term) * 2; 
+            penalty = estimatedBidAmount * 0.02 * IVA;
+        }
+    }
+    
+    return unpaidFees + totalMora + penalty;
 };
 
 const planForAuction1: UserPlan = { 
@@ -274,6 +276,22 @@ const planForAuction1: UserPlan = {
     adjudicationDate: new Date(new Date().setDate(new Date().getDate() - 1)).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric'}),
     buyerCommissionOnAdjudication: 150.50 // Example of a pending commission
 };
+
+// Simulate a plan with 3 overdue payments to trigger forced auction
+const planForForcedAuction = { 
+    orderId: 99, 
+    groupId: '2025052200005', 
+    userId: 'user-3', 
+    payments: generatePaymentsForPlan(groups.find(g => g.id === '2025052200005')!).map((p, i) => {
+        if (i > 2 && i < 6) return { ...p, status: 'Vencido' as 'Vencido' };
+        return p;
+    })
+};
+userPlans.push(planForForcedAuction);
+const unpaidCount = planForForcedAuction.payments.filter(p => p.status === 'Vencido').length;
+if (unpaidCount >= 3) {
+    planForForcedAuction.forcedAuction = true;
+}
 
 
 export const auctionPlans: AuctionPlan[] = [

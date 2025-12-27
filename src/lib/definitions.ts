@@ -43,6 +43,7 @@ export type UserPlan = {
   adjudicationDate?: string; // "dd/MM/yyyy"
   buyerCommissionOnAdjudication?: number;
   acquiredViaAuction?: boolean;
+  forcedAuction?: boolean;
 };
 
 export type AuctionPlan = {
