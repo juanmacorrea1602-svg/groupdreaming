@@ -54,3 +54,12 @@ export default function RootLayout({
               <Header />
               <main className="flex-1 p-8">
                 {children}
+              </main>
+            </div>
+          </div>
+          <Toaster />
+        </SidebarProvider>
+      </body>
+    </html>
+  );
+}
