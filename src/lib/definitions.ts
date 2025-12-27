@@ -77,4 +77,6 @@ export type User = {
     name: string;
     avatarUrl: string;
     wallet: Wallet;
+    hasDefaultedOnBid?: boolean;
+    reputationScore?: number; 
 };

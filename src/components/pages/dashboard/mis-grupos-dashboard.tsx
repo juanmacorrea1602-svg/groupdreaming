@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { getMyGroups } from "@/lib/data";
-import { GroupCard } from "./group-card";
+import { GroupCard } from "../grupos/group-card";
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -37,7 +37,7 @@ export function MisGruposDashboard() {
       {filteredGroups.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredGroups.map(group => (
-            <GroupCard key={group.id} group={group} context="dashboard" />
+            <GroupCard key={group.id} group={group} />
           ))}
         </div>
       ) : (

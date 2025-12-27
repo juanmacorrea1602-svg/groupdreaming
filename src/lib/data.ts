@@ -33,7 +33,9 @@ export const users: User[] = [
                 enabled: true,
                 paymentMethod: 'bank',
             }
-        }
+        },
+        hasDefaultedOnBid: true,
+        reputationScore: 75,
     },
     {
         id: 'user-3',
@@ -46,15 +48,18 @@ export const users: User[] = [
                 enabled: false,
                 paymentMethod: 'wallet',
             }
-        }
+        },
+        reputationScore: 95,
     },
 ];
 
 const generateBasePayment = (group: Group, feeNumber: number): Omit<FeePayment, 'feeNumber' | 'date' | 'status' | 'total'> => {
     const alicuota = group.capital / group.term;
     const gastosAdmin = alicuota * 0.10 * 1.21;
-    const seguroVida = (group.capital * (1 - (feeNumber / group.term))) * 0.0009;
-    const suscripcion = feeNumber <= group.term * 0.25 ? ((group.capital * 0.03 * 1.21) / (group.term * 0.25)) : 0;
+    const seguroVida = (group.capital - (alicuota * (feeNumber -1))) * 0.0009;
+    const suscripcionFeeTotal = group.capital * 0.03 * 1.21;
+    const suscripcionInstallments = Math.max(1, Math.floor(group.term * 0.25)); // e.g., first 25% of installments
+    const suscripcion = feeNumber <= suscripcionInstallments ? (suscripcionFeeTotal / suscripcionInstallments) : 0;
 
     return {
         alicuota,
@@ -136,7 +141,10 @@ const createGroup = (id: string, capital: number, term: number, status: Group['s
   statusDate,
   members,
   totalMembers: term * 2,
-  get averageFee() { return this.capital / this.term; }
+  get averageFee() { 
+      const firstPayment = generateBasePayment(this, 1);
+      return firstPayment.alicuota + firstPayment.gastosAdmin + firstPayment.seguroVida + firstPayment.suscripcion;
+   }
 });
 
 const existingGroups: Group[] = [
@@ -236,13 +244,22 @@ export const userPlans: UserPlan[] = [
 ];
 
 
-const calculateMinPrice = (plan: UserPlan): number => {
+const calculateMinPrice = (plan: UserPlan, seller: User): number => {
     const totalMora = plan.payments.reduce((acc, p) => acc + (p.mora || 0), 0);
     const paidAlicuotasTotal = plan.payments
         .filter(p => p.status === 'Pagado')
         .reduce((acc, p) => acc + p.alicuota, 0);
+
+    const bidDefaultPenalty = seller.hasDefaultedOnBid 
+        ? (plan.group.capital / plan.group.term) * 0.02 * 1.21
+        : 0;
     
-    return totalMora + (paidAlicuotasTotal * 0.5);
+    // As per rule 7: "El monto mínimo de la subasta ya incluye cualquier concepto adeudado por el vendedor"
+    // And rule 5: "su plan será subastado forzosamente... El monto recaudado se utilizará para cubrir la deuda pendiente"
+    // So, we ensure the min price covers outstanding debts.
+    const unpaidFees = plan.payments.filter(p => p.status === 'Vencido').reduce((sum, fee) => sum + fee.total, 0);
+
+    return unpaidFees + totalMora + bidDefaultPenalty;
 };
 
 const planForAuction1: UserPlan = { 
@@ -262,10 +279,13 @@ export const auctionPlans: AuctionPlan[] = [
         plan: planForAuction1,
         group: groups.find(g => g.id === planForAuction1.groupId)!,
         sellerId: 'user-2',
-        get minPrice() { return calculateMinPrice(this.plan); },
+        get minPrice() { 
+            const seller = users.find(u => u.id === this.sellerId)!;
+            return calculateMinPrice(this.plan, seller); 
+        },
         maxPrice: 0,
-        get currentBid() { return Math.round(this.minPrice); },
-        bidders: 0,
+        get currentBid() { return Math.max(this.minPrice, 3100); }, // Mocked current bid
+        bidders: 3,
         endDate: new Date(new Date().getTime() + 48 * 60 * 60 * 1000), 
     },
     {
@@ -273,10 +293,13 @@ export const auctionPlans: AuctionPlan[] = [
         plan: { orderId: 88, groupId: '2025052200003', userId: 'user-3', payments: generatePaymentsForPlan(groups[2]) },
         group: groups.find(g => g.id === '2025052200003')!,
         sellerId: 'user-3',
-        get minPrice() { return calculateMinPrice(this.plan); },
+        get minPrice() { 
+            const seller = users.find(u => u.id === this.sellerId)!;
+            return calculateMinPrice(this.plan, seller);
+        },
         maxPrice: 0, 
-        get currentBid() { return Math.round(this.minPrice); },
-        bidders: 0,
+        get currentBid() { return Math.max(this.minPrice, 1200); }, // Mocked current bid
+        bidders: 1,
         endDate: new Date(new Date().getTime() + 48 * 60 * 60 * 1000), 
     }
 ];

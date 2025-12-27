@@ -39,7 +39,7 @@ export function GroupCard({ group }: GroupCardProps) {
     }
   }
   
-  const averageFee = group.capital / group.term;
+  const averageFee = group.averageFee;
 
   const handleJoinClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const activeGroups = myGroups.filter(g => g.status !== 'Cerrado');

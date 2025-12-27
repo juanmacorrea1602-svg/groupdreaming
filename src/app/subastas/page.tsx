@@ -5,11 +5,12 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { auctionPlans, users } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BarChart, Calendar, Tag, Users as UsersIcon, Hourglass, FileText, DollarSign, Trophy, ShieldCheck, CalendarClock, User } from "lucide-react";
+import { ArrowRight, BarChart, Calendar, Tag, Users as UsersIcon, Hourglass, FileText, DollarSign, Trophy, ShieldCheck, CalendarClock, User, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { differenceInMonths, parse, isValid, differenceInDays } from 'date-fns';
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 
 export default function SubastasPage() {
@@ -80,6 +81,7 @@ export default function SubastasPage() {
                     <div className="text-right">
                        <div className="text-sm text-muted-foreground">Oferta actual</div>
                        <div className="text-2xl font-bold text-primary">USD {plan.currentBid.toLocaleString('en-US')}</div>
+                       <div className="text-xs text-muted-foreground">{plan.bidders} ofertantes</div>
                     </div>
                   </div>
                 </CardHeader>
@@ -108,7 +110,16 @@ export default function SubastasPage() {
                       <div className="flex items-center gap-2"><Hourglass className="h-4 w-4 text-muted-foreground" /> <span>Progreso: {monthsElapsed} / {plan.group.term} meses</span></div>
                       <div className="flex items-center gap-2"><FileText className="h-4 w-4 text-muted-foreground" /> <span>{issuedFees} cuotas emitidas</span></div>
                       <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>Alícuota: ${Math.round(alicuota).toLocaleString('en-US')}</span></div>
-                      <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${plan.minPrice.toLocaleString('en-US')}</span></div>
+                      <TooltipProvider>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <div className="flex items-center gap-2"><Tag className="h-4 w-4 text-muted-foreground" /> <span>Min: ${plan.minPrice.toLocaleString('en-US')}</span></div>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>El precio mínimo cubre las deudas pendientes del vendedor.</p>
+                            </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
                       <div className="flex items-center gap-2"><UsersIcon className="h-4 w-4 text-muted-foreground" /> <span>{plan.bidders} Ofertantes</span></div>
                       <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" /> <span>Cierra en: {getTimeRemaining(plan.endDate)}</span></div>
                   </div>
@@ -119,7 +130,21 @@ export default function SubastasPage() {
                         <AvatarFallback><User /></AvatarFallback>
                       </Avatar>
                       <div>
-                        <div className="font-semibold text-sm">Vendedor {anonymizedId}</div>
+                        <div className="font-semibold text-sm flex items-center gap-2">
+                          <span>Vendedor {anonymizedId}</span>
+                          {seller.hasDefaultedOnBid && (
+                              <TooltipProvider>
+                                <Tooltip>
+                                    <TooltipTrigger>
+                                        <AlertTriangle className="h-4 w-4 text-amber-500" />
+                                    </TooltipTrigger>
+                                    <TooltipContent>
+                                        <p>Este vendedor tiene un incumplimiento de licitación previo.</p>
+                                    </TooltipContent>
+                                </Tooltip>
+                            </TooltipProvider>
+                          )}
+                        </div>
                       </div>
                     </div>
                     <Button asChild>
