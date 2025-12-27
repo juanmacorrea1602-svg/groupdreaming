@@ -223,7 +223,7 @@ export default function SobreNosotrosPage() {
       {/* Testimonials Section */}
       <section className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-headline font-bold text-foreground">Historias de Éxito</h2>
+          <h2 className="text-3xl font-headline font-bold text-foreground">Experiencias de Nuestra Comunidad</h2>
           <p className="mt-4 text-lg text-muted-foreground">Personas reales, sueños cumplidos.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
