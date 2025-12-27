@@ -50,8 +50,23 @@ export default function RootLayout({
   };
   
   if (!isClient) {
-    // Render nothing or a loading spinner on the server
-    return null;
+    // Render a basic structure on the server to avoid hydration errors
+    return (
+      <html lang="es">
+        <head>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+          />
+          <title>Group Dreaming 1.0</title>
+        </head>
+        <body className="font-body antialiased bg-background">
+          {/* You can add a loading spinner here */}
+        </body>
+      </html>
+    );
   }
 
   return (
