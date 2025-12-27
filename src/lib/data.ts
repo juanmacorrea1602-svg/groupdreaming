@@ -100,13 +100,11 @@ const generateBasePayment = (group: Group, feeNumber: number): Omit<FeePayment, 
 
 
 export const generatePaymentsForPlan = (group: Group, plan: Partial<UserPlan> = {}): FeePayment[] => {
-    if (!group) return [];
+    if (!group || !group.statusDate) return [];
     const payments: FeePayment[] = [];
-    const startDate = new Date(); // Mock start date
-    if (group.status === 'Activo' && group.statusDate) {
-        const parts = group.statusDate.split('/');
-        startDate.setFullYear(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
-    }
+    
+    const parts = group.statusDate.split('/');
+    const startDate = new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
 
     for (let i = 0; i < group.term; i++) {
         const paymentDate = new Date(startDate);
@@ -196,58 +194,43 @@ const existingGroups: Group[] = [
 const group1 = existingGroups.find(g => g.id === '2025052200001');
 if (group1) {
     group1.adjudicationHistory = [
-        { month: 'Mayo 2024', lotteryWinner: 78, bidWinner: 23 },
-        { month: 'Junio 2024', lotteryWinner: 45, bidWinner: 88 },
-        { month: 'Julio 2024', lotteryWinner: 51, bidWinner: 101 },
+        { month: 'mayo 2024', lotteryWinner: 78, lotterySubstitute1: 10, lotterySubstitute2: 25, bidWinner: 23, bidSubstitute: 1 },
+        { month: 'junio 2024', lotteryWinner: 45, lotterySubstitute1: 11, lotterySubstitute2: 26, bidWinner: 88, bidSubstitute: 2 },
+        { month: 'julio 2024', lotteryWinner: 51, lotterySubstitute1: 12, lotterySubstitute2: 27, bidWinner: 101, bidSubstitute: 3 },
     ];
 }
 const group3 = existingGroups.find(g => g.id === '2025052200003');
 if (group3) {
-    group3.adjudicationHistory = [
-        { month: 'enero 2022', lotteryWinner: 12, bidWinner: 180 },
-        { month: 'febrero 2022', lotteryWinner: 19, bidWinner: 201 },
-        { month: 'marzo 2022', lotteryWinner: 55, bidWinner: 3 },
-        { month: 'abril 2022', lotteryWinner: 143, bidWinner: 112 },
-        { month: 'mayo 2022', lotteryWinner: 87, bidWinner: 99 },
-        { month: 'junio 2022', lotteryWinner: 210, bidWinner: 41 },
-        { month: 'julio 2022', lotteryWinner: 6, bidWinner: 17 },
-        { month: 'agosto 2022', lotteryWinner: 93, bidWinner: 50 },
-        { month: 'septiembre 2022', lotteryWinner: 111, bidWinner: 134 },
-        { month: 'octubre 2022', lotteryWinner: 22, bidWinner: 88 },
-        { month: 'noviembre 2022', lotteryWinner: 178, bidWinner: 121 },
-        { month: 'diciembre 2022', lotteryWinner: 4, bidWinner: 230 },
-        { month: 'enero 2023', lotteryWinner: 123, bidWinner: 66 },
-        { month: 'febrero 2023', lotteryWinner: 77, bidWinner: 198 },
-        { month: 'marzo 2023', lotteryWinner: 10, bidWinner: 1 },
-        { month: 'abril 2023', lotteryWinner: 155, bidWinner: 11 },
-        { month: 'mayo 2023', lotteryWinner: 62, bidWinner: 79 },
-        { month: 'junio 2023', lotteryWinner: 199, bidWinner: 212 },
-        { month: 'julio 2023', lotteryWinner: 33, bidWinner: 147 },
-        { month: 'agosto 2023', lotteryWinner: 102, bidWinner: 2 },
-        { month: 'septiembre 2023', lotteryWinner: 8, bidWinner: 91 },
-        { month: 'octubre 2023', lotteryWinner: 136, bidWinner: 222 },
-        { month: 'noviembre 2023', lotteryWinner: 49, bidWinner: 168 },
-        { month: 'diciembre 2023', lotteryWinner: 182, bidWinner: 39 },
-        { month: 'enero 2024', lotteryWinner: 205, bidWinner: 117 },
-        { month: 'febrero 2024', lotteryWinner: 29, bidWinner: 81 },
-        { month: 'marzo 2024', lotteryWinner: 163, bidWinner: 53 },
-        { month: 'abril 2024', lotteryWinner: 9, bidWinner: 188 },
-        { month: 'mayo 2024', lotteryWinner: 115, bidWinner: 233 },
-        { month: 'junio 2024', lotteryWinner: 71, bidWinner: 95 },
-        { month: 'julio 2024', lotteryWinner: 13, bidWinner: 181 }
-    ];
+    group3.adjudicationHistory = [];
+    const startDate = parse(group3.statusDate, 'dd/MM/yyyy', new Date());
+    const now = new Date();
+    let currentDate = new Date(startDate);
+    let monthCounter = 0;
+    
+    while (currentDate <= now) {
+        group3.adjudicationHistory.push({
+            month: currentDate.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }).toLowerCase(),
+            lotteryWinner: (1 + monthCounter * 5) % 240,
+            lotterySubstitute1: (2 + monthCounter * 5) % 240,
+            lotterySubstitute2: (3 + monthCounter * 5) % 240,
+            bidWinner: (239 - monthCounter * 3) % 240,
+            bidSubstitute: (238 - monthCounter * 3) % 240,
+        });
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        monthCounter++;
+    }
 }
 
 const groupWithOverduePlan = existingGroups.find(g => g.id === '2025052200005');
 if (groupWithOverduePlan) {
     groupWithOverduePlan.adjudicationHistory = [
-        { month: 'Enero 2023', lotteryWinner: 1, bidWinner: 80 },
-        { month: 'Febrero 2023', lotteryWinner: 22, bidWinner: 5 },
-        { month: 'Marzo 2023', lotteryWinner: 43, bidWinner: 150 },
-        { month: 'Abril 2023', lotteryWinner: 91, bidWinner: 33 },
-        { month: 'Mayo 2023', lotteryWinner: 7, bidWinner: 121 },
-        { month: 'Junio 2023', lotteryWinner: 65, bidWinner: 4 },
-        { month: 'Julio 2023', lotteryWinner: 111, bidWinner: 99 },
+        { month: 'enero 2023', lotteryWinner: 1, lotterySubstitute1: 2, lotterySubstitute2: 3, bidWinner: 80, bidSubstitute: 79 },
+        { month: 'febrero 2023', lotteryWinner: 22, lotterySubstitute1: 23, lotterySubstitute2: 24, bidWinner: 5, bidSubstitute: 6 },
+        { month: 'marzo 2023', lotteryWinner: 43, lotterySubstitute1: 44, lotterySubstitute2: 45, bidWinner: 150, bidSubstitute: 149 },
+        { month: 'abril 2023', lotteryWinner: 91, lotterySubstitute1: 92, lotterySubstitute2: 93, bidWinner: 33, bidSubstitute: 32 },
+        { month: 'mayo 2023', lotteryWinner: 7, lotterySubstitute1: 8, lotterySubstitute2: 9, bidWinner: 121, bidSubstitute: 120 },
+        { month: 'junio 2023', lotteryWinner: 65, lotterySubstitute1: 66, lotterySubstitute2: 67, bidWinner: 4, bidSubstitute: 3 },
+        { month: 'julio 2023', lotteryWinner: 111, lotterySubstitute1: 112, lotterySubstitute2: 113, bidWinner: 99, bidSubstitute: 98 },
     ];
 }
 
@@ -309,15 +292,13 @@ export const userPlans: UserPlan[] = [
         orderId: 15,
         groupId: '2025052200003',
         userId: 'user-1',
-        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200003')!),
-        pendingSubscriptionFee: 0,
+        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200003')!)
     },
     {
         orderId: 23,
         groupId: '2025052200006',
         userId: 'user-1',
-        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200006')!),
-        pendingSubscriptionFee: 0,
+        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200006')!)
     }
 ];
 

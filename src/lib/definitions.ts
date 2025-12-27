@@ -3,7 +3,10 @@ export type GroupStatus = 'Abierto' | 'Pendiente' | 'Activo' | 'Cerrado';
 export type AdjudicationHistory = {
   month: string; // e.g., "Junio 2024"
   lotteryWinner: number; // orderId
+  lotterySubstitute1: number;
+  lotterySubstitute2: number;
   bidWinner: number; // orderId
+  bidSubstitute: number;
 };
 
 export type Group = {
@@ -44,7 +47,7 @@ export type UserPlan = {
   buyerCommissionOnAdjudication?: number;
   acquiredViaAuction?: boolean;
   forcedAuction?: boolean;
-  pendingSubscriptionFee: number;
+  pendingSubscriptionFee?: number;
 };
 
 export type AuctionPlan = {
