@@ -5,11 +5,11 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { auctionPlans, users } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BarChart, Calendar, Tag, Users as UsersIcon, Hourglass, FileText, DollarSign, Trophy, ShieldCheck, CalendarClock } from "lucide-react";
+import { ArrowRight, BarChart, Calendar, Tag, Users as UsersIcon, Hourglass, FileText, DollarSign, Trophy, ShieldCheck, CalendarClock, User } from "lucide-react";
 import Link from "next/link";
-import { UserReliabilityScore } from "@/components/features/user-reliability-score";
 import { differenceInMonths, parse, isValid, differenceInDays } from 'date-fns';
 import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 
 export default function SubastasPage() {
@@ -62,6 +62,7 @@ export default function SubastasPage() {
 
             const issuedFees = plan.plan.payments.filter(p => p.status === 'Pagado').length;
             const alicuota = plan.group.capital / plan.group.term;
+            const anonymizedId = `...${seller.id.slice(-6)}`;
 
             return (
               <Card key={plan.id} className="hover:shadow-md transition-shadow">
@@ -113,7 +114,14 @@ export default function SubastasPage() {
                   </div>
                 </CardContent>
                 <CardFooter className="flex justify-between items-center">
-                    <UserReliabilityScore user={seller} />
+                    <div className="flex items-center gap-3">
+                      <Avatar>
+                        <AvatarFallback><User /></AvatarFallback>
+                      </Avatar>
+                      <div>
+                        <div className="font-semibold text-sm">Vendedor {anonymizedId}</div>
+                      </div>
+                    </div>
                     <Button asChild>
                         <Link href="#">Ofertar <ArrowRight className="ml-2 h-4 w-4" /></Link>
                     </Button>

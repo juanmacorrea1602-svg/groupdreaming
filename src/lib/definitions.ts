@@ -76,10 +76,5 @@ export type User = {
     id: string;
     name: string;
     avatarUrl: string;
-    reliabilityScore: number;
-    scoringFactors: string;
-    platformAgeDays: number;
-    successfulOperations: number;
-    onTimePaymentsPercentage: number;
     wallet: Wallet;
 };

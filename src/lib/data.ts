@@ -4,11 +4,6 @@ export const currentUser: User = {
     id: 'user-1',
     name: 'Juan Perez',
     avatarUrl: 'https://picsum.photos/seed/100/100/100',
-    reliabilityScore: 85,
-    scoringFactors: 'Largo historial de pagos puntuales y múltiples operaciones exitosas.',
-    platformAgeDays: 730,
-    successfulOperations: 12,
-    onTimePaymentsPercentage: 98,
     wallet: {
         balance: 8500.00,
         transactions: [
@@ -31,11 +26,6 @@ export const users: User[] = [
         id: 'user-2',
         name: 'Maria Garcia',
         avatarUrl: 'https://picsum.photos/seed/102/100/100',
-        reliabilityScore: 92,
-        scoringFactors: 'Excelente historial de pagos y participación activa en subastas.',
-        platformAgeDays: 540,
-        successfulOperations: 8,
-        onTimePaymentsPercentage: 100,
         wallet: {
             balance: 12345.67,
             transactions: [],
@@ -49,11 +39,6 @@ export const users: User[] = [
         id: 'user-3',
         name: 'Carlos Rodriguez',
         avatarUrl: 'https://picsum.photos/seed/103/100/100',
-        reliabilityScore: 74,
-        scoringFactors: 'Buen historial, con un pago tardío registrado.',
-        platformAgeDays: 365,
-        successfulOperations: 5,
-        onTimePaymentsPercentage: 95,
         wallet: {
             balance: 500.00,
             transactions: [],
