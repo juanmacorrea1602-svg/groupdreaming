@@ -26,7 +26,7 @@ export function generateAdjudicationHistory(startDateStr: string, months: number
     return Array.from({ length: months }, (_, i) => {
         const monthDate = addMonths(startDate, i);
         return {
-            month: format(monthDate, 'MMMM yyyy', { locale: es }),
+            month: format(monthDate, 'MMMM yyyy', { locale: es }).toLowerCase(),
             lotteryWinner: Math.floor(Math.random() * 120) + 1,
             lotterySubstitute1: Math.floor(Math.random() * 120) + 1,
             lotterySubstitute2: Math.floor(Math.random() * 120) + 1,
@@ -44,9 +44,12 @@ const now = new Date();
 const firstOfCurrentMonth = startOfMonth(now);
 const group1StartDate = '01/01/2024';
 const group4StartDate = '15/03/2024';
+const group8StartDate = format(firstOfCurrentMonth, 'dd/MM/yyyy');
 
 const monthsSinceGroup1Start = differenceInMonths(now, parse(group1StartDate, 'dd/MM/yyyy', new Date()));
 const monthsSinceGroup4Start = differenceInMonths(now, parse(group4StartDate, 'dd/MM/yyyy', new Date()));
+const monthsSinceGroup8Start = differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date()));
+
 
 export const allGroups: Group[] = [
     { id: 'GR-001', capital: 50000, term: 60, status: 'Activo', statusDate: group1StartDate, members: 120, totalMembers: 120, averageFee: 985.50, adjudicationHistory: generateAdjudicationHistory(group1StartDate, monthsSinceGroup1Start) },
@@ -56,14 +59,15 @@ export const allGroups: Group[] = [
     { id: 'GR-005', capital: 10000, term: 24, status: 'Abierto', statusDate: '01/07/2024', members: 10, totalMembers: 48, averageFee: 510.00 },
     { id: 'GR-006', capital: 10000, term: 36, status: 'Abierto', statusDate: '01/07/2024', members: 40, totalMembers: 72, averageFee: 340.50 },
     { id: 'GR-007', capital: 25000, term: 40, status: 'Abierto', statusDate: '01/07/2024', members: 5, totalMembers: 80, averageFee: 700.00 },
-    { id: 'GR-008', capital: 30000, term: 30, status: 'Activo', statusDate: format(firstOfCurrentMonth, 'dd/MM/yyyy'), members: 60, totalMembers: 60, averageFee: 1150.00 },
+    { id: 'GR-008', capital: 30000, term: 30, status: 'Activo', statusDate: group8StartDate, members: 60, totalMembers: 60, averageFee: 1150.00, adjudicationHistory: generateAdjudicationHistory(group8StartDate, monthsSinceGroup8Start) },
 ];
 
 export const allPlans: { [key: string]: UserPlan } = {
     'GR-001': { orderId: 42, groupId: 'GR-001', userId: 'user-123', payments: generatePayments(60, 50000, monthsSinceGroup1Start), adjudicationStatus: 'Adjudicado', adjudicationMethod: 'Sorteo', adjudicationDate: '15/05/2024' },
     'GR-002': { orderId: 15, groupId: 'GR-002', userId: 'user-123', payments: generatePayments(48, 20000, 0) },
     'GR-004': { orderId: 88, groupId: 'GR-004', userId: 'user-123', payments: generatePayments(50, 75000, monthsSinceGroup4Start), adjudicationStatus: 'Pendiente de Garantía', adjudicationMethod: 'Licitación', adjudicationDate: format(addMonths(parse(group4StartDate, 'dd/MM/yyyy', new Date()), monthsSinceGroup4Start-1), 'dd/MM/yyyy') },
-    'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, 0) },
+    'GR-006': { orderId: 21, groupId: 'GR-006', userId: 'user-123', payments: generatePayments(36, 10000, 0) },
+    'GR-008': { orderId: 5, groupId: 'GR-008', userId: 'user-123', payments: generatePayments(30, 30000, monthsSinceGroup8Start) },
 };
 
 
@@ -142,8 +146,3 @@ export const getCurrentUser = (): User => ({
         }
     }
 });
-
-
-
-
-    
