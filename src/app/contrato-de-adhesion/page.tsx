@@ -58,7 +58,7 @@ const definitions = [
 const contractClauses = [
     {
         title: "PRIMERA: OBJETO DEL CONTRATO",
-        content: "El presente Contrato de Adhesión regula los términos y condiciones bajo los cuales el USUARIO participa en los grupos de financiamiento colectivo administrados por GROUP DREAMING 1.0, una plataforma digital que facilita el acceso a capital en dólares a tasa 0%."
+        content: "El presente Contrato de Adhesión regula los términos y condiciones bajo los cuales el USUARIO participa en los grupos de financiamiento colectivo administrados por GROUP DREAMING S.A.S., a través de la plataforma digital Group Dreaming 1.0, que facilita el acceso a capital en dólares a tasa 0%."
     },
     {
         title: "SEGUNDA: VERIFICACIÓN DE IDENTIDAD (KYC/AML)",
@@ -134,7 +134,7 @@ const contractClauses = [
     },
     {
         title: "NOVENA: PRIVACIDAD Y USO DE DATOS",
-        content: "GROUP DREAMING 1.0 se compromete a proteger la privacidad del USUARIO. Los datos personales se utilizan exclusivamente para la gestión de la plataforma y el cumplimiento de este contrato. No se compartirán con terceros para fines comerciales."
+        content: "GROUP DREAMING S.A.S. se compromete a proteger la privacidad del USUARIO. Los datos personales se utilizan exclusivamente para la gestión de la plataforma y el cumplimiento de este contrato. No se compartirán con terceros para fines comerciales."
     },
     {
         title: "DÉCIMA: ACEPTACIÓN Y JURISDICCIÓN",
@@ -156,7 +156,7 @@ export default function ContratoDeAdhesionPage() {
                 <strong>Fecha de última actualización:</strong> {new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
             <p>
-                Este Contrato de Adhesión (en adelante, el "Contrato") se celebra entre el usuario (en adelante, el "USUARIO") y la plataforma Group Dreaming 1.0 (en adelante, "la PLATAFORMA"). Al registrarse y utilizar los servicios de la PLATAFORMA, el USUARIO acepta y se obliga a cumplir los siguientes términos y condiciones.
+                Este Contrato de Adhesión (en adelante, el "Contrato") se celebra entre el usuario (en adelante, el "USUARIO") y GROUP DREAMING S.A.S. (en adelante, la "ADMINISTRADORA"), sociedad que administra la plataforma Group Dreaming 1.0 (en adelante, la "PLATAFORMA"). Al registrarse y utilizar los servicios de la PLATAFORMA, el USUARIO acepta y se obliga a cumplir los siguientes términos y condiciones.
             </p>
             <p className="border-l-4 border-amber-400 bg-amber-50 p-4 rounded-md text-amber-900">
                 <strong>AVISO IMPORTANTE:</strong> Este documento es un modelo generado por una IA y no constituye asesoramiento legal. Se recomienda encarecidamente que sea revisado por un profesional del derecho para garantizar su validez y adecuación a la legislación vigente.
@@ -189,5 +189,3 @@ export default function ContratoDeAdhesionPage() {
     </div>
   );
 }
-
-    
