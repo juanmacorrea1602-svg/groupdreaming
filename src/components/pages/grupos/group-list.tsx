@@ -6,25 +6,19 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { Users, Calendar, Target, HandCoins, Hourglass, Ticket, PlayCircle, Clock, CheckCircle, CircleSlash } from 'lucide-react';
+import { Users, Calendar, Target, HandCoins, Hourglass, Ticket } from 'lucide-react';
 import Link from 'next/link';
 import { isValid, parse, differenceInMonths } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { JoinGroupDialog } from "@/components/features/join-group-dialog";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
+import { statusConfig } from '@/lib/definitions';
+
 
 type GroupListProps = {
   groups: Group[];
 };
-
-const statusConfig: Record<string, { color: string; icon: React.ElementType }> = {
-    'Abierto': { color: 'text-blue-600 bg-blue-50', icon: PlayCircle },
-    'Pendiente': { color: 'text-amber-600 bg-amber-50', icon: Clock },
-    'Activo': { color: 'text-green-600 bg-green-50', icon: CheckCircle },
-    'Cerrado': { color: 'text-gray-600 bg-gray-50', icon: CircleSlash },
-};
-
 
 export function GroupList({ groups }: GroupListProps) {
   const router = useRouter();

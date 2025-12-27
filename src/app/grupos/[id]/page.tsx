@@ -34,6 +34,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { JoinGroupDialog } from '@/components/features/join-group-dialog';
 import { formatCurrency } from '@/lib/utils';
+import { statusConfig } from '@/lib/definitions';
 
 // Mock data generation
 const allGroups: Group[] = [
@@ -82,13 +83,6 @@ function generateAdjudicationHistory(startDateStr: string, months: number): Adju
 function generateGenericPayments(group: Group): FeePayment[] {
     return generatePayments(group.term, group.capital, 0);
 }
-
-const statusConfig: Record<string, { color: string; icon: React.ElementType }> = {
-    'Abierto': { color: 'text-blue-600 bg-blue-50', icon: PlayCircle },
-    'Pendiente': { color: 'text-amber-600 bg-amber-50', icon: Clock },
-    'Activo': { color: 'text-green-600 bg-green-50', icon: CheckCircle },
-    'Cerrado': { color: 'text-gray-600 bg-gray-50', icon: CircleSlash },
-};
 
 
 export default function GroupDetailPage() {
