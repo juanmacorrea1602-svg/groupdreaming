@@ -24,7 +24,7 @@ export default function MisGruposPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
-                    <CardTitle className="text-sm font-medium">Capital Suscripto (Activo)</CardTitle>
+                    <CardTitle className="text-sm font-medium">Capital General en Grupos</CardTitle>
                     <DollarSign className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
