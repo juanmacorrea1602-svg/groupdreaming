@@ -15,7 +15,7 @@ export default function MisGruposPage() {
 
     const relevantGroups = myGroups.filter(g => g.status !== 'Cerrado');
     const totalCapital = relevantGroups.reduce((sum, g) => sum + g.capital, 0);
-    const adjudications = myPlansValues.filter(p => p.adjudicationStatus === 'Adjudicado').length;
+    const adjudications = myPlansValues.filter(p => !!p.adjudicationStatus).length;
 
     return (
     <div className="container mx-auto px-0">
@@ -49,7 +49,7 @@ export default function MisGruposPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">{adjudications}</div>
-                     <p className="text-xs text-muted-foreground">Total de planes con capital recibido</p>
+                     <p className="text-xs text-muted-foreground">Total de planes en proceso o ya adjudicados</p>
                 </CardContent>
             </Card>
         </div>

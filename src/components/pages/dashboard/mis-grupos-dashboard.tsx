@@ -108,7 +108,7 @@ export function MisGruposDashboard() {
                                                 </div>
                                             </TooltipTrigger>
                                             <TooltipContent>
-                                                <p>Adjudicado por {plan.adjudicationMethod}</p>
+                                                <p>{plan.adjudicationStatus} ({plan.adjudicationMethod})</p>
                                             </TooltipContent>
                                         </Tooltip>
                                     </TooltipProvider>
