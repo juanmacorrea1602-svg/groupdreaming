@@ -148,7 +148,7 @@ export default function SubastasPage() {
                 const anonymizedId = `...${seller.id.slice(-6)}`;
 
                 return (
-                  <Card key={plan.id} className="hover:shadow-md transition-shadow">
+                  <Card key={plan.id} className="hover:shadow-md transition-shadow flex flex-col">
                     <CardHeader>
                       <div className="flex justify-between items-start">
                         <div>
@@ -160,14 +160,14 @@ export default function SubastasPage() {
                             Grupo ID {plan.group.id} - {plan.group.term} cuotas
                           </CardDescription>
                         </div>
-                        <div className="text-right">
+                        <div className="text-right flex-shrink-0">
                           <div className="text-sm text-muted-foreground">Oferta actual</div>
                           <div className="text-2xl font-bold text-primary">USD {formatCurrency(plan.currentBid)}</div>
                           <div className="text-xs text-muted-foreground">{plan.bidders} ofertantes</div>
                         </div>
                       </div>
                     </CardHeader>
-                    <CardContent className="space-y-4">
+                    <CardContent className="space-y-4 flex-grow">
                       {plan.plan.adjudicationStatus && (
                         <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-sm">
                           <div className="flex items-center gap-2 font-bold text-green-800">
@@ -206,8 +206,13 @@ export default function SubastasPage() {
                           <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" /> <span>Cierra en: {getTimeRemaining(plan.endDate)}</span></div>
                       </div>
                     </CardContent>
-                    <CardFooter className="flex justify-between items-center">
-                        <div className="flex items-center gap-3">
+                    <CardFooter className="flex-col items-stretch gap-4">
+                         <AlertDialogTrigger asChild>
+                           <Button onClick={() => handleOpenBidModal(plan)} className="w-full">
+                                Ofertar <ArrowRight className="ml-2 h-4 w-4" />
+                           </Button>
+                        </AlertDialogTrigger>
+                        <div className="flex items-center gap-3 pt-2 border-t">
                           <Avatar>
                             <AvatarFallback><User /></AvatarFallback>
                           </Avatar>
@@ -229,9 +234,6 @@ export default function SubastasPage() {
                             </div>
                           </div>
                         </div>
-                        <AlertDialogTrigger asChild>
-                           <Button onClick={() => handleOpenBidModal(plan)}>Ofertar <ArrowRight className="ml-2 h-4 w-4" /></Button>
-                        </AlertDialogTrigger>
                     </CardFooter>
                   </Card>
                 )
@@ -320,5 +322,3 @@ export default function SubastasPage() {
     </div>
   );
 }
-
-

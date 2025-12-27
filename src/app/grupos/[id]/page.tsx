@@ -309,8 +309,8 @@ export default function GroupDetailPage() {
             </Badge>
         </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-8">
+      <div className="grid grid-cols-1 gap-8">
+        <div className="space-y-8">
             {plan ? (
                  <Card>
                     <CardHeader>
@@ -652,9 +652,7 @@ export default function GroupDetailPage() {
                     </AlertDialogContent>
                 )}
             </AlertDialog>
-
-        </div>
-        <div className="lg:col-span-1 space-y-8">
+            
             <Card>
                  <CardHeader>
                     <CardTitle className="font-headline text-xl">Info del Grupo</CardTitle>
@@ -701,6 +699,7 @@ export default function GroupDetailPage() {
                     </div>
                 </CardContent>
             </Card>
+
         </div>
       </div>
     </div>

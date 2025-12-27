@@ -48,7 +48,7 @@ const group8StartDate = format(firstOfCurrentMonth, 'dd/MM/yyyy');
 
 const monthsSinceGroup1Start = differenceInMonths(now, parse(group1StartDate, 'dd/MM/yyyy', new Date())) + 1;
 const monthsSinceGroup4Start = differenceInMonths(now, parse(group4StartDate, 'dd/MM/yyyy', new Date())) + 1;
-const monthsSinceGroup8Start = differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date())) + 1;
+const monthsSinceGroup8Start = differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date())) > 0 ? differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date())) : 0;
 
 
 export const allGroups: Group[] = [
@@ -59,7 +59,7 @@ export const allGroups: Group[] = [
     { id: 'GR-005', capital: 10000, term: 24, status: 'Abierto', statusDate: '01/07/2024', members: 10, totalMembers: 48, averageFee: 510.00 },
     { id: 'GR-006', capital: 10000, term: 36, status: 'Abierto', statusDate: '01/07/2024', members: 40, totalMembers: 72, averageFee: 340.50 },
     { id: 'GR-007', capital: 25000, term: 40, status: 'Abierto', statusDate: '01/07/2024', members: 5, totalMembers: 80, averageFee: 700.00 },
-    { id: 'GR-008', capital: 30000, term: 30, status: 'Activo', statusDate: group8StartDate, members: 60, totalMembers: 60, averageFee: 1150.00, adjudicationHistory: generateAdjudicationHistory(group8StartDate, monthsSinceGroup8Start) },
+    { id: 'GR-008', capital: 30000, term: 30, status: 'Activo', statusDate: group8StartDate, members: 60, totalMembers: 60, adjudicationHistory: monthsSinceGroup8Start > 0 ? generateAdjudicationHistory(group8StartDate, monthsSinceGroup8Start) : undefined },
 ];
 
 export const allPlans: { [key: string]: UserPlan } = {
