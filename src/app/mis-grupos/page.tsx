@@ -1,8 +1,11 @@
+
+'use client';
+
 import { PageHeader } from "@/components/shared/page-header";
 import { MisGruposDashboard } from "@/components/pages/dashboard/mis-grupos-dashboard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DollarSign, Users, Award } from "lucide-react";
-import { getMyGroups } from "@/lib/data";
+import { getMyGroups, getPlanDetails } from "@/lib/data";
 
 const formatCurrency = (value: number) => {
     return value.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -14,7 +17,10 @@ export default function MisGruposPage() {
 
     const activeGroups = myGroups.filter(g => g.status !== 'Cerrado');
     const totalCapital = activeGroups.reduce((sum, g) => sum + g.capital, 0);
-    const adjudications = myGroups.filter(g => g.status === 'Activo').length; // Simplistic, but ok for a mock
+    const adjudications = myGroups.filter(g => {
+        const plan = getPlanDetails(g.id);
+        return plan?.adjudicationStatus === 'Adjudicado';
+    }).length;
 
     return (
     <div className="container mx-auto px-0">
