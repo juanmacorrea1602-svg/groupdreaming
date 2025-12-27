@@ -33,7 +33,7 @@ import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { JoinGroupDialog } from '@/components/features/join-group-dialog';
-import { formatCurrency } from '@/lib/utils';
+import { formatCurrency, cn } from '@/lib/utils';
 import { statusConfig } from '@/lib/definitions';
 import { allGroups, allPlans, generateGenericPayments } from '@/lib/data';
 
@@ -302,9 +302,9 @@ export default function GroupDetailPage() {
             </Badge>
         </div>
 
-      <div className="space-y-8">
+      <div className="grid grid-cols-1 gap-8">
             {plan ? (
-                 <Card>
+                 <Card className="w-full">
                     <CardHeader>
                         <CardTitle className="font-headline text-xl">Mi Plan</CardTitle>
                     </CardHeader>
@@ -328,7 +328,7 @@ export default function GroupDetailPage() {
                                     {plan.adjudicationStatus ? (
                                         <>
                                         <Award className="h-4 w-4 mr-2 text-green-600" />
-                                        <span>{plan.adjudicationMethod}</span>
+                                        <span>{plan.adjudicationStatus}</span>
                                         </>
                                     ) : (
                                         <>
@@ -340,7 +340,7 @@ export default function GroupDetailPage() {
                             </div>
                         </div>
                         <div className="border-t pt-4 flex flex-wrap items-center gap-2">
-                            <div className="flex flex-wrap gap-2">
+                           <div className="flex flex-wrap gap-2">
                              <AlertDialog>
                                 <TooltipProvider>
                                     <Tooltip>
@@ -487,10 +487,10 @@ export default function GroupDetailPage() {
                                 </AlertDialogContent>
                             </AlertDialog>
                             </div>
-                            <div className="flex gap-2 ml-auto">
+                           <div className="ml-auto flex gap-2">
                                 {auctionButton}
                                 {cancellationButton}
-                            </div>
+                           </div>
                         </div>
                     </CardContent>
                 </Card>
@@ -579,16 +579,14 @@ export default function GroupDetailPage() {
                                         let adjudicationInfo = null;
                                         const feeDate = parse(fee.date, 'dd/MM/yyyy', new Date());
 
-                                        if (plan?.adjudicationDate && isValid(feeDate) && format(feeDate, 'yyyy-MM') === format(parse(plan.adjudicationDate, 'dd/MM/yyyy', new Date()), 'yyyy-MM')) {
-                                            adjudicationInfo = (
-                                                <Badge variant="secondary" className="bg-green-100 text-green-800">
-                                                    Adjudicado por {plan.adjudicationMethod}
-                                                </Badge>
-                                            );
-                                        } else if (group.status === 'Activo' && group.adjudicationHistory && isValid(feeDate)) {
+                                        if (group.status === 'Activo' && group.adjudicationHistory && isValid(feeDate)) {
                                             const monthString = format(feeDate, 'MMMM yyyy', { locale: es }).toLowerCase();
                                             const historyItem = group.adjudicationHistory.find(item => item.month.toLowerCase() === monthString);
+                                            
                                             if (historyItem) {
+                                                const isUserLotteryWinner = plan?.orderId === historyItem.lotteryWinner;
+                                                const isUserBidWinner = plan?.orderId === historyItem.bidWinner;
+                                                
                                                 adjudicationInfo = (
                                                     <div className="flex items-center justify-center gap-4">
                                                         <div className="flex items-center gap-1">
@@ -598,7 +596,7 @@ export default function GroupDetailPage() {
                                                                     <TooltipContent><p>Sorteo</p></TooltipContent>
                                                                 </Tooltip>
                                                             </TooltipProvider>
-                                                            <Badge variant="secondary">#{historyItem.lotteryWinner}</Badge>
+                                                            <Badge variant={isUserLotteryWinner ? "default" : "secondary"} className={cn(isUserLotteryWinner && 'bg-green-600 text-white')}>#{historyItem.lotteryWinner}</Badge>
                                                         </div>
                                                         <div className="flex items-center gap-1">
                                                             <TooltipProvider>
@@ -607,7 +605,7 @@ export default function GroupDetailPage() {
                                                                     <TooltipContent><p>Licitación</p></TooltipContent>
                                                                 </Tooltip>
                                                             </TooltipProvider>
-                                                            <Badge variant="secondary">#{historyItem.bidWinner}</Badge>
+                                                            <Badge variant={isUserBidWinner ? "default" : "secondary"} className={cn(isUserBidWinner && 'bg-green-600 text-white')}>#{historyItem.bidWinner}</Badge>
                                                         </div>
                                                     </div>
                                                 );
@@ -627,12 +625,10 @@ export default function GroupDetailPage() {
                                             </TableCell>
                                             {plan && (
                                                 <TableCell className="text-center">
-                                                    <AlertDialogTrigger asChild>
-                                                        <Button variant="outline" size="sm" onClick={() => setSelectedFeeDetail(fee)}>
-                                                            <Eye className="mr-2 h-4 w-4"/>
-                                                            Detalle
-                                                        </Button>
-                                                    </AlertDialogTrigger>
+                                                     <Button variant="outline" size="sm" onClick={() => setSelectedFeeDetail(fee)}>
+                                                        <Eye className="mr-2 h-4 w-4"/>
+                                                        Detalle
+                                                     </Button>
                                                 </TableCell>
                                             )}
                                         </TableRow>
@@ -694,3 +690,5 @@ export default function GroupDetailPage() {
     </div>
   );
 }
+
+    
