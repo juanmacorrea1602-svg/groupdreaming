@@ -1,6 +1,9 @@
 import { PageHeader } from "@/components/shared/page-header";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { FileText } from "lucide-react";
 
 const rules = [
     {
@@ -18,7 +21,7 @@ const rules = [
                        <ul class='list-disc pl-6 mt-2 space-y-2'>
                          <li><b>Derecho de Suscripción:</b> Corresponde al 3% + IVA (21%) sobre el valor total del capital. Este monto se financia en las cuotas correspondientes al primer 25% del plazo del plan (ej. en 15 cuotas para un plan de 60 meses).</li>
                          <li><b>Gastos Administrativos Mensuales:</b> Cada cuota mensual incluye un 10% + IVA (21%) sobre el valor de la alícuota pura. Este cargo cubre los costos operativos de la plataforma.</li>
-                         <li><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de capital pendiente de pago. Por lo tanto, el monto del seguro disminuirá a medida que avanzas en el plan.</li>
+                         <li><b>Seguro de Vida Mensual:</b> Se calcula un 0.09% sobre el saldo de capital pendiente de pago (capital suscripto menos alícuotas puras abonadas), por lo que el monto disminuirá a medida que avanzas en el plan.</li>
                        </ul>
                     </div>
                     <div class='space-y-2'>
@@ -45,7 +48,7 @@ const rules = [
     {
         id: 'bid-failure',
         title: "4. Incumplimiento de Licitación Ganadora",
-        content: "Si un miembro gana una licitación pero no integra el monto ofertado en el plazo estipulado, se aplicará una multa del 2% + IVA sobre el valor de la oferta. Esta multa se descontará del capital que el miembro reciba en el momento de una futura adjudicación. En caso de que no adjudique a futuro, la multa se retendrá de su liquidación final al darse de baja o subastar su plan. Adicionalmente, quedará inhabilitado para participar en licitaciones por los siguientes 5 meses."
+        content: "Si un miembro gana una licitación pero no integra el monto ofertado en el plazo estipulado, se aplicará una multa del 2% + IVA (21%) sobre el valor de la oferta. Esta multa se descontará del capital que el miembro reciba en el momento de una futura adjudicación. En caso de que no adjudique a futuro, la multa se retendrá de su liquidación final al darse de baja o subastar su plan. Adicionalmente, quedará inhabilitado para participar en licitaciones por los siguientes 5 meses."
     },
     {
         id: 'late-payment',
@@ -88,7 +91,7 @@ const rules = [
         title: "7. Política de Baja de Plan",
         content: `<p>Un miembro puede solicitar la baja de su plan bajo las siguientes condiciones:</p>
                    <ul class='list-disc pl-6 space-y-3 mt-4'>
-                    <li><b>Planes No Adjudicados:</b> Se puede solicitar la baja en cualquier momento. El capital aportado en concepto de alícuotas puras (la parte de la cuota que va al fondo del grupo) quedará retenido hasta la finalización del plazo original del grupo. Al momento de la devolución, se aplicará un descuento del 5% + IVA sobre dicho capital en concepto de gastos por rescisión de contrato.</li>
+                    <li><b>Planes No Adjudicados:</b> Se puede solicitar la baja en cualquier momento. El capital aportado en concepto de alícuotas puras (la parte de la cuota que va al fondo del grupo) quedará retenido hasta la finalización del plazo original del grupo. Al momento de la devolución, se aplicará un descuento del 5% + IVA (21%) sobre dicho capital en concepto de gastos por rescisión de contrato.</li>
                     <li><b>Planes Adjudicados:</b> Un plan que ya ha sido adjudicado (o está en proceso de ello) <b>no puede darse de baja</b>, ya que el miembro ha recibido o está por recibir el capital del grupo. La única vía de salida para un plan adjudicado es continuar hasta el final o, si no fue adquirido por subasta, venderlo en el mercado secundario.</li>
                    </ul>`
     },
@@ -108,7 +111,7 @@ export default function ReglasPage() {
       />
       <Card>
         <CardContent className="p-6">
-            <Accordion type="single" collapsible className="w-full" defaultValue="item-1">
+            <Accordion type="single" collapsible className="w-full">
                 {rules.map((rule, index) => (
                     <AccordionItem value={`item-${index}`} key={rule.id}>
                         <AccordionTrigger className="font-headline text-lg text-left">{rule.title}</AccordionTrigger>
@@ -119,6 +122,17 @@ export default function ReglasPage() {
                 ))}
             </Accordion>
         </CardContent>
+        <CardFooter className="flex-col items-start gap-4 p-6 bg-muted/50">
+            <h3 className="font-headline text-lg font-semibold">Contrato de Adhesión</h3>
+            <p className="text-sm text-muted-foreground">
+                Al unirte a un grupo, aceptas los términos y condiciones completos de la plataforma. Te recomendamos leer el contrato de adhesión completo para entender tus derechos y obligaciones.
+            </p>
+            <Button asChild>
+                <Link href="/contrato-de-adhesion">
+                    <FileText className="mr-2 h-4 w-4" /> Ver Contrato de Adhesión Completo
+                </Link>
+            </Button>
+        </CardFooter>
       </Card>
     </div>
   );
