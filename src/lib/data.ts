@@ -9,7 +9,7 @@ export function generatePayments(term: number, capital: number, paidCount: numbe
     const alicuota = capital / term;
     return Array.from({ length: term }, (_, i) => {
         const feeNumber = i + 1;
-        const date = format(addMonths(new Date(2024, 0, 15), i), 'dd/MM/yyyy');
+        const date = format(addMonths(new Date(2022, 5, 15), i), 'dd/MM/yyyy'); // Start date pushed back
         const status = i < paidCount ? 'Pagado' : 'Pendiente';
         const gastosAdmin = alicuota * 0.1;
         const seguroVida = (capital - (i * alicuota)) * 0.0009;
@@ -36,32 +36,23 @@ export function generateAdjudicationHistory(startDateStr: string, months: number
     });
 }
 
+
 export function generateGenericPayments(group: Group): FeePayment[] {
     return generatePayments(group.term, group.capital, 0);
 }
 
 const now = new Date();
-const firstOfCurrentMonth = startOfMonth(now);
 const group1StartDate = '01/01/2024';
 const group4StartDate = '15/03/2024';
-const group8StartDate = format(firstOfCurrentMonth, 'dd/MM/yyyy');
+const group8StartDate = '01/06/2022'; // Pushed back 2 years to have 24 months of history
 
 const monthsSinceGroup1Start = differenceInMonths(now, parse(group1StartDate, 'dd/MM/yyyy', new Date())) + 1;
 const monthsSinceGroup4Start = differenceInMonths(now, parse(group4StartDate, 'dd/MM/yyyy', new Date())) + 1;
-let monthsSinceGroup8Start = differenceInMonths(now, parse(group8StartDate, 'dd/MM/yyyy', new Date())) + 1;
-if (monthsSinceGroup8Start <= 0) monthsSinceGroup8Start = 1;
+const group8PaidFees = 24;
 
-
-const group8History: AdjudicationHistory[] = [
-    {
-        month: format(parse(group8StartDate, 'dd/MM/yyyy', new Date()), 'MMMM yyyy', { locale: es }).toLowerCase(),
-        lotteryWinner: 28,
-        lotterySubstitute1: 45,
-        lotterySubstitute2: 12,
-        bidWinner: 5, // The user's orderId
-        bidSubstitute: 33,
-    }
-];
+const group8History = generateAdjudicationHistory(group8StartDate, group8PaidFees);
+// Manually set user as winner in month 1 for consistency
+group8History[0].bidWinner = 5;
 
 export const allGroups: Group[] = [
     { id: 'GR-001', capital: 50000, term: 60, status: 'Activo', statusDate: group1StartDate, members: 120, totalMembers: 120, averageFee: 985.50, adjudicationHistory: generateAdjudicationHistory(group1StartDate, monthsSinceGroup1Start) },
@@ -82,7 +73,7 @@ export const allPlans: { [key: string]: UserPlan } = {
         orderId: 5, 
         groupId: 'GR-008', 
         userId: 'user-123', 
-        payments: generatePayments(30, 30000, monthsSinceGroup8Start),
+        payments: generatePayments(30, 30000, group8PaidFees),
     },
 };
 
@@ -101,6 +92,15 @@ const mockPlansForAuction: UserPlan[] = [
     // Plan NO adjudicado en un grupo Activo
     { orderId: 23, groupId: 'GR-001', userId: 'user-ghi', payments: generatePayments(60, 50000, monthsSinceGroup1Start) },
 ];
+
+// Set adjudication for auction plan to be consistent
+const group1PlanAdjudicationDate = addMonths(parse(group1StartDate, 'dd/MM/yyyy', new Date()), 1);
+mockPlansForAuction[0].adjudicationDate = format(group1PlanAdjudicationDate, 'dd/MM/yyyy');
+const group1HistoryForAuction = allGroups.find(g => g.id === 'GR-001')?.adjudicationHistory;
+if(group1HistoryForAuction && group1HistoryForAuction.length > 1) {
+    group1HistoryForAuction[1].lotteryWinner = 42; // Set plan's orderId as winner
+}
+
 
 export const auctionPlans: AuctionPlan[] = [
     {
