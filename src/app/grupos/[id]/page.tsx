@@ -243,14 +243,21 @@ export default function GroupDetailPage() {
                 <AlertDialogTitle>¿Estás seguro de que quieres subastar tu plan?</AlertDialogTitle>
                 <AlertDialogDescription className="space-y-3">
                    <p>
-                        Tu plan se publicará en el mercado secundario. Al concretarse la venta, del monto final que recibas se liquidarán automáticamente los siguientes conceptos:
+                        Tu plan se publicará en el mercado secundario con un <strong>Precio Base</strong> que la plataforma calcula automáticamente.
                    </p>
-                    <ul className='list-disc pl-5 text-sm space-y-1 text-muted-foreground'>
-                        <li><b>Deudas pendientes:</b> Cuotas vencidas, intereses por mora, etc., para entregar el plan libre de deudas.</li>
-                        <li><b>Comisión por Venta:</b> Se aplicará una comisión del 2% + IVA sobre el valor de la transacción.</li>
+                    <ul className='list-disc pl-5 text-sm space-y-2 text-muted-foreground'>
+                        <li>
+                            <b>Cálculo del Precio Base:</b> Se toma el capital que aportaste en alícuotas puras y se le resta cualquier deuda pendiente (cuotas vencidas, mora, etc.). Esto garantiza que el plan se venda libre de deudas.
+                        </li>
+                        <li>
+                           <b>Punto de Partida:</b> Este precio base es el valor inicial de la subasta, sobre el cual los compradores realizarán sus ofertas.
+                        </li>
+                         <li>
+                            <b>Liquidación Mínima:</b> Si tu plan se vende por el precio base, de ese monto se descontará la <strong>comisión por venta (2% + IVA)</strong>. Recibirás el remanente en tu wallet.
+                        </li>
                     </ul>
                    <p>
-                        Recibirás el monto remanente en tu wallet.
+                        Esta acción es irreversible una vez que se confirma la subasta.
                    </p>
                 </AlertDialogDescription>
             </AlertDialogHeader>
@@ -287,7 +294,7 @@ export default function GroupDetailPage() {
                 <AlertDialogTitle className="flex items-center gap-2"><AlertTriangle className="text-destructive" /> ¿Estás seguro de que quieres dar de baja tu plan?</AlertDialogTitle>
                 <AlertDialogDescription className="space-y-3">
                     <p>
-                        Esta acción es irreversible. El capital que aportaste en alícuotas puras será retenido y se te devolverá al finalizar el plazo original del grupo. En ese momento, se aplicarán los siguientes descuentos:
+                        Esta acción es irreversible. El capital que aportaste en <strong>alícuotas puras</strong> será retenido y se te devolverá al finalizar el plazo original del grupo. En ese momento, se aplicarán los siguientes descuentos:
                     </p>
                      <ul className='list-disc pl-5 text-sm space-y-1 text-muted-foreground'>
                         <li><b>Penalidad por Rescisión:</b> Un 5% + IVA sobre el total de tus alícuotas puras aportadas.</li>
