@@ -241,7 +241,7 @@ export default function GroupDetailPage() {
         <TooltipProvider>
             <Tooltip>
                 <TooltipTrigger asChild>
-                    <div className="ml-auto">
+                    <div className="inline-block">
                         <AlertDialogTrigger asChild>
                             <Button variant="destructive" disabled={!!plan?.adjudicationStatus}>
                                 <MinusCircle className="mr-2 h-4 w-4" /> Dar de Baja
@@ -347,7 +347,7 @@ export default function GroupDetailPage() {
                                 </div>
                             </div>
                         </div>
-                        <div className="border-t pt-4 flex items-center gap-2">
+                        <div className="border-t pt-4 flex flex-wrap items-center gap-2">
                              <AlertDialog>
                                 <TooltipProvider>
                                     <Tooltip>
@@ -493,11 +493,13 @@ export default function GroupDetailPage() {
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
                             </AlertDialog>
-                            {auctionButton}
-                            {cancellationButton}
                             {plan?.adjudicationStatus === 'Pendiente de Garantía' && (
                                 <Button onClick={handleApproveGuarantee} className="bg-green-600 hover:bg-green-700">Aprobar Garantía (Sim)</Button>
                             )}
+                            <div className="flex gap-2 ml-auto">
+                                {auctionButton}
+                                {cancellationButton}
+                            </div>
                         </div>
                     </CardContent>
                 </Card>
