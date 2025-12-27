@@ -193,7 +193,7 @@ export function RegisterForm({ open, onOpenChange }: RegisterFormProps) {
                     control={form.control}
                     name="healthDeclaration"
                     render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                      <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
                         <FormControl>
                           <Checkbox
                             checked={field.value}
@@ -213,7 +213,7 @@ export function RegisterForm({ open, onOpenChange }: RegisterFormProps) {
                     control={form.control}
                     name="fundsOrigin"
                     render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                       <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
                         <FormControl>
                           <Checkbox
                             checked={field.value}
@@ -233,7 +233,7 @@ export function RegisterForm({ open, onOpenChange }: RegisterFormProps) {
                     control={form.control}
                     name="terms"
                     render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                      <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
                         <FormControl>
                           <Checkbox
                             checked={field.value}
