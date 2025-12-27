@@ -1,7 +1,7 @@
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { DollarSign, Cpu, Megaphone, Milestone, Bank, ShieldCheck, Wrench, Code, Network } from "lucide-react";
+import { DollarSign, Cpu, Megaphone, Milestone, Landmark, ShieldCheck, Wrench, Code, Network } from "lucide-react";
 import Link from "next/link";
 
 const financialPoints = [
@@ -11,7 +11,7 @@ const financialPoints = [
         content: "La sostenibilidad de Sinergia Capital no se basa en un futuro incierto, sino en un modelo de negocio operativo. No buscamos financiamiento inicial de los usuarios; la plataforma es un producto funcional. Nuestros ingresos provienen de comisiones transparentes detalladas en la página de Reglas: Gastos Administrativos (10% + IVA sobre la alícuota), Derecho de Suscripción (3% + IVA), y Comisiones de Subasta (2% + IVA por lado). Este flujo de ingresos cubre el desarrollo, mantenimiento, marketing y la operación diaria."
     },
     {
-        icon: Bank,
+        icon: Landmark,
         title: "Modelo de Recaudación y Beneficios",
         content: "No seguimos un modelo de 'Todo o nada' o 'Todo cuenta' porque no somos una campaña de crowdfunding. Somos una plataforma de servicios financieros. El beneficio para nuestros 'ahorristas' (usuarios) no es equity ni un revenue share de Sinergia Capital. El beneficio es el producto en sí: acceso a capital en dólares a tasa 0% para cumplir sus propias metas. Es una herramienta, no una inversión en nuestra empresa."
     },
