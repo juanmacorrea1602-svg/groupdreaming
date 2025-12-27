@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import type { Group, UserPlan, AuctionPlan, User, FeePayment } from './definitions';
@@ -277,16 +278,6 @@ export const userPlans: UserPlan[] = [
         groupId: '2025052200003',
         userId: 'user-1',
         payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200003')!),
-        pendingSubscriptionFee: 0,
-    },
-    {
-        orderId: 151,
-        groupId: '2025052200005',
-        userId: 'user-1',
-        payments: generatePaymentsForPlan(existingGroups.find(g => g.id === '2025052200005')!),
-        adjudicationStatus: 'Adjudicado',
-        adjudicationMethod: 'Licitación',
-        adjudicationDate: '15/03/2023',
         pendingSubscriptionFee: 0,
     },
     {
