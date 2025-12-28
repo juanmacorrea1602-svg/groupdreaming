@@ -38,8 +38,7 @@ export default function SobreNosotrosPage() {
             </section>
 
             <section className="space-y-6 text-lg text-foreground/90 leading-relaxed">
-                <p>Sabemos que el mundo nos ha dicho que para crecer hay que cargar con deudas interminables o esperar toda una vida. En Group Dreaming, venimos a cambiar esa narrativa.</p>
-                <p>Entendemos que un sueño —ya sea la llave de tu primera casa, el motor de tu nuevo auto o la persiana levantada de tu propio negocio— no es solo una meta material. <strong className="text-primary">Es un hito de libertad.</strong></p>
+                <p>En Group Dreaming, creemos que eres el protagonista de tus metas. Entendemos que un sueño —ya sea la llave de tu primera casa, el motor de tu nuevo auto o la persiana levantada de tu propio negocio— no es solo una meta material. <strong className="text-primary">Es un hito de libertad.</strong></p>
                 <p className="font-semibold text-xl">¿Por qué solos, si podemos hacerlo juntos?</p>
                 <p>Nacimos de una idea simple pero poderosa: el capital individual tiene un límite, pero la voluntad colectiva no tiene techo. Somos el puente entre el ahorro inteligente y la realización concreta.</p>
                 <p>En Group Dreaming, administramos mucho más que recursos; <strong className="text-primary">custodiamos la confianza</strong> de quienes decidieron dejar de esperar y empezaron a actuar. Aquí, el éxito de uno impulsa el progreso del otro. No somos un banco frío, somos un sistema vivo, transparente y eficiente diseñado para que el tiempo juegue a tu favor.</p>
