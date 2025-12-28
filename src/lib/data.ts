@@ -33,31 +33,20 @@ export function generateAdjudicationHistory(startDateStr: string, months: number
     const startDate = parse(startDateStr, 'dd/MM/yyyy', new Date());
     if (!isValid(startDate) || months <= 0) return [];
     
-    const adjudicatedMembers = new Set<number>();
     const history: AdjudicationHistory[] = [];
 
     for (let i = 0; i < months; i++) {
         const monthDate = addMonths(startDate, i);
-        const availableMembers = Array.from({ length: totalMembers }, (_, k) => k + 1)
-                                      .filter(memberId => !adjudicatedMembers.has(memberId));
-
-        if (availableMembers.length < 2) break; // Not enough members to pick two distinct winners
-
-        // Helper to pick a random unique member
-        const pickRandom = (from: number[]): number => {
-            const index = Math.floor(Math.random() * from.length);
-            return from.splice(index, 1)[0];
-        };
-
-        const currentAvailable = [...availableMembers];
         
-        const lotteryWinner = pickRandom(currentAvailable);
-        const bidWinner = pickRandom(currentAvailable);
-        
-        // Substitutes are picked from the remaining pool for simplicity in this mock
-        const lotterySubstitute1 = pickRandom(currentAvailable) || lotteryWinner;
-        const lotterySubstitute2 = pickRandom(currentAvailable) || lotteryWinner;
-        const bidSubstitute = pickRandom(currentAvailable) || bidWinner;
+        // Deterministic winners based on month index to prevent hydration errors.
+        const lotteryWinner = (i * 3 + 1) % totalMembers + 1;
+        const bidWinner = (i * 5 + 2) % totalMembers + 1;
+
+        // Ensure substitutes are different from winners and each other for realism, but still deterministic
+        const lotterySubstitute1 = (lotteryWinner + 1) % totalMembers + 1;
+        const lotterySubstitute2 = (lotteryWinner + 2) % totalMembers + 1;
+        const bidSubstitute = (bidWinner + 1) % totalMembers + 1;
+
 
         history.push({
             month: format(monthDate, 'MMMM yyyy', { locale: es }).toLowerCase(),
@@ -67,10 +56,6 @@ export function generateAdjudicationHistory(startDateStr: string, months: number
             bidWinner,
             bidSubstitute,
         });
-
-        // Add main winners to the adjudicated list for next month's exclusion
-        adjudicatedMembers.add(lotteryWinner);
-        adjudicatedMembers.add(bidWinner);
     }
     
     return history;
