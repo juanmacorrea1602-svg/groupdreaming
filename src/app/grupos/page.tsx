@@ -13,62 +13,89 @@ import type { Group } from '@/lib/definitions';
 import { cn } from '@/lib/utils';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { allGroups } from '@/lib/data';
-import { Slider } from '@/components/ui/slider';
-import { formatCurrency } from '@/lib/utils';
-import { Separator } from '@/components/ui/separator';
 import { Checkbox } from '@/components/ui/checkbox';
 
 export type SortKey = 'capital' | 'term' | 'averageFee' | 'progress';
 
 type ViewMode = 'card' | 'list';
 
-const capitalMarks = [5000, 15000, 25000, 35000, 50000];
-const termMarks = [12, 36, 60, 84, 120];
+const capitalRanges = [
+    { value: '5000-10000', label: '$5.000 - $10.000' },
+    { value: '10001-20000', label: '$10.001 - $20.000' },
+    { value: '20001-30000', label: '$20.001 - $30.000' },
+    { value: '30001-40000', label: '$30.001 - $40.000' },
+    { value: '40001-50000', label: '$40.001 - $50.000' },
+];
+
+const termRanges = [
+    { value: '12-24', label: '12 - 24 meses' },
+    { value: '25-48', label: '25 - 48 meses' },
+    { value: '49-72', label: '49 - 72 meses' },
+    { value: '73-96', label: '73 - 96 meses' },
+    { value: '97-120', label: '97 - 120 meses' },
+];
 
 const feeRanges = [
     { value: '0-250', label: 'Hasta $250' },
-    { value: '250-500', label: '$250 - $500' },
-    { value: '500-750', label: '$500 - $750' },
-    { value: '750-1000', label: '$750 - $1,000' },
-    { value: '1000-1500', label: '$1,000 - $1,500' },
+    { value: '251-500', label: '$251 - $500' },
+    { value: '501-750', label: '$501 - $750' },
+    { value: '751-1000', label: '$751 - $1.000' },
+    { value: '1001-1500', label: '$1.001 - $1.500' },
 ];
 
 export default function GruposPage() {
   const [sortKey, setSortKey] = useState<SortKey | null>('progress');
   const [viewMode, setViewMode] = useState<ViewMode>('card');
-  const [capitalRange, setCapitalRange] = useState([5000, 50000]);
-  const [termRange, setTermRange] = useState([12, 120]);
+  const [selectedCapitalRanges, setSelectedCapitalRanges] = useState<string[]>([]);
+  const [selectedTermRanges, setSelectedTermRanges] = useState<string[]>([]);
   const [selectedFeeRanges, setSelectedFeeRanges] = useState<string[]>([]);
 
 
   const handleClearFilters = () => {
     setSortKey('progress');
-    setCapitalRange([5000, 50000]);
-    setTermRange([12, 120]);
+    setSelectedCapitalRanges([]);
+    setSelectedTermRanges([]);
     setSelectedFeeRanges([]);
   };
 
-  const handleFeeRangeChange = (rangeValue: string, checked: boolean | 'indeterminate') => {
+  const handleCheckboxChange = (
+    setter: React.Dispatch<React.SetStateAction<string[]>>,
+    rangeValue: string, 
+    checked: boolean | 'indeterminate'
+  ) => {
       if (checked) {
-          setSelectedFeeRanges(prev => [...prev, rangeValue]);
+          setter(prev => [...prev, rangeValue]);
       } else {
-          setSelectedFeeRanges(prev => prev.filter(r => r !== rangeValue));
+          setter(prev => prev.filter(r => r !== rangeValue));
       }
   }
   
   let filteredGroups: Group[] = allGroups.filter(g => g.status === 'Abierto');
   
   // Apply filters
-    filteredGroups = filteredGroups.filter(g => 
-        g.capital >= capitalRange[0] && g.capital <= capitalRange[1] &&
-        g.term >= termRange[0] && g.term <= termRange[1]
-    );
+    if (selectedCapitalRanges.length > 0) {
+        filteredGroups = filteredGroups.filter(g => 
+            selectedCapitalRanges.some(range => {
+                const [min, max] = range.split('-').map(Number);
+                return g.capital >= min && g.capital <= max;
+            })
+        );
+    }
     
+    if (selectedTermRanges.length > 0) {
+        filteredGroups = filteredGroups.filter(g => 
+            selectedTermRanges.some(range => {
+                const [min, max] = range.split('-').map(Number);
+                return g.term >= min && g.term <= max;
+            })
+        );
+    }
+
     if (selectedFeeRanges.length > 0) {
         filteredGroups = filteredGroups.filter(g => 
             selectedFeeRanges.some(range => {
-                const [minFee, maxFee] = range.split('-').map(Number);
-                return g.averageFee >= minFee && g.averageFee <= maxFee;
+                const [min, max] = range.split('-').map(Number);
+                return g.averageFee >= min && g.averageFee <= max;
             })
         );
     }
@@ -102,54 +129,51 @@ export default function GruposPage() {
           <Button variant="ghost" onClick={handleClearFilters}>Limpiar filtros</Button>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
-            <div className="space-y-4 md:col-span-2">
-                <h3 className="font-semibold mb-2">Capital (USD)</h3>
-                <Slider
-                    min={5000}
-                    max={50000}
-                    step={5000}
-                    value={capitalRange}
-                    onValueChange={setCapitalRange}
-                />
-                <div className="flex justify-between text-xs text-muted-foreground">
-                    {capitalMarks.map(mark => <span key={mark}>{formatCurrency(mark)}</span>)}
-                </div>
-            </div>
-            <div className="space-y-4 md:col-span-2">
-                <h3 className="font-semibold mb-2">Plazo (Meses)</h3>
-                <Slider
-                    min={12}
-                    max={120}
-                    step={12}
-                    value={termRange}
-                    onValueChange={setTermRange}
-                />
-                 <div className="flex justify-between text-xs text-muted-foreground">
-                    {termMarks.map(mark => <span key={mark}>{mark}</span>)}
-                </div>
-            </div>
-
-            <Separator className="col-span-1 md:col-span-2 lg:col-span-4 my-2" />
-
-             <div className="space-y-3 lg:col-span-2">
-              <h3 className="font-semibold">Cuota Promedio (USD)</h3>
-              <div className="flex flex-wrap gap-x-4 gap-y-2">
-                 {feeRanges.map(range => (
+            <div className="space-y-3">
+                <h3 className="font-semibold">Capital (USD)</h3>
+                {capitalRanges.map(range => (
                     <div key={range.value} className="flex items-center space-x-2">
-                      <Checkbox 
-                        id={`fee-${range.value}`} 
-                        checked={selectedFeeRanges.includes(range.value)}
-                        onCheckedChange={(checked) => handleFeeRangeChange(range.value, checked)}
-                      />
-                      <Label htmlFor={`fee-${range.value}`}>{range.label}</Label>
+                        <Checkbox 
+                        id={`capital-${range.value}`} 
+                        checked={selectedCapitalRanges.includes(range.value)}
+                        onCheckedChange={(checked) => handleCheckboxChange(setSelectedCapitalRanges, range.value, checked)}
+                        />
+                        <Label htmlFor={`capital-${range.value}`}>{range.label}</Label>
                     </div>
-                 ))}
-              </div>
-          </div>
+                ))}
+            </div>
 
-           <div className="space-y-3 lg:col-span-2">
+            <div className="space-y-3">
+              <h3 className="font-semibold">Plazo (Meses)</h3>
+               {termRanges.map(range => (
+                    <div key={range.value} className="flex items-center space-x-2">
+                        <Checkbox 
+                        id={`term-${range.value}`} 
+                        checked={selectedTermRanges.includes(range.value)}
+                        onCheckedChange={(checked) => handleCheckboxChange(setSelectedTermRanges, range.value, checked)}
+                        />
+                        <Label htmlFor={`term-${range.value}`}>{range.label}</Label>
+                    </div>
+                ))}
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="font-semibold">Cuota Promedio (USD)</h3>
+              {feeRanges.map(range => (
+                <div key={range.value} className="flex items-center space-x-2">
+                    <Checkbox 
+                    id={`fee-${range.value}`} 
+                    checked={selectedFeeRanges.includes(range.value)}
+                    onCheckedChange={(checked) => handleCheckboxChange(setSelectedFeeRanges, range.value, checked)}
+                    />
+                    <Label htmlFor={`fee-${range.value}`}>{range.label}</Label>
+                </div>
+              ))}
+            </div>
+
+           <div className="space-y-3">
               <h3 className="font-semibold">Ordenar por</h3>
-              <RadioGroup value={sortKey || ''} onValueChange={(value) => setSortKey(value as SortKey)} className="flex flex-wrap gap-x-4 gap-y-2">
+              <RadioGroup value={sortKey || ''} onValueChange={(value) => setSortKey(value as SortKey)} className="flex flex-col space-y-3">
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="progress" id="sort-progress" />
                   <Label htmlFor="sort-progress">Progreso (más avanzados)</Label>
