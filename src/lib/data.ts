@@ -102,19 +102,30 @@ if (groupForPlan1) {
 }
 if (groupForPlan2) groupForPlan2.status = 'Abierto';
 if (groupForPlan3) groupForPlan3.status = 'Abierto';
+
 if (groupForPlan4) {
-    const monthsSinceStart = 24;
-    groupForPlan4.status = 'Activo';
-    groupForPlan4.statusDate = format(subDays(new Date(), 30 * monthsSinceStart), 'dd/MM/yyyy'); 
-    groupForPlan4.adjudicationHistory = generateAdjudicationHistory(groupForPlan4.statusDate, monthsSinceStart);
+    const paidInstallments = 24;
+    groupForPlan4.status = 'Cerrado'; // A plan with all installments paid should be closed
+    groupForPlan4.statusDate = format(subDays(new Date(), 30 * paidInstallments), 'dd/MM/yyyy'); 
+    groupForPlan4.adjudicationHistory = generateAdjudicationHistory(groupForPlan4.statusDate, paidInstallments);
     groupForPlan4.members = groupForPlan4.totalMembers;
 }
+
 
 export const allPlans: { [key: string]: UserPlan } = {};
 if (groupForPlan1) allPlans[groupForPlan1.id] = { orderId: 15, groupId: groupForPlan1.id, userId: 'user-123', payments: generatePayments(groupForPlan1.term, groupForPlan1.capital, 0) };
 if (groupForPlan2) allPlans[groupForPlan2.id] = { orderId: 21, groupId: groupForPlan2.id, userId: 'user-123', payments: generatePayments(groupForPlan2.term, groupForPlan2.capital, 0) };
 if (groupForPlan3) allPlans[groupForPlan3.id] = { orderId: 7, groupId: groupForPlan3.id, userId: 'user-123', payments: generatePayments(groupForPlan3.term, groupForPlan3.capital, 0) };
-if (groupForPlan4) allPlans[groupForPlan4.id] = { orderId: 5, groupId: groupForPlan4.id, userId: 'user-123', payments: generatePayments(groupForPlan4.term, groupForPlan4.capital, 24) };
+if (groupForPlan4) {
+    const paidInstallments = 24;
+    const planPayments = generatePayments(groupForPlan4.term, groupForPlan4.capital, paidInstallments);
+    allPlans[groupForPlan4.id] = { 
+        orderId: 5, 
+        groupId: groupForPlan4.id, 
+        userId: 'user-123', 
+        payments: planPayments,
+    };
+}
 
 
 export const mockUsers: User[] = [
