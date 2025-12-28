@@ -16,7 +16,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
-import { signUpWithEmail } from '@/firebase/auth/mutations';
+import { signUp } from '@/lib/auth';
 
 const formSchema = z.object({
   fullName: z.string().min(3, 'El nombre es requerido'),
@@ -42,13 +42,15 @@ export function RegisterForm() {
 
   const onSubmit = async (data: RegisterFormValues) => {
     try {
-      await signUpWithEmail(data.email, data.password, data.fullName);
+      // Simulate signup
+      signUp({ email: data.email, name: data.fullName });
       toast({
           title: "¡Registro exitoso!",
           description: "Tu cuenta ha sido creada y has iniciado sesión."
       });
       router.push('/mis-grupos');
-      router.refresh();
+      // We need to refresh the page for the layout to update based on the new auth state
+      window.location.href = '/mis-grupos';
     } catch (error: any) {
        toast({
         variant: "destructive",

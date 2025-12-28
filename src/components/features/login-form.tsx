@@ -16,7 +16,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
-import { signInWithEmail } from '@/firebase/auth/mutations';
+import { signIn } from '@/lib/auth';
 
 const formSchema = z.object({
   email: z.string().email('Email inválido'),
@@ -39,13 +39,18 @@ export function LoginForm() {
 
   const onSubmit = async (data: LoginFormValues) => {
     try {
-      await signInWithEmail(data.email, data.password);
+      // Simulate login
+      signIn({
+        email: data.email,
+        name: 'Usuario de Ejemplo',
+      });
       toast({
           title: "¡Bienvenido de nuevo!",
           description: "Has iniciado sesión correctamente.",
       })
       router.push('/mis-grupos');
-      router.refresh();
+      // We need to refresh the page for the layout to update based on the new auth state
+      window.location.href = '/mis-grupos';
     } catch (error: any) {
       toast({
         variant: "destructive",

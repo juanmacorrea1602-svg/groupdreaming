@@ -7,8 +7,7 @@ import AppSidebar from '@/components/layout/app-sidebar';
 import Header from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider } from '@/components/ui/sidebar';
-import { useUser } from '@/firebase';
-import { FirebaseClientProvider } from '@/firebase';
+import { useUser } from '@/hooks/use-user';
 
 export default function RootLayout({
   children,
@@ -29,7 +28,6 @@ export default function RootLayout({
         <title>Group Dreaming</title>
       </head>
       <body className="font-body antialiased bg-background">
-        <FirebaseClientProvider>
           <SidebarProvider>
             <div className="flex min-h-screen">
               {isAuthenticated && <AppSidebar />}
@@ -42,7 +40,6 @@ export default function RootLayout({
             </div>
             <Toaster />
           </SidebarProvider>
-        </FirebaseClientProvider>
       </body>
     </html>
   );

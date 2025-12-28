@@ -2,7 +2,7 @@
 'use client';
 
 import { useToast } from '@/hooks/use-toast';
-import { signOutUser } from '@/firebase/auth/mutations';
+import { signOut } from '@/lib/auth';
 import { useRouter } from 'next/navigation';
 
 export function useLogout() {
@@ -11,9 +11,10 @@ export function useLogout() {
 
   const handleLogout = async () => {
     try {
-      await signOutUser();
-      router.push('/sobre-nosotros');
-      // No need to call router.refresh() here, the auth state listener will do the work.
+      signOut();
+      router.push('/login');
+      // We need to refresh the page for the layout to update based on the new auth state
+      window.location.href = '/login';
       toast({
         title: 'Has cerrado sesión',
         description: 'Vuelve pronto.',
