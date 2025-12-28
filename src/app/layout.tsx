@@ -2,14 +2,13 @@
 'use client';
 
 import * as React from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import './globals.css';
 import AppSidebar from '@/components/layout/app-sidebar';
 import Header from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { useUser } from '@/hooks/use-user';
-import { hasBetaAccess } from '@/lib/beta-access';
 
 export default function RootLayout({
   children,
@@ -17,31 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const { isAuthenticated } = useUser();
-  const router = useRouter();
   const pathname = usePathname();
-  const [isVerified, setIsVerified] = React.useState(false);
-
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const hasAccess = hasBetaAccess();
-      if (!hasAccess && pathname !== '/acceso-beta') {
-        router.replace('/acceso-beta');
-      } else {
-        setIsVerified(true);
-      }
-    }
-  }, [pathname, router]);
-
-  // If not verified, show a loading state or nothing to prevent content flashing
-  if (!isVerified && pathname !== '/acceso-beta') {
-    return (
-       <html lang="es">
-        <body>
-          {/* You can add a loading spinner here */}
-        </body>
-      </html>
-    );
-  }
   
   return (
     <html lang="es">
