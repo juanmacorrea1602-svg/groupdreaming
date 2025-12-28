@@ -43,7 +43,14 @@ export default function SobreNosotrosPage() {
                 <p>Nacimos de una idea simple pero poderosa: el capital individual tiene un límite, pero la voluntad colectiva no tiene techo. Somos el puente entre el ahorro inteligente y la realización concreta.</p>
                 <p>En Group Dreaming, administramos mucho más que recursos; <strong className="text-primary">custodiamos la confianza</strong> de quienes decidieron dejar de esperar y empezaron a actuar. Aquí, el éxito de uno impulsa el progreso del otro. No somos un banco frío, somos un sistema vivo, transparente y eficiente diseñado para que el tiempo juegue a tu favor.</p>
                 <p>Nuestra promesa es clara: <strong className="text-primary">Tú pones la visión, nosotros ponemos la estructura.</strong> Sin barreras invisibles, con cuentas claras y con el respaldo de una comunidad que avanza en la misma dirección.</p>
-                <p>El primer paso es el más poderoso. Al suscribirte a un plan, no solo te unes a un grupo; estás activando un compromiso contigo mismo. Estás transformando una idea lejana en un proyecto en marcha. Porque cuando los sueños se planifican, se financian y se comparten, dejan de ser sueños para convertirse en tu nueva realidad.</p>
+            </section>
+
+            <section>
+                <Card className="bg-card border shadow-sm">
+                    <CardContent className="p-8 text-lg text-center">
+                         <p>El primer paso es el más poderoso. Al suscribirte a un plan, no solo te unes a un grupo; estás activando un compromiso contigo mismo. Estás transformando una idea lejana en un proyecto en marcha. Porque cuando los sueños se planifican, se financian y se comparten, dejan de ser sueños para convertirse en tu nueva realidad.</p>
+                    </CardContent>
+                </Card>
             </section>
             
             <section className="text-center bg-primary/5 border border-primary/10 rounded-lg py-12">
