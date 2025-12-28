@@ -10,18 +10,18 @@ export { FirebaseClientProvider } from './client-provider';
 export { useUser } from './auth/use-user';
 
 
-let app: FirebaseApp;
-let auth: Auth;
-let firestore: Firestore;
+let app: FirebaseApp | undefined;
+let auth: Auth | undefined;
+let firestore: Firestore | undefined;
 
 // Initializes Firebase and returns the instances.
 // This function ensures that Firebase is initialized only once.
 export function initializeFirebase() {
-  if (!getApps().length) {
+  if (typeof window !== 'undefined' && !getApps().length) {
     app = initializeApp(firebaseConfig);
     auth = getAuth(app);
     firestore = getFirestore(app);
-  } else {
+  } else if(getApps().length > 0) {
     app = getApps()[0];
     auth = getAuth(app);
     firestore = getFirestore(app);
@@ -33,6 +33,8 @@ export function initializeFirebase() {
 // This is useful for accessing Firebase outside of React components.
 export function getFirebase() {
   if (!app) {
+    // If Firebase is not initialized, initialize it.
+    // This is a fallback for cases where getFirebase is called before the provider has mounted.
     return initializeFirebase();
   }
   return { app, auth, firestore };

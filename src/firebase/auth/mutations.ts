@@ -41,6 +41,7 @@ export const signUpWithEmail = async (email: string, password: string, displayNa
     // This is a separate operation. Do not await, use catch for error handling.
     setDoc(userProfileRef, userProfileData)
       .catch(async (serverError) => {
+        console.error("Firestore setDoc error:", serverError);
         const permissionError = new FirestorePermissionError({
           path: userProfileRef.path,
           operation: 'create',
@@ -51,6 +52,7 @@ export const signUpWithEmail = async (email: string, password: string, displayNa
 
     return userCredential;
   } catch (error: any) {
+    console.error(error);
     // Map Firebase error codes to user-friendly messages
     switch (error.code) {
       case 'auth/email-already-in-use':
@@ -75,6 +77,7 @@ export const signInWithEmail = async (email: string, password: string) => {
   try {
     return await signInWithEmailAndPassword(auth, email, password);
   } catch (error: any) {
+    console.error(error);
     // Map Firebase error codes to user-friendly messages
     switch (error.code) {
       case 'auth/user-not-found':
