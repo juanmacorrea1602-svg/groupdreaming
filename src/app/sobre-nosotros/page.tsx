@@ -1,7 +1,7 @@
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, Target, Shield, Heart, TrendingUp, Handshake, PercentCircle } from 'lucide-react';
+import { Users, Handshake, PercentCircle } from 'lucide-react';
 import Image from "next/image";
 
 const teamMembers = [
@@ -27,13 +27,13 @@ const superpowers = [
     },
     {
         icon: PercentCircle,
-        title: "Costo Cero, Beneficio Infinito",
-        content: "Olvídate de la burocracia y los intereses bancarios. Nuestro modelo funciona con una Tasa 0% de interés. Solo existen costos operativos transparentes para mantener la plataforma. Tu dinero trabaja para tu sueño, no para el banco."
+        title: "Un Modelo Justo y Transparente",
+        content: "Olvídate de la burocracia y los intereses bancarios. Nuestro modelo no cobra intereses como un banco. Solo existen costos operativos transparentes para mantener la plataforma. Tu dinero trabaja para tu sueño."
     },
     {
         icon: Handshake,
-        title: "Transparencia y Garantía",
-        content: "La confianza es nuestro mayor activo. El sistema está diseñado para ser 100% transparente y, mediante recursos legales y contractuales, garantizamos el cumplimiento de cada miembro. Aquí, el éxito de uno impulsa el de todos."
+        title: "Garantía y Confianza",
+        content: "El sistema está diseñado para ser 100% transparente y, mediante recursos legales, garantizamos el cumplimiento de cada miembro. Aquí, el éxito de uno impulsa el de todos."
     }
 ]
 
@@ -58,7 +58,7 @@ export default function SobreNosotrosPage() {
             <section className="space-y-6 text-lg text-foreground/90 leading-relaxed">
                 <p>En Group Dreaming, creemos que eres el protagonista de tus metas. Entendemos que un sueño —ya sea la llave de tu primera casa, el motor de tu nuevo auto o la persiana levantada de tu propio negocio— no es solo una meta material. <strong className="text-primary">Es un hito de libertad.</strong></p>
                 
-                <p>¿Por qué solos, si podemos hacerlo juntos? Nacimos de una idea simple pero poderosa: el capital individual tiene un límite, pero la voluntad colectiva no tiene techo. Somos el puente entre el ahorro inteligente y la realización concreta.</p>
+                <p>Nacimos de una idea simple pero poderosa: el capital individual tiene un límite, pero la voluntad colectiva no tiene techo. Somos el puente entre el ahorro inteligente y la realización concreta.</p>
 
                 <p>Aquí, administramos mucho más que recursos; <strong className="text-primary">custodiamos la confianza</strong> de quienes decidieron dejar de esperar y empezaron a actuar. No somos un banco frío, somos un sistema vivo, transparente y eficiente diseñado para que el tiempo juegue a tu favor. Nuestra promesa es clara: <strong className="text-primary">Tú pones la visión, nosotros ponemos la estructura.</strong></p>
             </section>
