@@ -99,13 +99,16 @@ function generatePredefinedGroups(): Group[] {
 
             if (averageFee < 1500) {
                 const totalMembers = term * 2;
+                // Deterministic member count to avoid hydration errors.
+                const members = Math.floor(((capital / 1000) * (term / 12)) % (totalMembers * 0.3));
+
                 groups.push({
                     id: `GR-${String(groupCounter++).padStart(3, '0')}`,
                     capital,
                     term,
                     status: 'Abierto',
                     statusDate: format(new Date(), 'dd/MM/yyyy'),
-                    members: Math.floor(Math.random() * (totalMembers * 0.3)), // Random progress for open groups
+                    members: members,
                     totalMembers,
                     averageFee,
                 });
@@ -281,18 +284,16 @@ if (groupForAuction3) {
 
 
 const generateTransactions = (): Transaction[] => {
-    let balance = 0; // Start with 0 balance
+    let balance = 35000; // Start with a positive balance
     const today = new Date();
     const transactions: Transaction[] = [];
 
     // Initial deposit
-    const initialDeposit = 35000;
-    balance += initialDeposit;
     transactions.push({
         id: 'tx-init',
         date: format(subDays(today, 30 * 24), 'dd/MM/yyyy'),
         type: 'Depósito',
-        amount: initialDeposit,
+        amount: 35000,
         description: 'Depósito inicial'
     });
 
@@ -329,9 +330,12 @@ const generateTransactions = (): Transaction[] => {
     if (myActiveGroup) {
         const plan = allPlans[myActiveGroup.id];
         if (plan) {
+            // Find fees that are not pending
             const feesToProcess = plan.payments.filter(p => p.status !== 'Pendiente');
+            
             for (const fee of feesToProcess) {
                 if (balance >= fee.total) {
+                    // If there is enough balance, pay the fee
                     balance -= fee.total;
                     transactions.push({
                         id: `tx-fee-active-${fee.feeNumber}`,
@@ -341,9 +345,9 @@ const generateTransactions = (): Transaction[] => {
                         description: `Cuota #${fee.feeNumber} - Grupo ${myActiveGroup.id}`
                     });
                 } else {
-                    // Not enough balance, simulate a deposit to cover it
-                    const needed = fee.total - balance;
-                    const depositAmount = Math.ceil(needed / 100) * 100; // Round up to nearest 100
+                    // Not enough balance, mark fee as overdue and simulate a deposit later
+                    fee.status = 'Vencido'; 
+                    const depositAmount = 5000;
                     balance += depositAmount;
                     transactions.push({
                         id: `tx-dep-${fee.feeNumber}`,
@@ -351,16 +355,6 @@ const generateTransactions = (): Transaction[] => {
                         type: 'Depósito',
                         amount: depositAmount,
                         description: 'Depósito para cubrir cuota'
-                    });
-                    
-                    // Now pay the fee
-                    balance -= fee.total;
-                    transactions.push({
-                        id: `tx-fee-active-${fee.feeNumber}`,
-                        date: fee.date,
-                        type: 'Pago de Cuota',
-                        amount: -fee.total,
-                        description: `Cuota #${fee.feeNumber} - Grupo ${myActiveGroup.id}`
                     });
                 }
             }
