@@ -16,6 +16,7 @@ import { allGroups } from '@/lib/data';
 import { Slider } from '@/components/ui/slider';
 import { formatCurrency } from '@/lib/utils';
 import { Separator } from '@/components/ui/separator';
+import { Checkbox } from '@/components/ui/checkbox';
 
 export type SortKey = 'capital' | 'term' | 'averageFee' | 'progress';
 
@@ -37,15 +38,23 @@ export default function GruposPage() {
   const [viewMode, setViewMode] = useState<ViewMode>('card');
   const [capitalRange, setCapitalRange] = useState([5000, 50000]);
   const [termRange, setTermRange] = useState([12, 120]);
-  const [feeRange, setFeeRange] = useState<string | null>(null);
+  const [selectedFeeRanges, setSelectedFeeRanges] = useState<string[]>([]);
 
 
   const handleClearFilters = () => {
     setSortKey('progress');
     setCapitalRange([5000, 50000]);
     setTermRange([12, 120]);
-    setFeeRange(null);
+    setSelectedFeeRanges([]);
   };
+
+  const handleFeeRangeChange = (rangeValue: string, checked: boolean | 'indeterminate') => {
+      if (checked) {
+          setSelectedFeeRanges(prev => [...prev, rangeValue]);
+      } else {
+          setSelectedFeeRanges(prev => prev.filter(r => r !== rangeValue));
+      }
+  }
   
   let filteredGroups: Group[] = allGroups.filter(g => g.status === 'Abierto');
   
@@ -55,10 +64,12 @@ export default function GruposPage() {
         g.term >= termRange[0] && g.term <= termRange[1]
     );
     
-    if (feeRange) {
-        const [minFee, maxFee] = feeRange.split('-').map(Number);
+    if (selectedFeeRanges.length > 0) {
         filteredGroups = filteredGroups.filter(g => 
-            g.averageFee >= minFee && g.averageFee <= maxFee
+            selectedFeeRanges.some(range => {
+                const [minFee, maxFee] = range.split('-').map(Number);
+                return g.averageFee >= minFee && g.averageFee <= maxFee;
+            })
         );
     }
 
@@ -122,14 +133,18 @@ export default function GruposPage() {
 
              <div className="space-y-3 lg:col-span-2">
               <h3 className="font-semibold">Cuota Promedio (USD)</h3>
-              <RadioGroup value={feeRange || ''} onValueChange={(value) => setFeeRange(value === feeRange ? null : value)} className="flex flex-wrap gap-x-4 gap-y-2">
+              <div className="flex flex-wrap gap-x-4 gap-y-2">
                  {feeRanges.map(range => (
                     <div key={range.value} className="flex items-center space-x-2">
-                      <RadioGroupItem value={range.value} id={`fee-${range.value}`} />
+                      <Checkbox 
+                        id={`fee-${range.value}`} 
+                        checked={selectedFeeRanges.includes(range.value)}
+                        onCheckedChange={(checked) => handleFeeRangeChange(range.value, checked)}
+                      />
                       <Label htmlFor={`fee-${range.value}`}>{range.label}</Label>
                     </div>
                  ))}
-              </RadioGroup>
+              </div>
           </div>
 
            <div className="space-y-3 lg:col-span-2">
