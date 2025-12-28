@@ -11,4 +11,3 @@ export const firebaseConfig: FirebaseOptions = {
   messagingSenderId: "101010101010",
   appId: "1:101010101010:web:a1b2c3d4e5f6a7b8c9d0e1",
 };
-
