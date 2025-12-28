@@ -3,13 +3,12 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
-  experimental: {
-    allowedDevOrigins: [
-        "*.cluster-ocv3ypmyqfbqysslgd7zlhmxek.cloudworkstations.dev",
-        "*.web.app",
-        "*.firebaseapp.com"
-    ]
-  },
+  experimental: {},
+  allowedDevOrigins: [
+      "*.cluster-ocv3ypmyqfbqysslgd7zlhmxek.cloudworkstations.dev",
+      "*.web.app",
+      "*.firebaseapp.com"
+  ],
   typescript: {
     ignoreBuildErrors: true,
   },
