@@ -1,7 +1,7 @@
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, Handshake, PercentCircle } from 'lucide-react';
+import { Users, Handshake, PercentCircle, Shuffle } from 'lucide-react';
 import Image from "next/image";
 
 const teamMembers = [
@@ -23,7 +23,7 @@ const superpowers = [
     {
         icon: Users,
         title: "Tu Comunidad, Tu Motor",
-        content: "Nuestra plataforma une a cientos de 'Dreamers' con metas similares, permitiendo que los grupos de financiamiento se completen más rápido que nunca. ¿Por qué esperar, si juntos podemos acelerar el proceso?"
+        content: "A diferencia de un plan tradicional que llena grupos de forma lenta, usamos la tecnología para unir a Dreamers de todas partes, completando grupos mucho más rápido. Porque juntos, el camino es más corto."
     },
     {
         icon: PercentCircle,
@@ -31,9 +31,9 @@ const superpowers = [
         content: "Olvídate de la burocracia y los intereses bancarios. Nuestro modelo no cobra intereses como un banco. Solo existen costos operativos transparentes para mantener la plataforma. Tu dinero trabaja para tu sueño."
     },
     {
-        icon: Handshake,
-        title: "Garantía y Confianza",
-        content: "El sistema está diseñado para ser 100% transparente y, mediante recursos legales, garantizamos el cumplimiento de cada miembro. Aquí, el éxito de uno impulsa el de todos."
+        icon: Shuffle,
+        title: "Flexibilidad y Control Real",
+        content: "Un plan convencional te penaliza si necesitas salir. Aquí tienes una salida inteligente: nuestro mercado secundario (subastas), que te da una liquidez y un control que los sistemas rígidos no ofrecen."
     }
 ]
 
