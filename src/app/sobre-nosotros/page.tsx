@@ -25,51 +25,30 @@ export default function SobreNosotrosPage() {
         <div className="container mx-auto px-0 max-w-4xl space-y-16">
             <section className="text-center">
                 <PageHeader
-                    title="Nuestra Misión: Tu Capital, a Tu Manera"
-                    description="Group Dreaming nació de una idea simple: el acceso a capital para tus proyectos no debería ser un privilegio, sino una posibilidad al alcance de todos. Cansados de las barreras, las altas tasas y la burocracia del sistema financiero tradicional, decidimos crear una alternativa."
+                    title="Manifiesto Group Dreaming"
+                    description="El Poder de Soñar en Conjunto"
                 />
-                <div className="relative aspect-[2/1] max-w-3xl mx-auto rounded-lg overflow-hidden shadow-xl">
-                    <Image
-                        src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=2070&auto=format&fit=crop"
-                        alt="Equipo colaborando"
-                        fill
-                        className="object-cover"
-                    />
-                </div>
+                 <Card className="mt-8 overflow-hidden">
+                    <CardContent className="p-8 md:p-12 bg-card">
+                        <blockquote className="text-xl md:text-2xl font-semibold leading-snug text-foreground italic border-l-4 border-primary pl-6">
+                        No creemos en los imposibles, creemos en los procesos.
+                        </blockquote>
+                    </CardContent>
+                </Card>
             </section>
 
-            <section>
-                <h2 className="text-3xl font-headline font-bold text-center text-foreground mb-12">¿Qué Nos Impulsa?</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-                    <div className="flex flex-col items-center space-y-3">
-                        <div className="bg-primary/10 p-4 rounded-full">
-                            <Users className="h-8 w-8 text-primary" />
-                        </div>
-                        <h3 className="font-bold text-lg">Comunidad</h3>
-                        <p className="text-muted-foreground text-sm">Creemos en el poder de la colaboración. Juntos, logramos lo que individualmente parece imposible.</p>
-                    </div>
-                     <div className="flex flex-col items-center space-y-3">
-                        <div className="bg-primary/10 p-4 rounded-full">
-                            <Target className="h-8 w-8 text-primary" />
-                        </div>
-                        <h3 className="font-bold text-lg">Flexibilidad</h3>
-                        <p className="text-muted-foreground text-sm">Ofrecemos un sistema con múltiples vías de salida y adjudicación, adaptado a tus necesidades cambiantes.</p>
-                    </div>
-                     <div className="flex flex-col items-center space-y-3">
-                        <div className="bg-primary/10 p-4 rounded-full">
-                            <Shield className="h-8 w-8 text-primary" />
-                        </div>
-                        <h3 className="font-bold text-lg">Transparencia</h3>
-                        <p className="text-muted-foreground text-sm">Reglas claras y sin letra chica. Sabes exactamente cómo funciona el sistema desde el primer día.</p>
-                    </div>
-                     <div className="flex flex-col items-center space-y-3">
-                        <div className="bg-primary/10 p-4 rounded-full">
-                            <Heart className="h-8 w-8 text-primary" />
-                        </div>
-                        <h3 className="font-bold text-lg">Confianza</h3>
-                        <p className="text-muted-foreground text-sm">Construimos una plataforma segura, basada en la confianza mutua y la tecnología para garantizarla.</p>
-                    </div>
-                </div>
+            <section className="space-y-6 text-lg text-foreground/90 leading-relaxed">
+                <p>Sabemos que el mundo nos ha dicho que para crecer hay que cargar con deudas interminables o esperar toda una vida. En Group Dreaming, venimos a cambiar esa narrativa.</p>
+                <p>Entendemos que un sueño —ya sea la llave de tu primera casa, el motor de tu nuevo auto o la persiana levantada de tu propio negocio— no es solo una meta material. <strong className="text-primary">Es un hito de libertad.</strong></p>
+                <p className="font-semibold text-xl">¿Por qué solos, si podemos hacerlo juntos?</p>
+                <p>Nacimos de una idea simple pero poderosa: el capital individual tiene un límite, pero la voluntad colectiva no tiene techo. Somos el puente entre el ahorro inteligente y la realización concreta.</p>
+                <p>En Group Dreaming, administramos mucho más que recursos; <strong className="text-primary">custodiamos la confianza</strong> de quienes decidieron dejar de esperar y empezaron a actuar. Aquí, el éxito de uno impulsa el progreso del otro. No somos un banco frío, somos un sistema vivo, transparente y eficiente diseñado para que el tiempo juegue a tu favor.</p>
+                <p>Nuestra promesa es clara: <strong className="text-primary">Tú pones la visión, nosotros ponemos la estructura.</strong> Sin barreras invisibles, con cuentas claras y con el respaldo de una comunidad que avanza en la misma dirección.</p>
+                <p>Porque cuando los sueños se planifican, se financian y se comparten, dejan de ser sueños para convertirse en tu nueva realidad.</p>
+            </section>
+            
+            <section className="text-center bg-primary/5 border border-primary/10 rounded-lg py-12">
+                 <h3 className="text-3xl font-headline font-bold text-primary">Group Dreaming: Juntos, el camino es más corto.</h3>
             </section>
 
             <section>

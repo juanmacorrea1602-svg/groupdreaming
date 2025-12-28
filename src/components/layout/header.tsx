@@ -60,6 +60,9 @@ export default function Header() {
           <Button variant="ghost" asChild className="hidden md:inline-flex">
             <Link href="/reglas">Reglas</Link>
           </Button>
+           <Button variant="ghost" asChild className="hidden md:inline-flex">
+            <Link href="/sobre-nosotros">Sobre Nosotros</Link>
+          </Button>
           <Button asChild>
             <Link href="/login">Acceder</Link>
           </Button>
