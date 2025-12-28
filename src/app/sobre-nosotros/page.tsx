@@ -1,9 +1,8 @@
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, Handshake, PercentCircle, CheckCircle, XCircle } from 'lucide-react';
+import { Users, Handshake, PercentCircle } from 'lucide-react';
 import Image from "next/image";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 const teamMembers = [
     {
@@ -37,44 +36,6 @@ const superpowers = [
         content: "El sistema está diseñado para ser 100% transparente y, mediante recursos legales, garantizamos el cumplimiento de cada miembro. Aquí, el éxito de uno impulsa el de todos."
     }
 ]
-
-const comparisonData = [
-    {
-        feature: "Tasa de Interés",
-        groupDreaming: { text: "0% (Tasa Cero)", icon: CheckCircle, class: "text-green-600" },
-        bankLoan: { text: "Variable / Alta", icon: XCircle, class: "text-red-600" },
-        savingsPlan: { text: "No aplica (cuota ajustada)", icon: XCircle, class: "text-amber-600" },
-        personalSavings: { text: "No aplica", icon: CheckCircle, class: "text-green-600" },
-    },
-    {
-        feature: "Costos",
-        groupDreaming: { text: "Administrativos, transparentes y bajos", icon: CheckCircle, class: "text-green-600" },
-        bankLoan: { text: "Intereses, seguros, comisiones", icon: XCircle, class: "text-red-600" },
-        savingsPlan: { text: "Administrativos, derecho de suscripción, seguros", icon: XCircle, class: "text-amber-600" },
-        personalSavings: { text: "Ninguno", icon: CheckCircle, class: "text-green-600" },
-    },
-    {
-        feature: "Flexibilidad (Salida)",
-        groupDreaming: { text: "Sí, a través de subasta en mercado secundario", icon: CheckCircle, class: "text-green-600" },
-        bankLoan: { text: "No, el compromiso es total", icon: XCircle, class: "text-red-600" },
-        savingsPlan: { text: "Limitada y con altas penalidades", icon: XCircle, class: "text-red-600" },
-        personalSavings: { text: "Total", icon: CheckCircle, class: "text-green-600" },
-    },
-     {
-        feature: "Accesibilidad",
-        groupDreaming: { text: "Requisitos mínimos, sin historial crediticio", icon: CheckCircle, class: "text-green-600" },
-        bankLoan: { text: "Muy estricta, requiere historial crediticio", icon: XCircle, class: "text-red-600" },
-        savingsPlan: { text: "Accesible pero con plazos largos de espera", icon: XCircle, class: "text-amber-600" },
-        personalSavings: { text: "Depende de la capacidad de ahorro", icon: CheckCircle, class: "text-green-600" },
-    },
-    {
-        feature: "Protección vs. Inflación",
-        groupDreaming: { text: "Alta (Capital en USD)", icon: CheckCircle, class: "text-green-600" },
-        bankLoan: { text: "Nula o negativa (la deuda se mantiene)", icon: XCircle, class: "text-red-600" },
-        savingsPlan: { text: "Media (el valor del bien se ajusta, pero la cuota también)", icon: XCircle, class: "text-amber-600" },
-        personalSavings: { text: "Baja (el dinero pierde valor si no se invierte)", icon: XCircle, class: "text-red-600" },
-    },
-];
 
 
 export default function SobreNosotrosPage() {
@@ -119,56 +80,6 @@ export default function SobreNosotrosPage() {
                         </Card>
                     ))}
                 </div>
-            </section>
-
-             <section>
-                <h2 className="text-3xl font-headline font-bold text-center text-foreground mb-10">¿Por Qué Group Dreaming es Diferente?</h2>
-                <Card>
-                    <CardContent className="p-0">
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead className="w-[180px]">Característica</TableHead>
-                                    <TableHead className="text-center bg-primary/10">Group Dreaming</TableHead>
-                                    <TableHead className="text-center">Préstamo Bancario</TableHead>
-                                    <TableHead className="text-center">Plan de Ahorro</TableHead>
-                                    <TableHead className="text-center">Ahorro Personal</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {comparisonData.map((item) => (
-                                    <TableRow key={item.feature}>
-                                        <TableCell className="font-semibold">{item.feature}</TableCell>
-                                        <TableCell className="text-center bg-primary/5">
-                                            <div className="flex items-center justify-center gap-2 font-medium">
-                                                <item.groupDreaming.icon className={`h-5 w-5 ${item.groupDreaming.class}`} />
-                                                <span>{item.groupDreaming.text}</span>
-                                            </div>
-                                        </TableCell>
-                                        <TableCell className="text-center">
-                                             <div className="flex items-center justify-center gap-2 text-muted-foreground">
-                                                <item.bankLoan.icon className={`h-5 w-5 ${item.bankLoan.class}`} />
-                                                <span>{item.bankLoan.text}</span>
-                                            </div>
-                                        </TableCell>
-                                        <TableCell className="text-center">
-                                             <div className="flex items-center justify-center gap-2 text-muted-foreground">
-                                                <item.savingsPlan.icon className={`h-5 w-5 ${item.savingsPlan.class}`} />
-                                                <span>{item.savingsPlan.text}</span>
-                                            </div>
-                                        </TableCell>
-                                        <TableCell className="text-center">
-                                            <div className="flex items-center justify-center gap-2 text-muted-foreground">
-                                                <item.personalSavings.icon className={`h-5 w-5 ${item.personalSavings.class}`} />
-                                                <span>{item.personalSavings.text}</span>
-                                            </div>
-                                        </TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </CardContent>
-                </Card>
             </section>
 
             <section>
