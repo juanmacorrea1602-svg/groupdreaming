@@ -5,13 +5,19 @@ import { es } from 'date-fns/locale';
 
 // MOCK DATA GENERATION
 
-export function generatePayments(term: number, capital: number, paidCount: number): FeePayment[] {
+export function generatePayments(term: number, capital: number, paidCount: number, overdueCount: number = 0): FeePayment[] {
     const alicuota = capital / term;
     return Array.from({ length: term }, (_, i) => {
         const feeNumber = i + 1;
-        const date = format(addMonths(startOfMonth(new Date()), i - paidCount + 1), 'dd/MM/yyyy');
-        const status = i < paidCount ? 'Pagado' : 'Pendiente';
+        const date = format(addMonths(startOfMonth(new Date()), i - paidCount - overdueCount + 1), 'dd/MM/yyyy');
         
+        let status: FeePayment['status'] = 'Pendiente';
+        if (i < paidCount) {
+            status = 'Pagado';
+        } else if (i < paidCount + overdueCount) {
+            status = 'Vencido';
+        }
+
         // Simplified fee calculation for this mock.
         const gastosAdmin = alicuota * 0.1;
         const seguroVida = (capital - (i * alicuota)) * 0.0009;
@@ -157,18 +163,19 @@ if (myCompletedPlanGroup) {
 // 3. An active group for the user, with some progress.
 const myActiveGroup = allGroups.find(g => g.capital === 50000 && g.term === 60);
 if (myActiveGroup) {
-    const paidInstallments = 5;
+    const paidInstallments = 4; // 4 paid, 1 overdue
+    const overdueInstallments = 1;
     myActiveGroup.status = 'Activo';
     myActiveGroup.members = myActiveGroup.totalMembers;
-    const groupStartDate = startOfMonth(addMonths(new Date(), -paidInstallments));
+    const groupStartDate = startOfMonth(addMonths(new Date(), - (paidInstallments + overdueInstallments)));
     myActiveGroup.statusDate = format(groupStartDate, 'dd/MM/yyyy');
-    myActiveGroup.adjudicationHistory = generateAdjudicationHistory(myActiveGroup.statusDate, paidInstallments, myActiveGroup.totalMembers);
+    myActiveGroup.adjudicationHistory = generateAdjudicationHistory(myActiveGroup.statusDate, paidInstallments + overdueInstallments, myActiveGroup.totalMembers);
 
     allPlans[myActiveGroup.id] = {
         orderId: 42,
         groupId: myActiveGroup.id,
         userId: 'user-123',
-        payments: generatePayments(myActiveGroup.term, myActiveGroup.capital, paidInstallments),
+        payments: generatePayments(myActiveGroup.term, myActiveGroup.capital, paidInstallments, overdueInstallments),
     };
 }
 
@@ -274,46 +281,102 @@ if (groupForAuction3) {
 
 
 const generateTransactions = (): Transaction[] => {
-    let balance = 8500;
+    let balance = 0; // Start with 0 balance
     const today = new Date();
     const transactions: Transaction[] = [];
 
-    // Adjudication happened ~2 years ago for the completed plan
+    // Initial deposit
+    const initialDeposit = 35000;
+    balance += initialDeposit;
+    transactions.push({
+        id: 'tx-init',
+        date: format(subDays(today, 30 * 24), 'dd/MM/yyyy'),
+        type: 'Depósito',
+        amount: initialDeposit,
+        description: 'Depósito inicial'
+    });
+
     if (myCompletedPlanGroup) {
          const adjudicationAmount = myCompletedPlanGroup.capital;
          balance += adjudicationAmount;
          transactions.push({
              id: 'tx-adj',
-             date: format(subDays(today, 30 * 23), 'dd/MM/yyyy'), // 23 months ago
+             date: format(subDays(today, 30 * 23), 'dd/MM/yyyy'),
              type: 'Adjudicación',
              amount: adjudicationAmount,
              description: `Capital Grupo ${myCompletedPlanGroup.id}`
          });
 
-        // Generate 24 fee payments for the completed group
         const plan = allPlans[myCompletedPlanGroup.id];
         if (plan) {
             for (let i = 0; i < 24; i++) {
                 const fee = plan.payments[i];
-                balance -= fee.total;
-                transactions.push({
-                    id: `tx-fee-${i}`,
-                    date: format(subDays(today, 30 * (23-i)), 'dd/MM/yyyy'),
-                    type: 'Pago de Cuota',
-                    amount: -fee.total,
-                    description: `Cuota #${fee.feeNumber} - Grupo ${myCompletedPlanGroup.id}`
-                });
+                if (balance >= fee.total) {
+                    balance -= fee.total;
+                    transactions.push({
+                        id: `tx-fee-completed-${i}`,
+                        date: format(subDays(today, 30 * (23-i)), 'dd/MM/yyyy'),
+                        type: 'Pago de Cuota',
+                        amount: -fee.total,
+                        description: `Cuota #${fee.feeNumber} - Grupo ${myCompletedPlanGroup.id}`
+                    });
+                }
+            }
+        }
+    }
+    
+    // Process fees for the active group
+    if (myActiveGroup) {
+        const plan = allPlans[myActiveGroup.id];
+        if (plan) {
+            const feesToProcess = plan.payments.filter(p => p.status !== 'Pendiente');
+            for (const fee of feesToProcess) {
+                if (balance >= fee.total) {
+                    balance -= fee.total;
+                    transactions.push({
+                        id: `tx-fee-active-${fee.feeNumber}`,
+                        date: fee.date,
+                        type: 'Pago de Cuota',
+                        amount: -fee.total,
+                        description: `Cuota #${fee.feeNumber} - Grupo ${myActiveGroup.id}`
+                    });
+                } else {
+                    // Not enough balance, simulate a deposit to cover it
+                    const needed = fee.total - balance;
+                    const depositAmount = Math.ceil(needed / 100) * 100; // Round up to nearest 100
+                    balance += depositAmount;
+                    transactions.push({
+                        id: `tx-dep-${fee.feeNumber}`,
+                        date: format(subDays(parse(fee.date, 'dd/MM/yyyy', new Date()), 1), 'dd/MM/yyyy'),
+                        type: 'Depósito',
+                        amount: depositAmount,
+                        description: 'Depósito para cubrir cuota'
+                    });
+                    
+                    // Now pay the fee
+                    balance -= fee.total;
+                    transactions.push({
+                        id: `tx-fee-active-${fee.feeNumber}`,
+                        date: fee.date,
+                        type: 'Pago de Cuota',
+                        amount: -fee.total,
+                        description: `Cuota #${fee.feeNumber} - Grupo ${myActiveGroup.id}`
+                    });
+                }
             }
         }
     }
     
     // Add some recent generic transactions
-    balance += 2000;
-    transactions.push({ id: 'tx-2', date: format(subDays(today, 5), 'dd/MM/yyyy'), type: 'Depósito', amount: 2000.00, description: 'Transferencia bancaria' });
+    const depositAmount = 2000;
+    balance += depositAmount;
+    transactions.push({ id: 'tx-2', date: format(subDays(today, 5), 'dd/MM/yyyy'), type: 'Depósito', amount: depositAmount, description: 'Transferencia bancaria' });
     
-    balance -= 50;
-    transactions.push({ id: 'tx-3', date: format(subDays(today, 15), 'dd/MM/yyyy'), type: 'Comisión', amount: -50.00, description: 'Comisión de subasta - Plan #23' });
-
+    const commissionAmount = 50;
+    if (balance >= commissionAmount) {
+        balance -= commissionAmount;
+        transactions.push({ id: 'tx-3', date: format(subDays(today, 15), 'dd/MM/yyyy'), type: 'Comisión', amount: -commissionAmount, description: 'Comisión de subasta - Plan #23' });
+    }
 
     return transactions.sort((a, b) => new Date(b.date.split('/').reverse().join('-')).getTime() - new Date(a.date.split('/').reverse().join('-')).getTime());
 };
