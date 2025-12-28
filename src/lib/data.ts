@@ -23,7 +23,7 @@ export function generatePayments(term: number, capital: number, paidCount: numbe
 }
 
 
-export function generateAdjudicationHistory(startDateStr: string, months: number): AdjudicationHistory[] {
+export function generateAdjudicationHistory(startDateStr: string, months: number, totalMembers: number): AdjudicationHistory[] {
     const startDate = parse(startDateStr, 'dd/MM/yyyy', new Date());
     if (!isValid(startDate) || months <= 0) return [];
     
@@ -31,11 +31,11 @@ export function generateAdjudicationHistory(startDateStr: string, months: number
         const monthDate = addMonths(startDate, i);
         return {
             month: format(monthDate, 'MMMM yyyy', { locale: es }).toLowerCase(),
-            lotteryWinner: Math.floor(Math.random() * 120) + 1,
-            lotterySubstitute1: Math.floor(Math.random() * 120) + 1,
-            lotterySubstitute2: Math.floor(Math.random() * 120) + 1,
-            bidWinner: Math.floor(Math.random() * 120) + 1,
-            bidSubstitute: Math.floor(Math.random() * 120) + 1,
+            lotteryWinner: Math.floor(Math.random() * totalMembers) + 1,
+            lotterySubstitute1: Math.floor(Math.random() * totalMembers) + 1,
+            lotterySubstitute2: Math.floor(Math.random() * totalMembers) + 1,
+            bidWinner: Math.floor(Math.random() * totalMembers) + 1,
+            bidSubstitute: Math.floor(Math.random() * totalMembers) + 1,
         };
     });
 }
@@ -62,7 +62,7 @@ function generatePredefinedGroups(): Group[] {
             const averageFee = calculateAverageFee(capital, term);
 
             if (averageFee < 1500) {
-                const totalMembers = term; // Simplified: 1 member per month
+                const totalMembers = term * 2;
                 groups.push({
                     id: `GR-${String(groupCounter++).padStart(3, '0')}`,
                     capital,
@@ -109,11 +109,11 @@ const myCompletedPlanGroup = allGroups.find(g => g.term === 24 && g.capital === 
 if (myCompletedPlanGroup) {
     const paidInstallments = 24;
     myCompletedPlanGroup.status = 'Cerrado';
-    // The group started (paidInstallments -1) months before the start of the current month
-    const groupStartDate = startOfMonth(addMonths(new Date(), -paidInstallments + 1));
+    // The group started (paidInstallments) months before the start of the current month
+    const groupStartDate = startOfMonth(addMonths(new Date(), -paidInstallments));
     myCompletedPlanGroup.statusDate = format(groupStartDate, 'dd/MM/yyyy'); 
     
-    myCompletedPlanGroup.adjudicationHistory = generateAdjudicationHistory(myCompletedPlanGroup.statusDate, paidInstallments);
+    myCompletedPlanGroup.adjudicationHistory = generateAdjudicationHistory(myCompletedPlanGroup.statusDate, paidInstallments, myCompletedPlanGroup.totalMembers);
     
     myCompletedPlanGroup.members = myCompletedPlanGroup.totalMembers;
 
@@ -144,7 +144,7 @@ if (groupForAuction1) {
     const monthsSinceStart = 2; // Simulate 2 months passed
     groupForAuction1.status = 'Activo';
     groupForAuction1.statusDate = format(subDays(new Date(), 30 * monthsSinceStart), 'dd/MM/yyyy');
-    groupForAuction1.adjudicationHistory = generateAdjudicationHistory(groupForAuction1.statusDate, monthsSinceStart);
+    groupForAuction1.adjudicationHistory = generateAdjudicationHistory(groupForAuction1.statusDate, monthsSinceStart, groupForAuction1.totalMembers);
     const adjudicationDate = addMonths(parse(groupForAuction1.statusDate, 'dd/MM/yyyy', new Date()), 1);
 
     mockPlansForAuction[groupForAuction1.id] = {
@@ -161,14 +161,14 @@ if (groupForAuction2) {
     const monthsSinceStart = 5;
     groupForAuction2.status = 'Activo';
     groupForAuction2.statusDate = format(subDays(new Date(), 30 * monthsSinceStart), 'dd/MM/yyyy');
-    groupForAuction2.adjudicationHistory = generateAdjudicationHistory(groupForAuction2.statusDate, monthsSinceStart);
+    groupForAuction2.adjudicationHistory = generateAdjudicationHistory(groupForAuction2.statusDate, monthsSinceStart, groupForAuction2.totalMembers);
     mockPlansForAuction[groupForAuction2.id] = { orderId: 88, groupId: groupForAuction2.id, userId: 'user-def', payments: generatePayments(groupForAuction2.term, groupForAuction2.capital, monthsSinceStart) };
 }
 if (groupForAuction3) {
     const monthsSinceStart = 1;
     groupForAuction3.status = 'Activo';
     groupForAuction3.statusDate = format(subDays(new Date(), 30 * monthsSinceStart), 'dd/MM/yyyy');
-    groupForAuction3.adjudicationHistory = generateAdjudicationHistory(groupForAuction3.statusDate, monthsSinceStart);
+    groupForAuction3.adjudicationHistory = generateAdjudicationHistory(groupForAuction3.statusDate, monthsSinceStart, groupForAuction3.totalMembers);
     mockPlansForAuction[groupForAuction3.id] = { orderId: 23, groupId: groupForAuction3.id, userId: 'user-ghi', payments: generatePayments(groupForAuction3.term, groupForAuction3.capital, monthsSinceStart) };
 }
 
