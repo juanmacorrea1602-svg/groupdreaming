@@ -1,61 +1,85 @@
 
 'use client';
 
-// In a real app, this would be wired to Firebase Auth.
-// For this mock, we'll just use localStorage.
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile,
+} from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
+import { getFirebase } from '@/firebase';
 
 // Sign up with email and password
 export const signUpWithEmail = async (email: string, password: string, displayName: string) => {
-  // Simulate network delay
-  await new Promise(resolve => setTimeout(resolve, 1000));
+  const { auth, firestore } = getFirebase();
   
-  // Basic validation
-  if (!email || !password || !displayName) {
-    throw new Error("Todos los campos son requeridos.");
+  if (!auth || !firestore) {
+    throw new Error("Firebase no está inicializado.");
   }
-  
-  // In a real app, you would call createUserWithEmailAndPassword here.
-  // For now, we just simulate success.
-  
-  localStorage.setItem('isAuthenticated', 'true');
-  
-  return {
-    user: {
-      uid: `mock-uid-${Date.now()}`,
-      email,
-      displayName,
+
+  try {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const user = userCredential.user;
+
+    // Update user profile in Firebase Auth
+    await updateProfile(user, { displayName });
+
+    // Create a user profile document in Firestore
+    const userProfileRef = doc(firestore, 'users', user.uid);
+    await setDoc(userProfileRef, {
+      id: user.uid,
+      name: displayName,
+      email: user.email,
+      avatarUrl: user.photoURL || '',
+    });
+
+    return userCredential;
+  } catch (error: any) {
+    // Map Firebase error codes to user-friendly messages
+    switch (error.code) {
+      case 'auth/email-already-in-use':
+        throw new Error('Este correo electrónico ya está en uso.');
+      case 'auth/invalid-email':
+        throw new Error('El formato del correo electrónico es inválido.');
+      case 'auth/weak-password':
+        throw new Error('La contraseña es demasiado débil.');
+      default:
+        throw new Error('Ocurrió un error inesperado durante el registro.');
     }
-  };
+  }
 };
 
 // Sign in with email and password
 export const signInWithEmail = async (email: string, password: string) => {
-  // Simulate network delay
-  await new Promise(resolve => setTimeout(resolve, 1000));
-
-  if (email === 'error@test.com') {
-      throw new Error("Usuario o contraseña incorrectos.");
+  const { auth } = getFirebase();
+  if (!auth) {
+    throw new Error("Firebase no está inicializado.");
   }
   
-  // In a real app, you would call signInWithEmailAndPassword here.
-  // For now, we just simulate success.
-  
-  localStorage.setItem('isAuthenticated', 'true');
-  
-  return {
-    user: {
-      uid: `mock-uid-${Date.now()}`,
-      email,
-      displayName: 'Usuario Mock',
+  try {
+    return await signInWithEmailAndPassword(auth, email, password);
+  } catch (error: any) {
+    // Map Firebase error codes to user-friendly messages
+    switch (error.code) {
+      case 'auth/user-not-found':
+      case 'auth/wrong-password':
+      case 'auth/invalid-credential':
+        throw new Error('Usuario o contraseña incorrectos.');
+      case 'auth/invalid-email':
+        throw new Error('El formato del correo electrónico es inválido.');
+      default:
+        throw new Error('Ocurrió un error inesperado al iniciar sesión.');
     }
-  };
+  }
 };
 
 // Sign out
 export const signOutUser = async () => {
-  // Simulate network delay
-  await new Promise(resolve => setTimeout(resolve, 500));
-  
-  // In a real app, you would call signOut(auth) here.
-  localStorage.removeItem('isAuthenticated');
+  const { auth } = getFirebase();
+  if (!auth) {
+    throw new Error("Firebase no está inicializado.");
+  }
+  await signOut(auth);
 };

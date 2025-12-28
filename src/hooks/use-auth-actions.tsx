@@ -13,7 +13,7 @@ export function useLogout() {
     try {
       await signOutUser();
       router.push('/sobre-nosotros');
-      router.refresh();
+      // No need to call router.refresh() here, the auth state listener will do the work.
       toast({
         title: 'Has cerrado sesión',
         description: 'Vuelve pronto.',

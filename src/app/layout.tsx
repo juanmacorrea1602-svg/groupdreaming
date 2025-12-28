@@ -2,14 +2,13 @@
 'use client';
 
 import * as React from 'react';
-import { useState, useEffect } from 'react';
 import './globals.css';
 import AppSidebar from '@/components/layout/app-sidebar';
 import Header from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider } from '@/components/ui/sidebar';
-import { useUser } from '@/hooks/use-user';
-
+import { useUser } from '@/firebase';
+import { FirebaseClientProvider } from '@/firebase';
 
 export default function RootLayout({
   children,
@@ -17,13 +16,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const { isAuthenticated, isLoading } = useUser();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
   
-  if (!isClient || isLoading) {
+  if (isLoading) {
     return (
        <html lang="es">
         <body className="font-body antialiased bg-background">
@@ -47,18 +41,20 @@ export default function RootLayout({
         <title>Group Dreaming</title>
       </head>
       <body className="font-body antialiased bg-background">
-        <SidebarProvider>
-          <div className="flex min-h-screen">
-            {isAuthenticated && <AppSidebar />}
-            <div className="flex-1 flex flex-col w-full">
-              <Header />
-              <main className="flex-1 p-8">
-                {children}
-              </main>
+        <FirebaseClientProvider>
+          <SidebarProvider>
+            <div className="flex min-h-screen">
+              {isAuthenticated && <AppSidebar />}
+              <div className="flex-1 flex flex-col w-full">
+                <Header />
+                <main className="flex-1 p-8">
+                  {children}
+                </main>
+              </div>
             </div>
-          </div>
-          <Toaster />
-        </SidebarProvider>
+            <Toaster />
+          </SidebarProvider>
+        </FirebaseClientProvider>
       </body>
     </html>
   );
