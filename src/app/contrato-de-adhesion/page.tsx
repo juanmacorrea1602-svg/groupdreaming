@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState, useEffect } from 'react';
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -164,6 +165,13 @@ const contractClauses = [
 ];
 
 export default function ContratoDeAdhesionPage() {
+  const [currentDate, setCurrentDate] = useState('');
+
+  useEffect(() => {
+    setCurrentDate(new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }));
+  }, []);
+
+
   return (
     <div className="container mx-auto px-0 max-w-4xl">
       <PageHeader
@@ -173,9 +181,11 @@ export default function ContratoDeAdhesionPage() {
       <Card>
         <CardContent className="p-6 md:p-10">
           <div className="prose prose-sm max-w-none text-muted-foreground leading-relaxed space-y-6">
-            <p className="text-sm">
-                <strong>Fecha de última actualización:</strong> {new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
-            </p>
+            {currentDate && (
+                <p className="text-sm">
+                    <strong>Fecha de última actualización:</strong> {currentDate}
+                </p>
+            )}
             <p>
                 Este Contrato de Adhesión se celebra entre el usuario (en adelante, el "USUARIO") y Group Dreaming S.A.S. (en adelante, la "ADMINISTRADORA"). Al registrarse y utilizar los servicios de la PLATAFORMA, el USUARIO acepta y se obliga a cumplir los siguientes términos y condiciones.
             </p>

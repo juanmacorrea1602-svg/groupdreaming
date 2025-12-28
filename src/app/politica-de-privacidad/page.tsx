@@ -1,8 +1,9 @@
 
 'use client';
 
+import { useState, useEffect } from 'react';
 import { PageHeader } from "@/components/shared/page-header";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 
 const privacySections = [
@@ -112,35 +113,43 @@ const privacySections = [
 
 
 export default function PoliticaDePrivacidadPage() {
-  return (
-    <div className="container mx-auto px-0 max-w-4xl">
-      <PageHeader
-        title="Política de Privacidad"
-        description="Tu confianza es nuestra prioridad. Aquí te explicamos cómo cuidamos tus datos."
-      />
-      <Card>
-        <CardContent className="p-6 md:p-10">
-          <div className="prose prose-sm max-w-none text-muted-foreground leading-relaxed space-y-6">
-            <p className="text-sm">
-                <strong>Fecha de última actualización:</strong> {new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
-            </p>
-            <p>
-                Bienvenido a la Política de Privacidad de Group Dreaming S.A.S. (en adelante, "la ADMINISTRADORA"). Este documento describe cómo recopilamos, usamos, protegemos y compartimos su información personal cuando utiliza la plataforma Group Dreaming (en adelante, la "PLATAFORMA"). Al registrarse, usted presta su consentimiento informado para el tratamiento de sus datos conforme a las prácticas descritas en esta política y en cumplimiento de la Ley de Protección de Datos Personales N.º 25.326.
-            </p>
-            
-            {privacySections.map((section, index) => (
-                <div key={index} className="space-y-2">
-                    <h2 className="text-lg font-headline font-semibold text-foreground !mb-2">{section.title}</h2>
-                    <div dangerouslySetInnerHTML={{ __html: section.content }} />
-                </div>
-            ))}
-            
-            <div className="border-t pt-6 mt-6 text-center">
-                 <p className="text-xs text-muted-foreground">Si tienes alguna pregunta sobre esta política, no dudes en contactarnos en <a href="mailto:privacidad@groupdreaming.com" className="text-primary hover:underline">privacidad@groupdreaming.com</a>.</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
+    const [currentDate, setCurrentDate] = useState('');
+
+    useEffect(() => {
+        setCurrentDate(new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }));
+    }, []);
+
+    return (
+        <div className="container mx-auto px-0 max-w-4xl">
+            <PageHeader
+                title="Política de Privacidad"
+                description="Tu confianza es nuestra prioridad. Aquí te explicamos cómo cuidamos tus datos."
+            />
+            <Card>
+                <CardContent className="p-6 md:p-10">
+                    <div className="prose prose-sm max-w-none text-muted-foreground leading-relaxed space-y-6">
+                        {currentDate && (
+                            <p className="text-sm">
+                                <strong>Fecha de última actualización:</strong> {currentDate}
+                            </p>
+                        )}
+                        <p>
+                            Bienvenido a la Política de Privacidad de Group Dreaming S.A.S. (en adelante, "la ADMINISTRADORA"). Este documento describe cómo recopilamos, usamos, protegemos y compartimos su información personal cuando utiliza la plataforma Group Dreaming (en adelante, la "PLATAFORMA"). Al registrarse, usted presta su consentimiento informado para el tratamiento de sus datos conforme a las prácticas descritas en esta política y en cumplimiento de la Ley de Protección de Datos Personales N.º 25.326.
+                        </p>
+                        
+                        {privacySections.map((section, index) => (
+                            <div key={index} className="space-y-2">
+                                <h2 className="text-lg font-headline font-semibold text-foreground !mb-2">{section.title}</h2>
+                                <div dangerouslySetInnerHTML={{ __html: section.content }} />
+                            </div>
+                        ))}
+                        
+                        <div className="border-t pt-6 mt-6 text-center">
+                            <p className="text-xs text-muted-foreground">Si tienes alguna pregunta sobre esta política, no dudes en contactarnos en <a href="mailto:privacidad@groupdreaming.com" className="text-primary hover:underline">privacidad@groupdreaming.com</a>.</p>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+    );
 }
