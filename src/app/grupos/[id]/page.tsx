@@ -572,7 +572,7 @@ export default function GroupDetailPage() {
                                         <TableHead className="min-w-[100px]">Estado</TableHead>
                                         <TableHead className="text-right font-bold min-w-[120px]">Total</TableHead>
                                         <TableHead className="text-center w-[250px]">Info Adjudicación</TableHead>
-                                        {plan && <TableHead className="text-center">Acciones</TableHead>}
+                                        <TableHead className="text-center">Acciones</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -618,14 +618,12 @@ export default function GroupDetailPage() {
                                                     <span className="text-xs text-muted-foreground">-</span>
                                                 )}
                                             </TableCell>
-                                            {plan && (
-                                                <TableCell className="text-center">
-                                                     <Button variant="outline" size="sm" onClick={() => setSelectedFeeDetail(fee)}>
-                                                        <Eye className="mr-2 h-4 w-4"/>
-                                                        Detalle
-                                                     </Button>
-                                                </TableCell>
-                                            )}
+                                            <TableCell className="text-center">
+                                                 <Button variant="outline" size="sm" onClick={() => setSelectedFeeDetail(fee)}>
+                                                    <Eye className="mr-2 h-4 w-4"/>
+                                                    Detalle
+                                                 </Button>
+                                            </TableCell>
                                         </TableRow>
                                     )})
                                     }
