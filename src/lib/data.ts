@@ -1,5 +1,4 @@
 
-
 import type { Group, UserPlan, FeePayment, AdjudicationHistory, AuctionPlan, User, Transaction } from './definitions';
 import { format, addMonths, subDays, addDays, differenceInMonths, parse, isValid, startOfMonth } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -90,38 +89,37 @@ export const allGroups: Group[] = generatePredefinedGroups();
 
 
 // Mock data for user's specific plans. Associate them with some of the generated groups.
-const groupForPlan1 = allGroups.find(g => g.capital === 20000 && g.term === 48);
-const groupForPlan2 = allGroups.find(g => g.capital === 10000 && g.term === 36);
-const groupForPlan3 = allGroups.find(g => g.capital === 25000 && g.term === 48);
-const groupForPlan4 = allGroups.find(g => g.capital === 30000 && g.term === 24);
-
-// Make sure these groups exist before creating plans for them
-if (groupForPlan1) {
-    groupForPlan1.status = 'Pendiente';
-    groupForPlan1.members = groupForPlan1.totalMembers - 5; // Almost full
-}
-if (groupForPlan2) groupForPlan2.status = 'Abierto';
-if (groupForPlan3) groupForPlan3.status = 'Abierto';
-
-if (groupForPlan4) {
-    const paidInstallments = 24;
-    groupForPlan4.status = 'Cerrado'; // A plan with all installments paid should be closed
-    groupForPlan4.statusDate = format(subDays(new Date(), 30 * paidInstallments), 'dd/MM/yyyy'); 
-    groupForPlan4.adjudicationHistory = generateAdjudicationHistory(groupForPlan4.statusDate, paidInstallments);
-    groupForPlan4.members = groupForPlan4.totalMembers;
-}
-
-
 export const allPlans: { [key: string]: UserPlan } = {};
-if (groupForPlan1) allPlans[groupForPlan1.id] = { orderId: 15, groupId: groupForPlan1.id, userId: 'user-123', payments: generatePayments(groupForPlan1.term, groupForPlan1.capital, 0) };
-if (groupForPlan2) allPlans[groupForPlan2.id] = { orderId: 21, groupId: groupForPlan2.id, userId: 'user-123', payments: generatePayments(groupForPlan2.term, groupForPlan2.capital, 0) };
-if (groupForPlan3) allPlans[groupForPlan3.id] = { orderId: 7, groupId: groupForPlan3.id, userId: 'user-123', payments: generatePayments(groupForPlan3.term, groupForPlan3.capital, 0) };
-if (groupForPlan4) {
+
+// Find groups for user plans from the generated list
+const myOpenGroup = allGroups.find(g => g.capital === 20000 && g.term === 48);
+if (myOpenGroup) {
+    allPlans[myOpenGroup.id] = { orderId: 15, groupId: myOpenGroup.id, userId: 'user-123', payments: generatePayments(myOpenGroup.term, myOpenGroup.capital, 0) };
+}
+
+const myAlmostFullGroup = allGroups.find(g => g.capital === 10000 && g.term === 36);
+if (myAlmostFullGroup) {
+    myAlmostFullGroup.status = 'Pendiente';
+    myAlmostFullGroup.members = myAlmostFullGroup.totalMembers - 5;
+    allPlans[myAlmostFullGroup.id] = { orderId: 21, groupId: myAlmostFullGroup.id, userId: 'user-123', payments: generatePayments(myAlmostFullGroup.term, myAlmostFullGroup.capital, 0) };
+}
+
+// Find a completed group for the user
+const myCompletedPlanGroup = allGroups.find(g => g.term === 24 && g.capital === 30000);
+if (myCompletedPlanGroup) {
     const paidInstallments = 24;
-    const planPayments = generatePayments(groupForPlan4.term, groupForPlan4.capital, paidInstallments);
-    allPlans[groupForPlan4.id] = { 
+    myCompletedPlanGroup.status = 'Cerrado';
+    myCompletedPlanGroup.statusDate = format(subDays(new Date(), 30 * paidInstallments), 'dd/MM/yyyy'); 
+    
+    // Generate history for ALL installments, from 1 to 24.
+    myCompletedPlanGroup.adjudicationHistory = generateAdjudicationHistory(myCompletedPlanGroup.statusDate, paidInstallments);
+    
+    myCompletedPlanGroup.members = myCompletedPlanGroup.totalMembers;
+
+    const planPayments = generatePayments(myCompletedPlanGroup.term, myCompletedPlanGroup.capital, paidInstallments);
+    allPlans[myCompletedPlanGroup.id] = { 
         orderId: 5, 
-        groupId: groupForPlan4.id, 
+        groupId: myCompletedPlanGroup.id, 
         userId: 'user-123', 
         payments: planPayments,
     };
@@ -162,12 +160,14 @@ if (groupForAuction2) {
     const monthsSinceStart = 5;
     groupForAuction2.status = 'Activo';
     groupForAuction2.statusDate = format(subDays(new Date(), 30 * monthsSinceStart), 'dd/MM/yyyy');
+    groupForAuction2.adjudicationHistory = generateAdjudicationHistory(groupForAuction2.statusDate, monthsSinceStart);
     mockPlansForAuction[groupForAuction2.id] = { orderId: 88, groupId: groupForAuction2.id, userId: 'user-def', payments: generatePayments(groupForAuction2.term, groupForAuction2.capital, monthsSinceStart) };
 }
 if (groupForAuction3) {
     const monthsSinceStart = 1;
     groupForAuction3.status = 'Activo';
     groupForAuction3.statusDate = format(subDays(new Date(), 30 * monthsSinceStart), 'dd/MM/yyyy');
+    groupForAuction3.adjudicationHistory = generateAdjudicationHistory(groupForAuction3.statusDate, monthsSinceStart);
     mockPlansForAuction[groupForAuction3.id] = { orderId: 23, groupId: groupForAuction3.id, userId: 'user-ghi', payments: generatePayments(groupForAuction3.term, groupForAuction3.capital, monthsSinceStart) };
 }
 
@@ -220,20 +220,20 @@ const generateTransactions = (): Transaction[] => {
     const today = new Date();
     const transactions: Transaction[] = [];
 
-    // Adjudication happened ~2 years ago for GR-008
-    if (groupForPlan4) {
-         const adjudicationAmount = groupForPlan4.capital;
+    // Adjudication happened ~2 years ago for the completed plan
+    if (myCompletedPlanGroup) {
+         const adjudicationAmount = myCompletedPlanGroup.capital;
          balance += adjudicationAmount;
          transactions.push({
              id: 'tx-adj',
              date: format(subDays(today, 30 * 23), 'dd/MM/yyyy'), // 23 months ago
              type: 'Adjudicación',
              amount: adjudicationAmount,
-             description: `Capital Grupo ${groupForPlan4.id}`
+             description: `Capital Grupo ${myCompletedPlanGroup.id}`
          });
 
-        // Generate 24 fee payments for GR-008
-        const plan = allPlans[groupForPlan4.id];
+        // Generate 24 fee payments for the completed group
+        const plan = allPlans[myCompletedPlanGroup.id];
         if (plan) {
             for (let i = 0; i < 24; i++) {
                 const fee = plan.payments[i];
@@ -243,7 +243,7 @@ const generateTransactions = (): Transaction[] => {
                     date: format(subDays(today, 30 * (23-i)), 'dd/MM/yyyy'),
                     type: 'Pago de Cuota',
                     amount: -fee.total,
-                    description: `Cuota #${fee.feeNumber} - Grupo ${groupForPlan4.id}`
+                    description: `Cuota #${fee.feeNumber} - Grupo ${myCompletedPlanGroup.id}`
                 });
             }
         }
