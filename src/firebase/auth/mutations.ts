@@ -2,7 +2,6 @@
 'use client';
 
 import {
-  getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
@@ -10,6 +9,10 @@ import {
 } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { getFirebase } from '@/firebase';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
+import type { SecurityRuleContext } from '@/firebase/errors';
+
 
 // Sign up with email and password
 export const signUpWithEmail = async (email: string, password: string, displayName: string) => {
@@ -28,12 +31,23 @@ export const signUpWithEmail = async (email: string, password: string, displayNa
 
     // Create a user profile document in Firestore
     const userProfileRef = doc(firestore, 'users', user.uid);
-    await setDoc(userProfileRef, {
+    const userProfileData = {
       id: user.uid,
       name: displayName,
       email: user.email,
       avatarUrl: user.photoURL || '',
-    });
+    };
+    
+    // This is a separate operation. Do not await, use catch for error handling.
+    setDoc(userProfileRef, userProfileData)
+      .catch(async (serverError) => {
+        const permissionError = new FirestorePermissionError({
+          path: userProfileRef.path,
+          operation: 'create',
+          requestResourceData: userProfileData,
+        } satisfies SecurityRuleContext);
+        errorEmitter.emit('permission-error', permissionError);
+      });
 
     return userCredential;
   } catch (error: any) {
