@@ -28,9 +28,13 @@ export function FirebaseClientProvider({ children }: FirebaseClientProviderProps
   if (!firebase) {
     // Render a loading state or nothing while Firebase is initializing
     return (
-        <div className="flex min-h-screen w-full items-center justify-center">
+       <html lang="es">
+        <body className="font-body antialiased bg-background">
+          <div className="flex min-h-screen w-full items-center justify-center">
             {/* You can add a loading spinner here */}
-        </div>
+          </div>
+        </body>
+       </html>
     );
   }
 

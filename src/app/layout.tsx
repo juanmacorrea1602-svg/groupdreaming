@@ -15,19 +15,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { isAuthenticated, isLoading } = useUser();
-  
-  if (isLoading) {
-    return (
-       <html lang="es">
-        <body className="font-body antialiased bg-background">
-          <div className="flex min-h-screen w-full items-center justify-center">
-            {/* You can add a loading spinner here */}
-          </div>
-        </body>
-       </html>
-    );
-  }
+  const { isAuthenticated } = useUser();
   
   return (
     <html lang="es">
