@@ -133,12 +133,12 @@ export const allPlans: { [key: string]: UserPlan } = {};
 
 // --- User's Plan Examples ---
 
-// 1. A group that is almost full (Pendiente)
-const myAlmostFullGroup = allGroups.find(g => g.capital === 10000 && g.term === 36);
-if (myAlmostFullGroup) {
-    myAlmostFullGroup.status = 'Pendiente';
-    myAlmostFullGroup.members = myAlmostFullGroup.totalMembers - 5;
-    allPlans[myAlmostFullGroup.id] = { orderId: 21, groupId: myAlmostFullGroup.id, userId: 'user-123', payments: generatePayments(myAlmostFullGroup.term, myAlmostFullGroup.capital, 0) };
+// 1. A group that is full and pending activation
+const myPendingGroup = allGroups.find(g => g.capital === 10000 && g.term === 36);
+if (myPendingGroup) {
+    myPendingGroup.status = 'Pendiente';
+    myPendingGroup.members = myPendingGroup.totalMembers; // A pending group is full
+    allPlans[myPendingGroup.id] = { orderId: 21, groupId: myPendingGroup.id, userId: 'user-123', payments: generatePayments(myPendingGroup.term, myPendingGroup.capital, 0) };
 }
 
 // 2. A group that is completed (Cerrado)
