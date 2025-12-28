@@ -43,7 +43,6 @@ const menuItems = [
 
 const bottomMenuItems = [
     { href: '/reglas', label: 'Reglas', icon: Handshake },
-    { href: '/modelo-de-negocio', label: 'Modelo de Negocio', icon: Briefcase },
     { href: '/marco-legal', label: 'Marco Legal', icon: Gavel },
 ]
 
