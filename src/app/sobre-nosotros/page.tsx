@@ -43,8 +43,7 @@ export default function SobreNosotrosPage() {
         <div className="container mx-auto px-0 max-w-4xl space-y-16">
             <section className="text-center">
                 <PageHeader
-                    title="Manifiesto Group Dreaming"
-                    description="El Poder de Soñar en Conjunto"
+                    title="El Poder de Soñar en Conjunto"
                 />
                  <Card className="mt-8 overflow-hidden">
                     <CardContent className="p-8 md:p-12 bg-card">
