@@ -1,37 +1,37 @@
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Gavel, Shield, FileText, Bell, Users } from "lucide-react";
+import { Gavel, Shield, FileText, Bell, Users, Handshake } from "lucide-react";
 import Link from "next/link";
 
 const legalPoints = [
     {
         icon: FileText,
-        title: "Encuadre Legal y Contrato de Adhesión",
-        content: "Group Dreaming opera bajo una estructura legal clara. La relación con cada usuario está regida por un Contrato de Adhesión, accesible para todos en la plataforma. Este documento detalla los derechos, obligaciones y las reglas del sistema, asegurando que todas las partes actúen bajo un marco de total transparencia y previsibilidad. No somos una entidad de inversión de capital de riesgo, sino una plataforma de administración de fondos de terceros con un fin específico."
+        title: "Contrato de Adhesión: Tu Hoja de Ruta",
+        content: "Nuestra relación se basa en la claridad. El Contrato de Adhesión, accesible para todos, es un documento vinculante que detalla los derechos, obligaciones y las reglas del sistema. No somos una entidad de inversión de capital de riesgo, sino una plataforma de administración de fondos de terceros que opera con total transparencia y previsibilidad."
     },
     {
         icon: Shield,
-        title: "KYC y Prevención de Lavado de Activos",
-        content: "La seguridad y la legitimidad son fundamentales. Implementamos un proceso obligatorio de 'Conoce a Tu Cliente' (KYC) para verificar la identidad de todos los usuarios antes de que puedan participar en un grupo. Este proceso es vital para cumplir con las normativas de Prevención de Lavado de Activos y Financiamiento del Terrorismo (AML/CFT) y garantiza la integridad de la comunidad y la licitud de los fondos que circulan en la plataforma."
+        title: "KYC y Prevención de Fraude: Blindando la Confianza",
+        content: "La seguridad de la comunidad es nuestra máxima prioridad. Implementamos un proceso obligatorio de 'Conoce a Tu Cliente' (KYC) para verificar la identidad de cada miembro. Este filtro es vital para cumplir con las normativas de Prevención de Lavado de Activos y Financiamiento del Terrorismo (AML/CFT) y garantiza que cada grupo esté formado por personas comprometidas y reales."
     },
     {
         icon: Gavel,
-        title: "Propiedad Intelectual y Términos de Salida",
-        content: "El código fuente, la marca y todo el contenido de la plataforma son propiedad intelectual de Group Dreaming S.A.S., la entidad administradora. Los términos y condiciones, incluyendo los escenarios de salida como la baja voluntaria de un plan o la subasta en el mercado secundario, están claramente estipulados en el Contrato de Adhesión. Esto protege tanto al usuario como a la plataforma, definiendo las reglas para cada posible escenario."
+        title: "Garantía de Cumplimiento: El Motor del Sistema",
+        content: "El éxito de la comunidad depende del compromiso de cada uno. Por eso, la plataforma se encarga de asegurar, mediante mecanismos contractuales y legales, el cumplimiento de todos los miembros. Esta garantía es el motor que asegura que el 100% de los participantes reciban su capital en tiempo y forma, protegiendo tu inversión y tu sueño."
     }
 ];
 
 const adminPoints = [
     {
         icon: Bell,
-        title: "Gestión de Hitos y Reporting",
-        content: "La plataforma está diseñada para una comunicación constante y transparente. Los hitos no son de desarrollo (ya que la app es funcional), sino operativos: cierre de un grupo, fechas de sorteo, resultados de licitaciones, etc. Los usuarios reciben notificaciones automáticas y pueden ver el progreso de sus grupos y el historial de pagos directamente en su dashboard. Esta transparencia es clave para mantener la confianza."
+        title: "Gestión de Hitos y Comunicación Constante",
+        content: "La transparencia es un pilar fundamental. La plataforma te mantiene informado sobre cada hito operativo: el cierre de un grupo, las fechas de sorteo, los resultados de licitaciones y el estado de tus pagos. Recibes notificaciones automáticas y tienes un dashboard donde puedes ver el progreso en tiempo real."
     },
     {
         icon: Users,
-        title: "Atención al Usuario/Inversor",
-        content: "Mantenemos canales de comunicación abiertos para resolver cualquier duda. El Asistente Virtual (chatbot) está disponible 24/7 para consultas frecuentes sobre el estado de un plan, fechas clave o reglas del sistema. Para casos más complejos, el chatbot escala la consulta a un agente de soporte humano, asegurando que ningún usuario se quede sin respuesta y manteniendo un alto nivel de confianza en la plataforma."
+        title: "Atención al Dreamer: Tu Aliado Permanente",
+        content: "Sabemos que pueden surgir dudas en el camino. Por eso, mantenemos canales de comunicación abiertos y eficientes. El Asistente Virtual está disponible 24/7 para consultas frecuentes, y para casos más complejos, un equipo de soporte humano está listo para ayudarte, asegurando que nunca te sientas solo en este proceso."
     }
 ];
 
@@ -39,13 +39,13 @@ export default function MarcoLegalPage() {
   return (
     <div className="container mx-auto px-0 max-w-4xl">
       <PageHeader
-        title="Marco Legal y Administrativo"
-        description="Las bases de seguridad y transparencia que protegen a nuestra comunidad."
+        title="El Engranaje de la Confianza"
+        description="Las bases de seguridad, legalidad y transparencia que protegen a nuestra comunidad."
       />
       <div className="space-y-12">
         <section>
           <h2 className="text-2xl font-headline font-bold text-foreground mb-6 flex items-center gap-3">
-            <Gavel className="h-7 w-7 text-primary"/> Área Legal y Regulatoria: El Blindaje del Sistema
+            <Handshake className="h-7 w-7 text-primary"/> Área Legal y Regulatoria
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-1 gap-6">
             {legalPoints.map((point, index) => (

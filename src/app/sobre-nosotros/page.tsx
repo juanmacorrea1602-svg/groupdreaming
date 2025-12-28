@@ -1,7 +1,7 @@
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, Target, Shield, Heart } from 'lucide-react';
+import { Users, Target, Shield, Heart, TrendingUp, Handshake, PercentCircle } from 'lucide-react';
 import Image from "next/image";
 
 const teamMembers = [
@@ -18,6 +18,24 @@ const teamMembers = [
         bio: "Desarrollador full-stack con un profundo conocimiento en la construcción de plataformas escalables y seguras. El arquitecto detrás de nuestra tecnología.",
     },
 ];
+
+const superpowers = [
+    {
+        icon: Users,
+        title: "Tu Comunidad, Tu Motor",
+        content: "Nuestra plataforma une a cientos de 'Dreamers' con metas similares, permitiendo que los grupos de financiamiento se completen más rápido que nunca. ¿Por qué esperar, si juntos podemos acelerar el proceso?"
+    },
+    {
+        icon: PercentCircle,
+        title: "Costo Cero, Beneficio Infinito",
+        content: "Olvídate de la burocracia y los intereses bancarios. Nuestro modelo funciona con una Tasa 0% de interés. Solo existen costos operativos transparentes para mantener la plataforma. Tu dinero trabaja para tu sueño, no para el banco."
+    },
+    {
+        icon: Handshake,
+        title: "Transparencia y Garantía",
+        content: "La confianza es nuestro mayor activo. El sistema está diseñado para ser 100% transparente y, mediante recursos legales y contractuales, garantizamos el cumplimiento de cada miembro. Aquí, el éxito de uno impulsa el de todos."
+    }
+]
 
 
 export default function SobreNosotrosPage() {
@@ -39,16 +57,35 @@ export default function SobreNosotrosPage() {
 
             <section className="space-y-6 text-lg text-foreground/90 leading-relaxed">
                 <p>En Group Dreaming, creemos que eres el protagonista de tus metas. Entendemos que un sueño —ya sea la llave de tu primera casa, el motor de tu nuevo auto o la persiana levantada de tu propio negocio— no es solo una meta material. <strong className="text-primary">Es un hito de libertad.</strong></p>
-                <p className="font-semibold text-xl">¿Por qué solos, si podemos hacerlo juntos?</p>
-                <p>Nacimos de una idea simple pero poderosa: el capital individual tiene un límite, pero la voluntad colectiva no tiene techo. Somos el puente entre el ahorro inteligente y la realización concreta.</p>
-                <p>En Group Dreaming, administramos mucho más que recursos; <strong className="text-primary">custodiamos la confianza</strong> de quienes decidieron dejar de esperar y empezaron a actuar. Aquí, el éxito de uno impulsa el progreso del otro. No somos un banco frío, somos un sistema vivo, transparente y eficiente diseñado para que el tiempo juegue a tu favor.</p>
-                <p>Nuestra promesa es clara: <strong className="text-primary">Tú pones la visión, nosotros ponemos la estructura.</strong> Sin barreras invisibles, con cuentas claras y con el respaldo de una comunidad que avanza en la misma dirección.</p>
+                
+                <p>¿Por qué solos, si podemos hacerlo juntos? Nacimos de una idea simple pero poderosa: el capital individual tiene un límite, pero la voluntad colectiva no tiene techo. Somos el puente entre el ahorro inteligente y la realización concreta.</p>
+
+                <p>Aquí, administramos mucho más que recursos; <strong className="text-primary">custodiamos la confianza</strong> de quienes decidieron dejar de esperar y empezaron a actuar. No somos un banco frío, somos un sistema vivo, transparente y eficiente diseñado para que el tiempo juegue a tu favor. Nuestra promesa es clara: <strong className="text-primary">Tú pones la visión, nosotros ponemos la estructura.</strong></p>
+            </section>
+
+            <section>
+                <h2 className="text-3xl font-headline font-bold text-center text-foreground mb-10">Nuestros Superpoderes</h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {superpowers.map((power) => (
+                        <Card key={power.title} className="text-center border-t-4 border-t-primary">
+                             <CardHeader className="pt-8">
+                                <div className="mx-auto bg-primary/10 text-primary rounded-full h-12 w-12 flex items-center justify-center">
+                                    <power.icon className="w-6 h-6" />
+                                </div>
+                             </CardHeader>
+                             <CardContent className="p-6 pt-2 flex flex-col items-center">
+                                <h3 className="font-bold text-xl mb-2">{power.title}</h3>
+                                <p className="text-muted-foreground text-sm">{power.content}</p>
+                             </CardContent>
+                        </Card>
+                    ))}
+                </div>
             </section>
 
             <section>
                 <Card className="bg-card border shadow-sm">
                     <CardContent className="p-8 text-lg text-center">
-                         <p>El primer paso es el más poderoso. Al suscribirte a un plan, no solo te unes a un grupo; estás activando un compromiso contigo mismo. Estás transformando una idea lejana en un proyecto en marcha. Porque cuando los sueños se planifican, se financian y se comparten, dejan de ser sueños para convertirse en tu nueva realidad.</p>
+                         <p>El primer paso es el más poderoso. Al suscribirte a un plan, no solo te unes a un grupo; estás activando un compromiso contigo mismo. <strong className="text-primary">Estás transformando una idea lejana en un proyecto en marcha.</strong> Porque cuando los sueños se planifican, se financian y se comparten, dejan de ser sueños para convertirse en tu nueva realidad.</p>
                     </CardContent>
                 </Card>
             </section>

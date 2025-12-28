@@ -114,8 +114,8 @@ export default function ReglasPage() {
   return (
     <div className="container mx-auto px-0 max-w-4xl">
       <PageHeader
-        title="Reglas y Políticas"
-        description="Entender cómo funciona Group Dreaming es clave para tu éxito financiero."
+        title="Las Reglas Claras del Juego"
+        description="Entender cómo funciona Group Dreaming es clave para potenciar tu camino al éxito."
       />
       <Card>
         <CardContent className="p-6">
