@@ -9,7 +9,7 @@ export function generatePayments(term: number, capital: number, paidCount: numbe
     const alicuota = capital / term;
     return Array.from({ length: term }, (_, i) => {
         const feeNumber = i + 1;
-        const date = format(addMonths(startOfMonth(new Date()), i - paidCount), 'dd/MM/yyyy');
+        const date = format(addMonths(startOfMonth(new Date()), i - paidCount + 1), 'dd/MM/yyyy');
         const status = i < paidCount ? 'Pagado' : 'Pendiente';
         
         // Simplified fee calculation for this mock.
@@ -109,9 +109,10 @@ const myCompletedPlanGroup = allGroups.find(g => g.term === 24 && g.capital === 
 if (myCompletedPlanGroup) {
     const paidInstallments = 24;
     myCompletedPlanGroup.status = 'Cerrado';
-    myCompletedPlanGroup.statusDate = format(subDays(new Date(), 30 * paidInstallments), 'dd/MM/yyyy'); 
+    // The group started (paidInstallments -1) months before the start of the current month
+    const groupStartDate = startOfMonth(addMonths(new Date(), -paidInstallments + 1));
+    myCompletedPlanGroup.statusDate = format(groupStartDate, 'dd/MM/yyyy'); 
     
-    // Generate history for ALL installments, from 1 to 24.
     myCompletedPlanGroup.adjudicationHistory = generateAdjudicationHistory(myCompletedPlanGroup.statusDate, paidInstallments);
     
     myCompletedPlanGroup.members = myCompletedPlanGroup.totalMembers;
