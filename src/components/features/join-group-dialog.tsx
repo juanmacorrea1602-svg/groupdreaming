@@ -75,20 +75,22 @@ export function JoinGroupDialog({ group, children, onJoinSuccess }: JoinGroupDia
                 <AlertDialogContent>
                     <AlertDialogHeader>
                     <AlertDialogTitle>Confirmar Suscripción</AlertDialogTitle>
-                    <AlertDialogDescription className="space-y-4 pt-2">
-                        <p>Para unirte a <strong>Grupo USD {group.capital.toLocaleString('es-AR')}</strong>, debes tener el monto de la primera cuota (aprox. USD {firstFee.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}) disponible. Una vez que el grupo se complete, el débito se realizará automáticamente.</p>
-                        <div className='text-foreground text-left'>
-                            <Label className='font-medium'>Seleccionar método de pago para débito automático:</Label>
-                            <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
-                                <div className="flex items-center space-x-2">
-                                    <RadioGroupItem value="wallet" id={`r-wallet-${group.id}`} />
-                                    <Label htmlFor={`r-wallet-${group.id}`}>Group Dreaming Wallet (Saldo disponible: USD 8.500,00)</Label>
-                                </div>
-                                <div className="flex items-center space-x-2">
-                                    <RadioGroupItem value="bank" id={`r-bank-${group.id}`} />
-                                    <Label htmlFor={`r-bank-${group.id}`}>Cuenta Bancaria (CBU/Alias: **** 1234)</Label>
-                                </div>
-                            </RadioGroup>
+                    <AlertDialogDescription asChild>
+                        <div className="space-y-4 pt-2">
+                            <p>Para unirte a <strong>Grupo USD {group.capital.toLocaleString('es-AR')}</strong>, debes tener el monto de la primera cuota (aprox. USD {firstFee.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}) disponible. Una vez que el grupo se complete, el débito se realizará automáticamente.</p>
+                            <div className='text-foreground text-left'>
+                                <Label className='font-medium'>Seleccionar método de pago para débito automático:</Label>
+                                <RadioGroup defaultValue="wallet" className='mt-2 space-y-2' onValueChange={setPaymentMethod}>
+                                    <div className="flex items-center space-x-2">
+                                        <RadioGroupItem value="wallet" id={`r-wallet-${group.id}`} />
+                                        <Label htmlFor={`r-wallet-${group.id}`}>Group Dreaming Wallet (Saldo disponible: USD 8.500,00)</Label>
+                                    </div>
+                                    <div className="flex items-center space-x-2">
+                                        <RadioGroupItem value="bank" id={`r-bank-${group.id}`} />
+                                        <Label htmlFor={`r-bank-${group.id}`}>Cuenta Bancaria (CBU/Alias: **** 1234)</Label>
+                                    </div>
+                                </RadioGroup>
+                            </div>
                         </div>
                     </AlertDialogDescription>
                     </AlertDialogHeader>
