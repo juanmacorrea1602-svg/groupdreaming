@@ -2,6 +2,7 @@
 {
   "apphosting": {
     "source": ".",
+    "backend": "group-dreaming",
     "region": "us-central1"
   }
 }
