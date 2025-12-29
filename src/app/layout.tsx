@@ -18,6 +18,10 @@ export default function RootLayout({
   const { isAuthenticated } = useUser();
   const pathname = usePathname();
   
+  // Pages that don't require authentication
+  const publicPages = ['/login', '/contrato-de-adhesion', '/politica-de-privacidad', '/reglas', '/marco-legal', '/sobre-nosotros'];
+  const isPublicPage = publicPages.some(page => pathname.startsWith(page));
+
   return (
     <html lang="es">
       <head>
@@ -32,7 +36,7 @@ export default function RootLayout({
       <body className="font-body antialiased bg-background">
           <SidebarProvider>
             <div className="flex min-h-screen">
-              {isAuthenticated && <AppSidebar />}
+              {isAuthenticated && !isPublicPage && <AppSidebar />}
               <div className="flex-1 flex flex-col w-full">
                 <Header />
                 <main className="flex-1 p-8">

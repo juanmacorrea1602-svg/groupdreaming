@@ -39,23 +39,18 @@ export function LoginForm() {
 
   const onSubmit = async (data: LoginFormValues) => {
     try {
-      // Simulate login
-      signIn({
-        email: data.email,
-        name: 'Usuario de Ejemplo',
-      });
+      await signIn(data.email, data.password);
       toast({
           title: "¡Bienvenido de nuevo!",
           description: "Has iniciado sesión correctamente.",
       })
       router.push('/mis-grupos');
-      // We need to refresh the page for the layout to update based on the new auth state
-      window.location.href = '/mis-grupos';
+      router.refresh(); // Forces a refresh to update layout
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Error al iniciar sesión",
-        description: error.message || "Las credenciales son incorrectas. Por favor, intenta de nuevo.",
+        description: "Las credenciales son incorrectas. Por favor, intenta de nuevo.",
       });
     }
   };

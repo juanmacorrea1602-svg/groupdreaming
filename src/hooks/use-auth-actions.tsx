@@ -11,10 +11,9 @@ export function useLogout() {
 
   const handleLogout = async () => {
     try {
-      signOut();
+      await signOut();
       router.push('/login');
-      // We need to refresh the page for the layout to update based on the new auth state
-      window.location.href = '/login';
+      router.refresh(); // Forces a refresh to update layout and state
       toast({
         title: 'Has cerrado sesión',
         description: 'Vuelve pronto.',

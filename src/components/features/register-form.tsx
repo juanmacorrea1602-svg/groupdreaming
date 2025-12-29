@@ -42,20 +42,18 @@ export function RegisterForm() {
 
   const onSubmit = async (data: RegisterFormValues) => {
     try {
-      // Simulate signup
-      signUp({ email: data.email, name: data.fullName });
+      await signUp(data.email, data.password, data.fullName);
       toast({
           title: "¡Registro exitoso!",
           description: "Tu cuenta ha sido creada y has iniciado sesión."
       });
       router.push('/mis-grupos');
-      // We need to refresh the page for the layout to update based on the new auth state
-      window.location.href = '/mis-grupos';
+      router.refresh(); // Forces a refresh to update layout
     } catch (error: any) {
        toast({
         variant: "destructive",
         title: "Error en el registro",
-        description: error.message || "No se pudo crear la cuenta. Por favor, intenta de nuevo.",
+        description: "No se pudo crear la cuenta. El email puede estar ya en uso.",
       });
     }
   };
