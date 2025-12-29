@@ -10,6 +10,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { useUser } from '@/hooks/use-user';
 
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -18,9 +19,11 @@ export default function RootLayout({
   const { isAuthenticated } = useUser();
   const pathname = usePathname();
   
-  // Pages that don't require authentication
-  const publicPages = ['/login', '/contrato-de-adhesion', '/politica-de-privacidad', '/reglas', '/marco-legal', '/sobre-nosotros'];
+  const publicPages = ['/login', '/acceso-beta', '/contrato-de-adhesion', '/politica-de-privacidad', '/reglas', '/marco-legal', '/sobre-nosotros'];
   const isPublicPage = publicPages.some(page => pathname.startsWith(page));
+
+  const showSidebar = isAuthenticated && !isPublicPage;
+
 
   return (
     <html lang="es">
@@ -36,10 +39,10 @@ export default function RootLayout({
       <body className="font-body antialiased bg-background">
           <SidebarProvider>
             <div className="flex min-h-screen">
-              {isAuthenticated && !isPublicPage && <AppSidebar />}
+              {showSidebar && <AppSidebar />}
               <div className="flex-1 flex flex-col w-full">
                 <Header />
-                <main className="flex-1 p-8">
+                <main className="flex-1 p-4 md:p-8">
                   {children}
                 </main>
               </div>
