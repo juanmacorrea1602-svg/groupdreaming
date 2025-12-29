@@ -1,8 +1,6 @@
 {
   "apphosting": {
-    "backends": [
-      "group-dreaming"
-    ],
-    "source": "."
+    "source": ".",
+    "backend": "group-dreaming"
   }
 }
